@@ -1,0 +1,211 @@
+\subsection*{Definition of the Inverse Sine, Inverse Cosine, and Inverse Tangent Functions}
+
+\begin{Definition}
+	The \emph{inverse sine} function (or \emph{arcsine} function) is the inverse of the the restricted sine function, $y=\sin(x)$ for $-\frac{\pi}{2}\leq x\leq \frac{\pi}{2}$.
+	The \emph{inverse cosine} function (or \emph{arccosine} function) is the inverse of the the restricted cosine function, $y=\cos(x)$ for $0\leq x\leq \pi$. The \emph{inverse tangent} function (or \emph{arctangent} function) is the inverse of the the restricted tangent function, $y=\tan(x)$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$.
+\end{Definition}
+
+
+\begin{Note}
+	The graphs of the restricted sine function, $y=\sin(x)$ with $-\pi/2 \leq x \leq \pi/2$, and the inverse sine function, $y=\sin^{-1}(x)$, are given below. For further explanations and graphs of inverse sine, inverse cosine, and inverse tangent, refer to \Cref{Appendix:TrigonometricGraphs} (\Cref{Appendix:TrigonometricGraphs:InverseTrigGraphs}: \nameref{Appendix:TrigonometricGraphs:InverseTrigGraphs}).
+	\begin{multicols}{2}
+		\columnwidth=0.7\textwidth
+		\begin{center}
+			\begin{tikzpicture}
+				% Define Function
+				\pgfmathdeclarefunction{sine}{1}{\pgfmathparse{sin(#1 r)}}
+				% Begin Axis
+				\begin{axis}[
+				axis x line=center, axis y line=middle,
+				scale only axis, axis equal,
+				width=\linewidth, height=1.25in,
+				xmin=-pi-pi/4, xmax=2*pi+pi/4,
+				ymin=-2, ymax=2,
+				xtick={
+					-3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318
+				},
+				xticklabels={
+					$-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$
+				},
+				ytick={-1,...,1},
+				xlabel={$x$}, ylabel={$y$},
+				grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+				]
+				% Plot function
+				\addplot[\fcolorthree, ultra thick, dashed, domain=-pi-pi/4:2*pi+pi/4, samples=40] {sine(x)} node[pos=0.95, above left] {$y=\sin(x)$};
+				\addplot[\fcolorone, ultra thick, domain=-pi/2:pi/2, samples=20] {sine(x)};
+				% Plot points
+				\pointlabeled{(-pi/2,-1)}{below}{\left(-\frac{\pi}{2},-1\right)}
+				\pointlabeled{(0,0)}{below right}{(0,0)}
+				\pointlabeled{(pi/2,1)}{above}{\left(\frac{\pi}{2},1\right)}
+				\end{axis}
+			\end{tikzpicture}
+			\end{center}
+
+			\columnbreak
+
+			\begin{center}
+				\begin{tikzpicture}
+					% Define Function
+					\pgfmathdeclarefunction{arcsine}{1}{\pgfmathparse{rad(asin(#1))}}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					scale only axis, axis equal,
+					width=2in, height=1.3in,
+					xmin=-3, xmax=2.5,
+					ymin=-pi/2-pi/4, ymax=pi/2+pi/4,
+					xtick={-1,1},
+					ytick={-1.5708, 1.5708},
+					yticklabels={
+						$-\frac{\pi}{2}$, $\frac{\pi}{2}$
+					},
+					xlabel={$x$}, ylabel={$y$},
+					% grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot function
+					\addplot[\fcolorone, ultra thick, domain=-1:1, samples=30] {arcsine(x)} node[pos=0.5, above left] {$y=\sin^{-1}(x)$};
+					% Plot points
+					\pointlabeled{(-1,-pi/2)}{left}{\left(-1,-\frac{\pi}{2}\right)}
+					\pointlabeled{(1,pi/2)}{right}{\left(1,\frac{\pi}{2}\right)}
+					\point{(0,0)}
+					\end{axis}
+				\end{tikzpicture}
+				\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\subsection*{Evaluating Inverse Trigonometric Functions}
+
+\begin{Note}
+	Sometimes inverse trigonometric functions can be evaluated using what we already know about the basic trigonometric functions and the unit circle.
+\end{Note}
+
+\begin{Example}
+	Calculate the exact value of the following expressions.
+	\MarginNote[bullhorn]{Inverse Function Properties}{Recall that if $\arcsin(t)=\theta$ then $\sin(\theta)=t$.}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $\arcsin\left(-\frac{1}{2}\right)$
+			\item $\arccos\left(-\frac{1}{\sqrt{2}}\right)$
+			\item $\arctan(\sqrt{3})$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Using Inverse Trigonometric Functions to Solve for an Unknown Quantity}
+
+\begin{Example}
+	Find one solution to $3\sin(x)+3\cos(x) = 0$ in the interval $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$.
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	A right triangle has one leg of length 3 and a hypotenuse of length 8. Draw a picture of the triangle and determine all the side lengths and all the angles. Keep any angles in exact form (using trigonometric of inverse trigonometric functions when necessary).
+\end{Example}
+\vfill
+
+
+\subsection*{Evaluating Compositions of Trigonometric and Inverse Trigonometric Functions}
+
+
+\begin{Note}
+	The inverse trigonometric functions are defined so that the following equations are true for all $x$ in the domain of each inverse function:
+	\begin{align*}
+	\sin\left(\sin^{-1}(x)\right) &= x	&
+	\cos\left(\cos^{-1}(x)\right) &= x	&
+	\tan\left(\tan^{-1}(x)\right) &= x
+	\end{align*}
+	The reverse compositions, however, only works for values of $\theta$ that lie in the range of the given inverse trigonometric function.
+	\begin{align*}
+	\sin^{-1}\left(\sin(\theta)\right) &= \theta	&
+	\cos^{-1}\left(\cos(\theta)\right) &= \theta	&
+	\tan^{-1}\left(\tan(\theta)\right) &= \theta	\\
+	\text{only when } -\frac{\pi}{2} \leq &\theta \leq \frac{\pi}{2}	&
+	\text{only when } 0 \leq &\theta \leq \pi	&
+	\text{only when } -\frac{\pi}{2} < &\theta < \frac{\pi}{2}
+	\end{align*}
+	If $\theta$ is not in the range of the inverse trigonometric function, then more work has to be done to determine the output. Drawing a picture of the unit circle and using geometry may help you determine the exact value of this type of composition.
+\end{Note}
+
+
+\begin{Example}
+	Neither of the following expressions are defined. Explain why.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\arctan\left(\tan\left(\frac{\pi}{2}\right)\right)$
+			\item $\cos\left(\arccos\left(\frac{\pi}{2}\right)\right)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{5em}
+
+
+\newpage
+
+
+\begin{Example}
+	Use familiar angles from the unit circle to determine the exact value of the following expressions. Be sure to consider the range restrictions of inverse trigonometric functions when necessary.
+	\begin{enumerate}
+		\item $\sin\left(\arcsin\left(-\frac{\sqrt{2}}{2}\right)\right)$ \vfill
+		\item $\cos^{-1}\left(\cos\left(\frac{7\pi}{6}\right)\right)$ \vfill
+		\item $\arctan\left(\tan\left(\frac{5\pi}{4}\right)\right)$ \vfill
+	\end{enumerate}
+\end{Example}
+
+
+\subsection*{Composition of Different Trigonometric Functions}
+
+\begin{Note}
+	Composing trigonometric and inverse trigonometric functions that are not inverses of one another may require the use of trigonometric identities or right triangle trigonometry.
+	\MarginNote[hint]{Draw a Picture!}{Remember that the inverse trigonometric functions output angles (in radians). Also, drawing a picture often helps a lot.}
+\end{Note}
+
+
+\begin{Example}
+	Calculate the exact value of the following expressions.
+	\begin{enumerate}
+		\item $\tan\left(\arccos\left(\frac{5}{6}\right)\right)$ \vfill
+		\item $\sec\left(\arcsin\left(\frac{2}{9}\right)\right)$ \vfill
+		\item $\sin\left(\arctan\left(10\right)\right)$ \vfill
+	\end{enumerate}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Applications of Inverse Trigonometric Functions}
+
+\begin{Example}
+	% Set the ramp length and height here.
+	% Note: ADA regulations specify that after 30 ft, there needs to be a landing, so 30 ft is basically the max length of the ramp. Note, too that you should have arcsin(rise/ramplength) < 0.0831412318884 to maintain a 1:12 rise over run ratio.
+	\newcommand{\RampLength}{30 feet}
+	\newcommand{\RampHeight}{2.4 feet}
+	A builder is planning to construct an ADA compliant ramp \RampLength{} long that rises to a height of \RampHeight{} above the ground. What angle should the ramp make with the horizontal? Give an approximation correct to two decimal places in degrees.
+\end{Example}
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Write unknown quantities in terms of given variables.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Determine an algebraic expression for $\cos(\sin^{-1}(x))$ (assume $0<x<1$). Use inverse function properties and trigonometric identities.
+\end{Exercise}
+\vfill
+
+\begin{Exercise}
+	Determine an algebraic expression for $\sin(\tan^{-1}(x))$ (assume $x>0$). Use inverse function properties and right triangle trigonometry.
+\end{Exercise}
+\vfill

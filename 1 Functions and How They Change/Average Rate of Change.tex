@@ -1,0 +1,147 @@
+\subsection*{Secant Lines and Average Rate of Change}
+
+\begin{multicols}{2}
+	\begin{Definition}
+		A line through two points on the graph of a function is called the \emph{secant line} through those two points.
+		
+		The \emph{average rate of change}
+		\MarginNote[bullhorn]{AROC and Secant Slope}{Note that the average rate of change formula is the same as the slope formula: $m = \frac{y_2-y_1}{x_2-x_1}$}
+		of a function $f(x)$ on the interval $[a,b]$ is equal to the slope of the secant line from $a$ to $b$ and is given by
+		$$ \text{AROC} = \frac{\Delta y}{\Delta x} = \frac{f(b)-f(a)}{b-a}. $$
+	\end{Definition}
+
+	\columnbreak
+
+	\begin{Note}
+		Here is an example of a secant line.
+		\begin{center}
+			\begin{tikzpicture}
+			% Declare Functions
+			% -4.9x^2 + 15x (4.9 indicates velocity is in m/s)
+			\pgfmathdeclarefunction{para}{1}{\pgfmathparse{15*#1 - 4.9*pow(#1,2)}}
+			\pgfmathdeclarefunction{paraderiv}{1}{\pgfmathparse{15 - 9.8*#1}}
+			% Declare Variables
+			\pgfmathsetmacro{\a}{.5}
+			\pgfmathsetmacro{\b}{2}
+			\pgfmathparse{para(\a)}
+			\pgfmathsetmacro{\ay}{\pgfmathresult}
+			\pgfmathparse{para(\b)}
+			\pgfmathsetmacro{\by}{\pgfmathresult}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=3in, height=1.8in,
+			xtick={\a,\b},
+			xticklabels={$a$,$b$},
+			ytick={\ay,\by},
+			yticklabels={$f(a)$,$f(b)$},
+			xmin=0, xmax=3.5,
+			ymin=0, ymax=12]
+			% Plot parabola
+			\addplot[\fcolorone, ultra thick, mark=none, domain=0:3.065, samples=40] {para(x)} node[pos=.9, above right] {$f(x)$};
+			% Secant Points
+			\coordinate (A) at (\a,\ay);
+			\coordinate (B) at (\b,\by);
+			% Draw Secant Lines
+			\draw[\fcolorasy, dashed, ultra thick, shorten >= -1cm, shorten <=-1cm]
+			(A) -- (B);
+			\pointlabeled{(A)}{below right}{(a,f(a))}
+			\pointlabeled{(B)}{right=.2cm}{(b,f(b))}
+			% \draw[fill, \fcolorone] (A) circle (2pt) node[below right] {$(a,f(a))$};
+			% \draw[fill, \fcolorone] (B) circle (2pt) node[below=.1cm, right=.2cm] {$(b,f(b))$};
+			\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{Note}
+\end{multicols}
+
+\subsection*{Calculating Average Rate of Change}
+\begin{Example}
+	Calculate the average rate of change of the given functions on the given intervals.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = x^2 - 3x, \quad [2,5]$
+			\item $g(x) = \sqrt{x+1}, \quad [3,10]$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example} Determine the average rate of change of $f(x)$ on the given intervals using the graph of $f(x)$ shown below.
+	\begin{multicols}{2}
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=3in, height=2.5in, 
+			scale only axis,
+			xmin=-4.5, xmax=4.5,
+			ymin=-4.5, ymax=4.5,
+			xtick={-4,...,4}, ytick={-4,...,4},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\draw[\fcolorone, ultra thick] (-4,3) sin (-1,-3) -- (2,3) -- (4,0) node[pos=0.5, above right] {$f(x)$};
+			% Plot points
+			\point{(-4,3)}
+			\point{(-1,-3)}
+			\point{(2,3)}
+			\point{(4,0)}
+			\end{axis}
+		\end{tikzpicture}
+
+		\columnbreak
+
+		\begin{enumerate}
+			\setlength{\itemsep}{6em}
+			\item $[-3,2]$
+			\item $[-4,2]$
+			\item $[0,4]$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\begin{Note}
+	To determine the units of the average rate of change of a function, divide the output units of the function by the input units. For example, if $v(t)$ output is meters per second given an input in seconds, then the average rate of change of $v(t)$ should be given in meters per second per second (or $\units{m/s^2}$).
+\end{Note}
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Simplify difference quotients.
+		\item Rationalize expressions using multiplication by the conjugate.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Example}
+	Calculate the average rate of change of the given function on the given interval. To avoid division by zero, assume $h\neq 0$. Simplify your answer as much as possible.
+	$$ f(x) = 3x^2, \quad [a,a+h] $$
+\end{Example}
+\vfill
+
+\begin{Definition}
+	Given a real-valued mathematical expression of the form $a+b$, the \emph{conjugate} of the expression is $a-b$. Multiplying $a+b$ by its conjugate, $a-b$, is a technique often used to rationalize terms involving square roots.
+\end{Definition}
+
+\begin{Exercise}
+	Calculate the average rate of change of the given function on the given interval. To avoid division by zero, assume $h\neq 0$. Rationalize the numerator and simplify as much as possible.
+	$$ f(x) = 2\sqrt{x+5}, \quad [a,a+h] $$
+\end{Exercise}
+\vfill
+
+
+% \begin{Exercise}
+% 	Draw the graph of a function, $f(x)$, that has all of the following properties:
+% 	\begin{enumerate}
+% 		\item The average rate of change of $f(x)$ on the interval $[0,10]$ is negative.
+% 		\item The average rate of change of $f(x)$ on the interval $[3,6]$ is zero.
+% 		\item The average rate of change of $f(x)$ on the interval $[0,4]$ is positive.
+% 	\end{enumerate}
+	
+% 	\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+% 	\BlankAxes[]{-1}{10}{0}{4}
+% \end{Exercise}

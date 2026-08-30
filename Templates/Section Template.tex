@@ -1,0 +1,63 @@
+\begin{THM}[A Named Theorem]
+	Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu imperdiet turpis, quis blandit purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce rhoncus vulputate odio rhoncus iaculis.
+	
+	Proin nec eros cursus, feugiat risus eu, ullamcorper sapien. Vivamus ullamcorper dolor ut odio pellentesque tempor. Donec non lorem eget leo suscipit laoreet a nec purus.
+\end{THM}
+
+\begin{DEFN}
+	Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu imperdiet turpis, quis blandit purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce rhoncus vulputate odio rhoncus iaculis.
+	
+	Proin nec eros cursus, feugiat risus eu, ullamcorper sapien. Vivamus ullamcorper dolor ut odio pellentesque tempor. Donec non lorem eget leo suscipit laoreet a nec purus.
+\end{DEFN}
+
+\begin{NOTE}
+	Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu imperdiet turpis, quis blandit purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce rhoncus vulputate odio rhoncus iaculis.
+	
+	Proin nec eros cursus, feugiat risus eu, ullamcorper sapien. Vivamus ullamcorper dolor ut odio pellentesque tempor. Donec non lorem eget leo suscipit laoreet a nec purus.
+\end{NOTE}
+
+\begin{EX}
+	Example 1
+\end{EX}
+
+\newpage
+
+
+\begin{DEFN}
+	The \emph{average rate of change} of a function $f(x)$ on the interval $[a,b]$ is given by
+	$$ \frac{f(b)-f(a)}{b-a}. $$
+\end{DEFN}
+
+\begin{EX}
+	\label{LIM:EX:EstimateIROC}
+	An exploration robot on the surface of Mars drops a stone off a cliff. The stone's distance traveled in meters after $t$ seconds is given by $$ s(t) = 1.885t^2. $$
+	\begin{enumerate}[(a)]
+		\item How far has the stone traveled after 2 seconds? How far after 6 seconds?
+		\vfill
+		\item Compute the stone's average velocity over the interval $2\leq t\leq 6$.
+		\vfill
+		\item Estimate the instantaneous velocity at $t=2$ by using the chart below. Write a sentence for your answer, round to 2 decimal places, and include the correct units.
+		\begin{center}
+			\renewcommand*{\arraystretch}{3}
+			\begin{tabular}{|c|c|}
+				\hline
+				\textbf{Interval}	& \textbf{Average Velocity} \\ \hline
+				$[2,2.1]$	& $\frac{s(2.1)-s(2)}{2.1-2} = \frac{0.77285}{0.1} = 7.7285$ \\ \hline
+				$[2,2.01]$	& $\frac{s(2.01)-s(2)}{2.01-2} = \frac{0.0755885}{0.01} = 7.55885$ \\ \hline
+				$[2,2.001]$	& $\frac{s(2.001)-s(2)}{2.001-2} = \frac{0.007541885}{0.001} = 7.541885$ \\ \hline
+				$[2,2.0001]$	& $\frac{s(2.0001)-s(2)}{2.0001-2} = \frac{0.00075401885}{0.001} = 7.5401885$ \\ \hline
+				$[2,2.00001]$	& $\frac{s(2.00001)-s(2)}{2.00001-2} = \frac{0.0000754001885}{0.001} = 7.54001885$ \\ \hline
+			\end{tabular}
+		\end{center}
+	\vfill
+	\end{enumerate}
+\end{EX}
+
+
+\begin{EXER}
+	\marginnote{\qrcode{https://www.desmos.com/calculator/uabu8f655b}}
+	Estimate the slope of the tangent line to the function at the given value of $a$. \\
+	Hint: create a table similar to the one used in \cref{LIM:EX:EstimateIROC}. \href{https://www.desmos.com/calculator}{You will want to use a calculator or web app!}
+	$$ Q(t) = 5-2t^2, \qquad a = 1 $$
+\end{EXER}
+\vfill

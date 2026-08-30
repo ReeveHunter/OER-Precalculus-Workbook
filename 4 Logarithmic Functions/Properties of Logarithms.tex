@@ -1,0 +1,111 @@
+\subsection*{Calculate Expressions Using Properties of Logarithms}
+
+\begin{Note}
+	In the properties below, $M$, $N$, and $b$ are positive real numbers with $b\neq 1$, and $r$ is any real number.
+	\begin{align*}
+		\text{Product Law:}		& \quad \log_b(M\cdot N) = \log_b(M)+\log_b(N) \\
+		\text{Quotient Law:}	& \quad \log_b\left(\frac{M}{N}\right) = \log_b(M)-\log_b(N) \\
+		\text{Power Law:}		& \quad \log_b\left(M^r\right) = r\log_b(M)
+	\end{align*}
+	These properties remain true for the common and natural logs, $\log(x)$ and $\ln(x)$.
+\end{Note}
+
+
+\begin{Example}
+	Calculate the exact value of each logarithm without a calculator.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $ \log_6(8) + \log_6(27) $
+			\item $ \log(44) - \log(4400) $
+			\item $ \ln(6e^3)-\ln(24e)+\ln(4e^2) $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Suppose you know that $\ln(M) = \frac{1}{12}$, $\ln(N) = -3$, and $\ln(K) = 2$. Without solving for $M$, $N$, or $K$, determine the exact value of the following expressions.
+	% \begin{align*}
+	% 	\ln(M) &= \frac{1}{12}		& \ln(N) &= -3		& \ln(K) &= 2
+	% \end{align*}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $ \ln\left(\frac{N}{M}\right) $
+			\item $ \ln\left(\frac{KM}{N^2}\right) $
+			\item $ -\ln\left(\frac{e}{N}\right) $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Rewrite the following expression with no exponential or logarithmic terms.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $ e^{5\ln(2)} $
+			\item $ 3^{2\log_3(5)+3\log_3(10)} $
+			\item $ 4^{\log_5(10)\cdot\log_4(25)} $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Combining and Expanding Logarithms}
+
+
+\begin{Example}
+	Combine each expression into a single logarithm and simplify as much as possible.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $ 2\log_3(x) - 5\log_3(y) + \log_3(z)$
+			\item $ 3\log(x) + \frac{1}{2}\left(\log(y)-3\log(x)\right) $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Expand the given expression by rewriting it as the sum or difference of logs of single variables with no powers.
+	\begin{enumerate}
+		\setlength{\itemsep}{5em}
+		\item $ \ln\left( x^{-5}y^{-2}z^3 \right) $
+		\item $ \log_2\left(x\cdot\sqrt{\frac{z}{x^5y}}\right) $
+	\end{enumerate}
+\end{Example}
+\vfill
+
+
+\subsection*{Writing Exponential Terms with a Base of $\boldsymbol{e}$}
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Rewriting expressions in a convenient form.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Note}
+	An exponential expression with any base can always be written as a base-$e$ exponential expression.
+	\begin{align*}
+		b^x &= e^{\ln\left(b^x\right)} = e^{x\ln(b)} & \text{or} &&
+		b^x &= \left(b\right)^x = \left(e^{\ln(b)}\right)^x = e^{\ln(b)x}
+	\end{align*}
+	In the first line, a natural log is applied and then the expression is exponentiated. Since $\ln(x)$ and $e^x$ are inverses, this doesn't change the value of the expression. In the second line, just the base, $b$, is rewritten as $e^{\ln(b)}$, and then the power to a power rule of exponents is applied.
+\end{Note}
+
+\begin{Exercise}
+	Rewrite the following equations in the form $y = e^{ax}$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $y = \pi^x$
+			\item $y = 9^{0.5x}$
+		\end{enumerate}
+	\end{multicols}
+\end{Exercise}
+\vfill

@@ -1,0 +1,666 @@
+
+% Note: When tikzpicture is defined in a new command, any pgfmath requiring #1 needs to be replaced with ##1 so that newcommand does not interpret it as a command argument!
+
+% Graph of Sine
+\newcommand{\Sine}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{sine}{1}{\pgfmathparse{sin(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=\linewidth, height=1.5in,
+	scale only axis, axis equal,
+	xmin=-2*pi-pi/4, xmax=2*pi+pi/4,
+	ymin=-1.9, ymax=1.9,
+    xtick={
+        -6.28318, -4.7123889, -3.14159, -1.5708,
+        1.5708, 3.14159, 4.7123889, 6.28318
+    },
+    xticklabels={
+        $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$,
+        $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$
+    },
+	ytick={-1,...,1},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-2*pi-pi/4:2*pi+pi/4, samples=70] {sine(x)};
+	% Plot points
+	\pointlabeled{(0,0)}{below right}{(0,0)}
+	\pointlabeled{(pi/2,1)}{above}{\left(\frac{\pi}{2},1\right)}
+	\pointlabeled{(pi,0)}{above right}{(\pi,0)}
+	\pointlabeled{(3*pi/2,-1)}{below}{\left(\frac{3\pi}{2},-1\right)}
+	\pointlabeled{(2*pi,0)}{above left}{(2\pi,0)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Graph of Cosine
+\newcommand{\Cosine}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{cosine}{1}{\pgfmathparse{cos(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=\linewidth, height=1.5in,
+	scale only axis, axis equal,
+	xmin=-2*pi-pi/4, xmax=2*pi+pi/4,
+	ymin=-1.9, ymax=1.9,
+    xtick={
+        -6.28318, -4.7123889, -3.14159, -1.5708,
+        1.5708, 3.14159, 4.7123889, 6.28318
+    },
+    xticklabels={
+        $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$,
+        $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$
+    },
+	ytick={-1,...,1},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-2*pi-pi/4:2*pi+pi/4, samples=70] {cosine(x)};
+	% Plot points
+	\pointlabeled{(0,1)}{above left}{(0,1)}
+	\pointlabeled{(pi/2,0)}{above right}{\left(\frac{\pi}{2},0\right)}
+	\pointlabeled{(pi,-1)}{below}{(\pi,-1)}
+	\pointlabeled{(3*pi/2,0)}{above left}{\left(\frac{3\pi}{2},0\right)}
+	\pointlabeled{(2*pi,1)}{above}{(2\pi,1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Graph of Tangent
+\newcommand{\Tangent}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{tangent}{1}{\pgfmathparse{tan(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=\linewidth, height=2.4in,
+	scale only axis, axis equal,
+	xmin=-3*pi/2-pi/4, xmax=7*pi/2+pi/4,
+	ymin=-3.5, ymax=3.5,
+    xtick={
+        -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.424778, 10.99557
+    },
+    xticklabels={
+        $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$, $\frac{7\pi}{2}$
+    },
+	ytick={-3,...,3},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-3*pi/2:-pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=-pi/2:pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=pi/2:3*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=3*pi/2:5*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=5*pi/2:7*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+	% Plot asymptotes
+	\vasymptote{-3*pi/2}
+	\vasymptote{-pi/2}
+	\vasymptote{pi/2}
+	\vasymptote{3*pi/2}
+	\vasymptote{5*pi/2}
+	\vasymptote{7*pi/2}
+	% Plot points
+	\pointlabeled{(0,0)}{below right}{(0,0)}
+	\pointlabeled{(pi/4,1)}{right}{\left(\frac{\pi}{4},1\right)}
+	\point{(-pi/4,-1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Graph of Cosecant
+\newcommand{\Cosecant}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{sine}{1}{\pgfmathparse{sin(##1 r)}}
+	\pgfmathdeclarefunction{cosecant}{1}{\pgfmathparse{1/sin(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=0.8\linewidth, height=1.7in,
+	scale only axis,
+	xmin=-2*pi-pi/4, xmax=2*pi+pi/4,
+	ymin=-3.5, ymax=3.5,
+    xtick={
+        -6.28318, -4.7123889, -3.14159, -1.5708,
+        1.5708, 3.14159, 4.7123889, 6.28318
+    },
+    xticklabels={
+        $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$,
+        $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$
+    },
+	ytick={-3,...,3},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot sine
+	\addplot[\fcolorthree, ultra thick, dashed, domain=-2*pi-pi/4:2*pi+pi/4, samples=50] {sine(x)};
+	% Plot cosecant
+	\addplot[<->, \fcolorone, ultra thick, domain=-2*pi:-pi, restrict y to domain=-3.5:3.5, samples=30] {cosecant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=-pi:0, restrict y to domain=-3.5:3.5, samples=30] {cosecant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=0:pi, restrict y to domain=-3.5:3.5, samples=30] {cosecant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=pi:2*pi, restrict y to domain=-3.5:3.5, samples=30] {cosecant(x)};
+	% Plot asymptotes
+	\vasymptote{-2*pi}
+	\vasymptote{-pi}
+	\vasymptote{0}
+	\vasymptote{pi}
+	\vasymptote{2*pi}
+	% Plot points
+	\pointlabeled{(pi/2,1)}{above}{\left(\frac{\pi}{2},1\right)}
+	\pointlabeled{(3*pi/2,-1)}{below}{\left(\frac{3\pi}{2},-1\right)}
+	\point{(-3*pi/2,1)}
+	\point{(-pi/2,-1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Graph of Secant
+\newcommand{\Secant}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{cosine}{1}{\pgfmathparse{cos(##1 r)}}
+	\pgfmathdeclarefunction{secant}{1}{\pgfmathparse{1/cos(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=0.8\linewidth, height=1.7in,
+	scale only axis,
+	xmin=-3*pi/2-pi/4, xmax=5*pi/2+pi/4,
+	ymin=-3.5, ymax=3.5,
+    xtick={-4.7123889, -3.14159, -1.5708,
+        1.5708, 3.14159, 4.7123889, 6.28318, 7.85398
+	},
+	xticklabels={
+		$-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$
+	},
+	ytick={-3,...,3},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot cosine
+	\addplot[\fcolorthree, ultra thick, dashed, domain=-3*pi/2-pi/4:5*pi/2+pi/4, samples=50] {cosine(x)};
+	% Plot secant
+	\addplot[<->, \fcolorone, ultra thick, domain=-3*pi/2:-pi/2, restrict y to domain=-3.5:3.5, samples=30] {secant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=-pi/2:pi/2, restrict y to domain=-3.5:3.5, samples=30] {secant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=pi/2:3*pi/2, restrict y to domain=-3.5:3.5, samples=30] {secant(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=3*pi/2:5*pi/2, restrict y to domain=-3.5:3.5, samples=30] {secant(x)};
+	% Plot asymptotes
+	\vasymptote{-3*pi/2}
+	\vasymptote{-pi/2}
+	\vasymptote{pi/2}
+	\vasymptote{3*pi/2}
+	\vasymptote{5*pi/2}
+	% Plot points
+	\pointlabeled{(0,1)}{below right}{(0,1)}
+	\pointlabeled{(pi,-1)}{below}{(\pi,-1)}
+	\pointlabeled{(2*pi,1)}{below}{(2\pi,1)}
+	\point{(-2*pi,1)}
+	\point{(-pi,-1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Graph of Cotangent
+\newcommand{\Cotangent}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{cotangent}{1}{\pgfmathparse{cot(##1 r)}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=.8\linewidth, height=1.7in,
+	scale only axis, axis equal,
+	xmin=-2*pi-pi/4, xmax=3*pi+pi/4,
+	ymin=-3.2, ymax=3.5,
+    xtick={
+        -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.424778
+    },
+    xticklabels={
+        $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+    },
+	ytick={-3,...,3},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-2*pi:-pi, restrict y to domain=-3.2:3.2, samples=30] {cotangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=-pi:0, restrict y to domain=-3.2:3.2, samples=30] {cotangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=0:pi, restrict y to domain=-3.2:3.2, samples=30] {cotangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=pi:2*pi, restrict y to domain=-3.2:3.2, samples=30] {cotangent(x)};
+	\addplot[<->, \fcolorone, ultra thick, domain=2*pi:3*pi, restrict y to domain=-3.2:3.2, samples=30] {cotangent(x)};
+	% Plot asymptotes
+	\vasymptote{-2*pi}
+	\vasymptote{-pi}
+	\vasymptote{0}
+	\vasymptote{pi}
+	\vasymptote{2*pi}
+	\vasymptote{3*pi}
+	% Plot points
+	\pointlabeled{(pi/4,1)}{above right}{\left(\frac{\pi}{4},1\right)}
+	\pointlabeled{(pi/2,0)}{above right}{\left(\frac{\pi}{2},0\right)}
+	\point{(3*pi/4,-1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+\section{Graphs of the Six Basic Trigonometric Functions}
+\label{Appendix:TrigonometricGraphs:BasicTrigGraphs}
+
+\captionsetup[subfigure]{labelformat=empty, justification=centering, singlelinecheck=off}
+
+\vfill
+\begin{figure}[h]
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Sine}
+		\centering
+		\Sine{}
+		\caption{The Sine Function: $y=\sin(x)$}
+		\label{TrigGraphs:Sine}
+	\end{subfigure}
+	\par\bigskip
+	
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Cosine}
+		\centering
+		\Cosine{}
+		\caption{The Cosine Function: $y=\cos(x)$}
+		\label{TrigGraphs:Cosine}
+	\end{subfigure}
+	\par\bigskip
+	
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Tangent}
+		\centering
+		\Tangent{}
+		\caption{The Tangent Function: $y=\tan(x)$}
+		\label{TrigGraphs:Tangent}
+	\end{subfigure}
+\end{figure}
+\vfill
+
+
+\newpage
+
+
+\,\vfill
+\begin{figure}[h]
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Cosecant}
+		\centering
+		\Cosecant{}
+		\caption{The Cosecant Function: $y=\csc(x)=\frac{1}{\sin(x)}$}
+		\label{TrigGraphs:Cosecant}
+	\end{subfigure}
+	\par\bigskip
+	\par\bigskip
+	
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Secant}
+		\centering
+		\Secant{}
+		\caption{The Secant Function: $y=\sec(x)=\frac{1}{\cos(x)}$}
+		\label{TrigGraphs:Secant}
+	\end{subfigure}
+	\par\bigskip
+	\par\bigskip
+	
+	\begin{subfigure}{\linewidth}
+		\label{Appendix:TrigonometricGraphs:Cotangent}
+		\centering
+		\Cotangent{}
+		\caption{The Cotangent Function: $y=\cot(x)=\frac{1}{\tan(x)}$}
+		\label{TrigGraphs:Cotangent}
+	\end{subfigure}
+\end{figure}
+\vfill
+
+
+\newpage
+
+
+\section{Graphs of the Inverse Trigonometric Functions}
+\label{Appendix:TrigonometricGraphs:InverseTrigGraphs}
+
+\begin{Note}
+	None of the basic trigonometric functions are one-to-one. In order to properly define inverse trigonometric functions, we first need to restrict the domain of each trigonometric function to be one-to-one.
+\end{Note}
+
+
+\subsection*{Inverse Sine and Cosine}
+
+
+\begin{Definition}
+	The \emph{inverse sine} function (or \emph{arcsine} function) is the inverse of the the restricted sine function, $y=\sin(x)$ for $-\frac{\pi}{2}\leq x\leq \frac{\pi}{2}$.
+	The \emph{inverse cosine} function (or \emph{arccosine} function) is the inverse of the the restricted cosine function, $y=\cos(x)$ for $0\leq x\leq \pi$.
+\end{Definition}
+
+\begin{Note}
+	\begin{center}
+	\begin{tikzpicture}
+		% Define Function
+		\pgfmathdeclarefunction{sine}{1}{\pgfmathparse{sin(#1 r)}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		scale only axis, axis equal,
+		width=0.6\linewidth, height=1.25in,
+		xmin=-pi-pi/4, xmax=2*pi+pi/4,
+		ymin=-2, ymax=2,
+		xtick={
+			-3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318
+		},
+		xticklabels={
+			$-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$
+		},
+		ytick={-1,...,1},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\addplot[\fcolorthree, ultra thick, dashed, domain=-pi-pi/4:2*pi+pi/4, samples=40] {sine(x)} node[pos=0.95, above left] {$y=\sin(x)$};
+		\addplot[\fcolorone, ultra thick, domain=-pi/2:pi/2, samples=20] {sine(x)};
+		% Plot points
+		\pointlabeled{(-pi/2,-1)}{below}{\left(-\frac{\pi}{2},-1\right)}
+		\pointlabeled{(0,0)}{below right}{(0,0)}
+		\pointlabeled{(pi/2,1)}{above}{\left(\frac{\pi}{2},1\right)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{multicols}{2}
+		To graph $y=\sin^{-1}(x)=\arcsin(x)$, reflect the graph of the restricted sine function over the line $y=x$. The inverse sine function has the following domain and range:
+		\begin{align*}
+		\text{Domain: } & [-1,1] &
+		\text{Range: } & \left[ -\frac{\pi}{2} , \frac{\pi}{2} \right]
+		\end{align*}
+
+		\columnbreak
+
+		\begin{center}
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{arcsine}{1}{\pgfmathparse{rad(asin(#1))}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			scale only axis, axis equal,
+			width=2in, height=1.3in,
+			xmin=-3, xmax=2.5,
+			ymin=-pi/2-pi/4, ymax=pi/2+pi/4,
+			xtick={-1,1},
+			ytick={-1.5708, 1.5708},
+			yticklabels={
+				$-\frac{\pi}{2}$, $\frac{\pi}{2}$
+			},
+			xlabel={$x$}, ylabel={$y$},
+			% grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, domain=-1:1, samples=30] {arcsine(x)} node[pos=0.5, above left] {$y=\sin^{-1}(x)$};
+			% Plot points
+			\pointlabeled{(-1,-pi/2)}{left}{\left(-1,-\frac{\pi}{2}\right)}
+			\pointlabeled{(1,pi/2)}{right}{\left(1,\frac{\pi}{2}\right)}
+			\point{(0,0)}
+			\end{axis}
+		\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\begin{Note}
+	\begin{center}
+	\begin{tikzpicture}
+		% Define Function
+		\pgfmathdeclarefunction{cosine}{1}{\pgfmathparse{cos(#1 r)}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		scale only axis, axis equal,
+		width=0.6\linewidth, height=1.25in,
+		xmin=-pi-pi/4, xmax=2*pi+pi/4,
+		ymin=-2, ymax=2,
+		xtick={
+			-3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318
+		},
+		xticklabels={
+			$-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$
+		},
+		ytick={-1,...,1},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\addplot[\fcolorthree, ultra thick, dashed, domain=-pi-pi/4:2*pi+pi/4, samples=40] {cosine(x)} node[pos=0.95, above left] {$y=\cos(x)$};
+		\addplot[\fcolorone, ultra thick, domain=0:pi, samples=20] {cosine(x)};
+		% Plot points
+		\pointlabeled{(0,1)}{above right}{(0,1)}
+		\pointlabeled{(pi/2,0)}{above right}{\left( \frac{\pi}{2},0 \right)}
+		\pointlabeled{(pi,-1)}{below}{(\pi,-1)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{multicols}{2}
+		To graph $y=\cos^{-1}(x)=\arccos(x)$, reflect the graph of the restricted sine function over the line $y=x$. The inverse cosine function has the following domain and range:
+		\begin{align*}
+		\text{Domain: } & [-1,1] &
+		\text{Range: } & \left[ 0 , \pi \right]
+		\end{align*}
+
+		\columnbreak
+
+		\begin{center}
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{arccosine}{1}{\pgfmathparse{rad(acos(#1))}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			scale only axis, axis equal,
+			width=2in, height=1.3in,
+			xmin=-2.75, xmax=2.25,
+			ymin=0-pi/4, ymax=pi+pi/4,
+			xtick={-1,1},
+			ytick={1.5708, 3.14159},
+			yticklabels={
+				, $\pi$
+			},
+			xlabel={$x$}, ylabel={$y$},
+			% grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, domain=-1:1, samples=30] {arccosine(x)} node[pos=0.5, below left] {$y=\cos^{-1}(x)$};
+			% Plot points
+			\pointlabeled{(-1,pi)}{above}{(-1,\pi)}
+			\pointlabeled{(0,pi/2)}{above right}{\left(0,\frac{\pi}{2}\right)}
+			\pointlabeled{(1,0)}{above right}{(1,0)}
+			\end{axis}
+		\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\newpage
+
+
+\subsection*{Inverse Tangent}
+
+\begin{Definition}
+	The \emph{inverse tangent} function (or \emph{arctangent} function) is the inverse of the the restricted tangent function, $y=\tan(x)$ for $-\frac{\pi}{2} < x < \frac{\pi}{2}$.
+\end{Definition}
+
+\begin{Note}
+	\begin{center}
+	\begin{tikzpicture}
+		% Define Function
+		\pgfmathdeclarefunction{tangent}{1}{\pgfmathparse{tan(#1 r)}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		scale only axis, axis equal,
+		width=\linewidth, height=2.4in,
+		xmin=-3*pi/2-pi/4, xmax=7*pi/2+pi/4,
+		ymin=-3.5, ymax=3.5,
+		xtick={
+			-4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.424778, 10.99557
+		},
+		xticklabels={
+			$-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$, $\frac{7\pi}{2}$
+		},
+		ytick={-3,...,3},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\addplot[<->, \fcolorthree, ultra thick, dashed, domain=-3*pi/2:-pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+		\addplot[<->, \fcolorone, ultra thick, domain=-pi/2:pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+		\addplot[<->, \fcolorthree, ultra thick, dashed, domain=pi/2:3*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)} node[pos=0.85, above left] {$y=\tan(x)$};
+		\addplot[<->, \fcolorthree, ultra thick, dashed, domain=3*pi/2:5*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+		\addplot[<->, \fcolorthree, ultra thick, dashed, domain=5*pi/2:7*pi/2, restrict y to domain=-3.5:3.5, samples=30] {tangent(x)};
+		% Plot asymptotes
+		\vasymptote[\fcolorthree]{-3*pi/2}
+		\vasymptote{-pi/2}
+		\vasymptote{pi/2}
+		\vasymptote[\fcolorthree]{3*pi/2}
+		\vasymptote[\fcolorthree]{5*pi/2}
+		\vasymptote[\fcolorthree]{7*pi/2}
+		% Plot points
+		\pointlabeled{(0,0)}{below right}{(0,0)}
+		\pointlabeled{(pi/4,1)}{right}{\left(\frac{\pi}{4},1\right)}
+		\point{(-pi/4,-1)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+
+	To graph $y=\tan^{-1}(x)=\arctan(x)$, reflect the graph of the restricted tangent function over the line $y=x$. The inverse tangent function has the following domain and range:
+	\begin{align*}
+	\text{Domain: } & (-\infty,\infty) &
+	\text{Range: } & \left( -\frac{\pi}{2} , \frac{\pi}{2} \right)
+	\end{align*}
+
+	\begin{center}
+	\begin{tikzpicture}
+		% Define Function
+		\pgfmathdeclarefunction{arctangent}{1}{\pgfmathparse{rad(atan(#1))}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		scale only axis, axis equal,
+		width=0.8\linewidth, height=1.75in,
+		xmin=-5.25, xmax=5.25,
+		ymin=-pi/2-pi/8, ymax=pi/2+pi/8,
+		xtick={-5,...,5},
+		ytick={-1.5708, -0.785398, 0.785398, 1.5708},
+		yticklabels={
+			$-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$
+		},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\addplot[<->, \fcolorone, ultra thick, domain=-5.25:5.25, samples=30] {arctangent(x)} node[pos=0.8, below right] {$y=\tan^{-1}(x)$};
+		% Plot asymptotes
+		\hasymptote{-pi/2}
+		\hasymptote{pi/2}
+		% Plot points
+		\pointlabeled{(-1,-pi/4)}{above left}{\left(-1,-\frac{\pi}{4}\right)}
+		\point{(0,0)}
+		\pointlabeled{(1,pi/4)}{below right}{\left(1,\frac{\pi}{4}\right)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{Note}
+
+
+\subsection*{Ranges of the Inverse Trigonometric Functions}
+
+\begin{Note}
+	You may use the following diagrams to aid in recalling the ranges of the arcsine, arccosine, and arctangent functions. All three of these functions output angles limited to two of the four quadrants.
+	\begin{multicols}{3}
+		$y=\sin^{-1}(x)$
+
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[
+				axis x line=center,
+				axis y line=middle,
+				axis equal,
+				width=\linewidth,
+				height=1.5in,
+				xmin=-1.1, xmax=1.3,
+				ymin=-1.1, ymax=1.3,
+				ticks=none,
+				xlabel={$x$}, ylabel={$y$},
+				% xlabel style={yshift=-1.2em},
+			]
+			% Draw Circle
+			\draw[\fcolorthree, ultra thick, dotted] (0,0) circle (1);
+			% Shade Quadrants IV and I
+			\draw[\fcolorone, ultra thick, fill, fill opacity=0.6] (0,1) arc (90:-90:1) -- cycle;
+			\end{axis}
+		\end{tikzpicture}
+		\[ \text{Range: } \left[ -\frac{\pi}{2}, \frac{\pi}{2} \right] \]
+
+		\columnbreak
+
+		$y=\cos^{-1}(x)$
+
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[
+				axis x line=center,
+				axis y line=middle,
+				axis equal,
+				width=\linewidth,
+				height=1.5in,
+				xmin=-1.1, xmax=1.3,
+				ymin=-1.1, ymax=1.3,
+				ticks=none,
+				xlabel={$x$}, ylabel={$y$},
+				% xlabel style={yshift=-1.2em},
+			]
+			% Draw Circle
+			\draw[\fcolorthree, ultra thick, dotted] (0,0) circle (1);
+			% Shade Quadrants I and II
+			\draw[\fcolorone, ultra thick, fill, fill opacity=0.6] (1,0) arc (0:180:1) -- cycle;
+			\end{axis}
+		\end{tikzpicture}
+		\[ \text{Range: } [0, \pi] \]
+
+		\columnbreak
+
+		$y=\tan^{-1}(x)$
+
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[
+				axis x line=center,
+				axis y line=middle,
+				axis equal,
+				width=\linewidth,
+				height=1.5in,
+				xmin=-1.1, xmax=1.3,
+				ymin=-1.1, ymax=1.3,
+				ticks=none,
+				xlabel={$x$}, ylabel={$y$},
+				% xlabel style={yshift=-1.2em},
+			]
+			% Draw Circle
+			\draw[\fcolorthree, ultra thick, dotted] (0,0) circle (1);
+			% Shade Quadrants IV and I
+			\draw[\fcolorone, ultra thick, fill, fill opacity=0.6] (0,1) arc (90:-90:1);
+			\draw[\fcolortwo, ultra thick, dashed] (0,-1) -- (0,1);
+			\end{axis}
+		\end{tikzpicture}%
+		\[ \text{Range: } \left( -\frac{\pi}{2}, \frac{\pi}{2} \right) \]
+	\end{multicols}
+\end{Note}

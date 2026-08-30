@@ -1,0 +1,343 @@
+% ============================================================
+% PACKAGES, FORMATTING, AND CUSTOM COMMANDS
+% ============================================================
+% This file holds all of the shared setup: LaTeX packages, page
+% layout, colors, the TikZ/graphing commands used throughout the
+% workbook, margin-note commands, and the document title/author.
+%
+% This file in turn loads one other shared file from this same
+% folder:
+%   - Preamble - Environment Definitions.tex  (Theorem/Definition/
+%     Example/Exercise/Note boxes and their colors)
+% ============================================================
+
+\usepackage[titletoc]{appendix}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{gensymb}
+
+% To output a single tex file rather than referencing other files, use https://gitlab.com/latexpand/latexpand
+
+%	%	%	%	%	%
+%	Look & Layout	%
+%	%	%	%	%	%
+
+\usepackage[T1]{fontenc}	% For real underscores. Turns pipe character into pipe instead of emdash. Use ---, instead.
+\usepackage{mathpazo}
+
+% Emphasized text bold and italic
+\let\emph\relax % there's no \RedeclareTextFontCommand
+\DeclareTextFontCommand{\emph}{\bfseries\em}
+
+\usepackage[margin=1in,marginparwidth=0.75in]{geometry}
+\usepackage{multicol}
+
+\everymath{\displaystyle}
+
+% For rubber ducks. Very important.
+% http://mirrors.ctan.org/graphics/pgf/contrib/tikzducks/tikzducks-doc.pdf
+% https://github.com/samcarter/tikzducks
+\usepackage{tikzducks}
+\usepackage{wrapfig}
+
+% For ascii art animals. Not AS important, but still very important.
+\usepackage{ducksay}
+
+% Optional centered columns in tabular (useful for data tables)
+\usepackage{array}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+\usepackage[inline,shortlabels]{enumitem}
+
+% Adjust the bullet styles for bulleted lists using itemize. It's nice to change the level ii style so it doesn't look like a minus sign.
+% % Default style:
+% \renewcommand{\labelitemi}{\textbullet}% bullet
+% \renewcommand{\labelitemii}{\normalfont\bfseries \textendash}% --
+% \renewcommand{\labelitemiii}{\textasteriskcentered}% *
+% \renewcommand{\labelitemiv}{\textperiodcentered}% .
+% Custom style:
+\renewcommand{\labelitemi}{$\blacktriangleright$}
+\renewcommand{\labelitemii}{$\triangleright$}
+% Other alternatives (some may require amssymb package)
+% $\blacktriangleright$, $\blacksquare$, $\bullet$, $\blacklozenge$, $\star$, $\blacktriangleright$
+
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+% Allows subfigures for appendix: library of basic functions
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Compact chapter headings
+\usepackage[compact]{titlesec}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TURN OFF SECTION NUMBERING FOR VIDEOS %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Optional no numbering on chapters/sections and/or examples
+\usepackage{ifthen}
+\newboolean{numberedsections}
+\setboolean{numberedsections}{true}
+% Note: The "Preamble - Environment Definitions" document also uses this boolean to alter the example and exercise environments.
+\newboolean{numberedexamples}
+\setboolean{numberedexamples}{true}
+
+% Code depends on the boolean "numberedsections"
+\ifthenelse{\boolean{numberedsections}}{%
+  % Numbered sections and chapters
+    \titleformat{\chapter}[display]
+        {\normalfont\bfseries\filcenter}{}{-10em}
+        {\titlerule[1.5pt]\vspace{2ex} \LARGE Chapter \thechapter{}: }[\vspace{1ex}{\titlerule[1.5pt]}]
+    \titleformat{name=\chapter,numberless}[display]
+        {\normalfont\LARGE\bfseries}{}{1ex}
+        {\vspace{2ex}}[\vspace{1ex}]
+}{%
+  % Unnumbered sections and chapters
+    \titleformat{\chapter}[display]
+        {\normalfont\bfseries\filcenter}{}{-10em}
+        {\titlerule[1.5pt]\vspace{2ex} \LARGE }[\vspace{1ex}{\titlerule[1.5pt]}]
+    \titleformat{name=\chapter,numberless}[display]
+        {\normalfont\LARGE\bfseries}{}{1ex}
+        {\vspace{2ex}}[\vspace{1ex}]
+    \titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{}
+
+    % Eliminate numbering in headers
+    \usepackage{fancyhdr}
+
+    \pagestyle{fancy}
+    \renewcommand{\chaptermark}[1]{\markboth{\slshape\MakeUppercase{#1}}{}}
+    \renewcommand{\sectionmark}[1]{\markright{\slshape\MakeUppercase{#1}}}
+    \fancyhead{}
+    \fancyhead[LE,RO]{\thepage}
+    \fancyhead[LO]{\rightmark}
+    \fancyhead[RE]{\leftmark}
+    \fancyfoot{} % Clear footer content
+}
+
+% Footnotes
+% Change symbol for footnotes in boxed environments.
+\renewcommand{\thempfootnote}{$\dagger$}
+
+% Longtable is used for the function transformation appendix
+\usepackage{longtable}
+
+
+%   %   %   %   %   %
+%   Margin Notes    %
+%   %   %   %   %   %
+
+
+\usepackage{marginnote}
+\usepackage{qrcode}
+\qrset{height=1.5cm}
+
+% Silences a harmless "Missing character ... in font nullfont" warning
+% that shows up in the compile log whenever a \MarginQR note lands near
+% a page break. It comes from an internal, invisible zero-width probe
+% (used by the margin-note/page-break machinery to figure out where a
+% note lands) that briefly types a stray length value in \nullfont --
+% a font with no visible glyphs by design, so nothing is ever actually
+% missing from the page. \tracinglostchars only controls whether this
+% gets logged, not how anything is typeset, so this has no effect on
+% the rendered PDF (confirmed identical page count/output with and
+% without it).
+\tracinglostchars=0
+
+% For pencil, play button and other symbols
+\usepackage{fontawesome}
+
+% xstring provides \IfEqCase, used below by \MarginQR, \MarginRef, and
+% \MarginNote to pick an icon from their optional argument.
+\usepackage{xstring}
+
+% To insert QR codes in the margin, use this format:
+% \MarginQR[icon type]{Multiline Text}{url}
+% Icon types: link, video, desmos, leave blank for no icon
+\newcommand{\MarginQR}[3][]{\marginnote{\tiny 
+    \IfEqCase{#1}{%
+    {}{}%
+    {link}{\faLink{} }%
+    {video}{\faPlay{} }%
+    {desmos}{\faAreaChart{} }%
+    {code}{\faCode{} }%
+    % you can add more cases here as desired
+    }[\PackageError{MarginQR}{Undefined option for icon: #1}{}]%
+    \textbf{#2} \\[1ex]
+    \qrcode{#3}}
+}
+
+% \MarginRef[icon type]{Multiline Text}
+\newcommand{\MarginRef}[2][]{\marginnote{\scriptsize 
+    \IfEqCase{#1}{%
+    {}{}%
+    {book}{\faBook{} }%
+    {link}{\faLink{} }%
+    % you can add more cases here as desired
+    }[\PackageError{MarginRef}{Undefined option for icon: #1}{}]%
+    \textbf{Reference} \\ #2}
+}
+
+% \MarginNote[icon type]{Title Text}{Body Text}
+\newcommand{\MarginNote}[3][]{\marginnote{\scriptsize 
+    \IfEqCase{#1}{%
+    {}{}%
+    {caution}{\faExclamationTriangle{} }%
+    {bullhorn}{\faBullhorn{} }%
+    {group}{\faComments{} }%
+    {calculator}{\faCalculator{} }%
+    {check}{\faCheckCircle{} }%
+    {anchor}{\faAnchor{} }%
+    {gears}{\faGears{} }%
+    {hint}{\faLightbulbO{} }%
+    % you can add more cases here as desired
+    }[\PackageError{MarginNote}{Undefined option for icon: #1}{}]%
+    \textbf{#2} \\[1ex]
+    #3}
+}
+
+
+%   %   %   %   %   %   %   %   %
+%   Environment Definitions     %
+%   %   %   %   %   %   %   %   %
+
+% Environment definitions (including color definitions)
+% Definition, Note, Example, Exercise, Calculus, Objective, etc.
+\input{./Shared TeX Files/Preamble - Environment Definitions}
+
+
+%	%	%	%	%
+%	Graphing	%
+%	%	%	%	%
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.12}
+% For inverse function graphic
+\usetikzlibrary{positioning,shapes,fit,calc,decorations.pathmorphing,angles,quotes}
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+% Use this for triangles and that sort of thing
+\usepackage{tkz-euclide}
+% tkz-euclide alters the default arrowhead style. Reset it as "{Classical TikZ Rightarrow}" here.
+% Other options include to, To, stealth, latex, Straight Barb... but some of these will cause weird issues at the end of wavy functions (like sine or cosine).
+\tikzset{>={Classical TikZ Rightarrow}}
+
+% Define Colors
+% Uses colors defined in Preamble - Environment Definitions
+\newcommand{\fcolorone}{\THMcolor}
+\newcommand{\fcolortwo}{\DEFcolor}
+\newcommand{\fcolorthree}{\NOTEcolor}
+\newcommand{\fcolorasy}{\DEFcolor}
+
+\definecolor{cadmiumgreen}{rgb}{0.0, 0.42, 0.24}
+\definecolor{cadmiumred}{rgb}{0.89, 0.0, 0.13}
+\newcommand{\mygreen}{cadmiumgreen}
+\newcommand{\myred}{cadmiumred}
+
+% Define Asymptotes
+\newcommand{\vasymptote}[2][\fcolorasy]{
+	\draw [dashed, ultra thick, #1] ({rel axis cs:0,0} -| #2,0) -- ({rel axis cs:0,1} -| #2,0);
+}
+\newcommand{\hasymptote}[2][\fcolorasy]{
+	\draw [dashed, ultra thick, #1] ({rel axis cs:0,0} |- 0,#2) -- ({rel axis cs:1,0} |- 0,#2);
+}
+
+
+% Plot points and holes
+\newcommand{\point}[2][\fcolorone]{\draw[#1, fill] #2 circle (2.5pt);}
+\newcommand{\pointlabeled}[4][\fcolorone]{\draw[#1, fill] #2 circle (2.5pt) node[#3] {$#4$};}
+% The below code will give point labels a bit of a transparent background. The problem is that this doesn't work well in environments that don't have a white background.
+% \newcommand{\pointlabeled}[4][\fcolorone]{\draw[#1, fill] #2 circle (2.5pt) node[rounded corners=0.5cm, fill=white, opacity=.5, text opacity=1, #3] {$#4$};}
+\newcommand{\hole}[2][\fcolorone]{\draw[#1, fill=white, ultra thick] #2 circle (2.5pt);}
+
+% Indicate large angles (more than once around the unit circle)
+\newcommand\bigangle[4][]{% 
+	\draw[->, \fcolorone, ultra thick, domain=0:#2, variable=\t, samples=150, #1]
+	plot ({.35*(\t+#2/2)*cos(\t)/(#2)},{.35*(\t+#2/2)*sin(\t)/(#2)}) node[#4] {#3};
+}
+
+% Small axis labels
+\pgfplotsset{every tick label/.append style={font=\footnotesize}}
+
+% Draws blanks axes.
+% Without optional argument, defaults to textwidth and 2.5 in high
+% \BlankAxes{xmin}{xmax}{ymin}{ymax}
+% Can override width and height with optional arguments
+% \BlankAxes[optional arguments]{xmin}{xmax}{ymin}{ymax}
+\newcommand{\BlankAxes}[5][]{%
+    \begin{tikzpicture}
+        \begin{axis}[axis x line=middle,
+            axis y line=middle,
+            scale only axis,
+            xmin=#2-0.5, xmax=#3+0.5,
+            ymin=#4-0.5, ymax=#5+0.5,
+            xtick={#2,...,#3}, ytick={#4,...,#5},
+            xlabel={$x$}, ylabel={$y$},
+            width=0.9*\linewidth, height=2.5in,
+            grid=both, grid style={thick, draw=gray, dotted},
+            #1
+            ]
+        \end{axis}
+    \end{tikzpicture}
+}
+\newcommand{\BlankAxesNoLabels}[5][]{%
+\begin{tikzpicture}
+    \begin{axis}[axis x line=middle,
+        axis y line=middle,
+        scale only axis,
+        xmin=#2-0.5, xmax=#3+0.5,
+        ymin=#4-0.5, ymax=#5+0.5,
+        xtick={#2,...,#3}, ytick={#4,...,#5},
+        xticklabels={}, yticklabels={},
+        xlabel={}, ylabel={},
+        width=0.9*\linewidth, height=2.5in,
+        grid=both, grid style={thick, draw=gray, dotted},
+        #1
+        ]
+    \end{axis}
+\end{tikzpicture}
+}
+
+% collcell is required by the TabularArrows/DrawArrow system (arrows
+% drawn above/below a row of a table, adapted from Peter Grill's code
+% -- see the Acknowledgements) used only in "Exponential Functions.tex".
+% The package itself has to be loaded here in the preamble (packages
+% can't be loaded after \begin{document}), but the \newcommand/
+% \newenvironment definitions built on top of it now live directly in
+% that one file, next to the only place they're used.
+\usepackage{collcell}
+
+%	%	%	%	%	%   %
+%	My Other Commands	%
+%	%	%	%	%	%   %
+
+
+% Common Math Commands
+\newcommand{\limit}[3][]{\lim_{#2\rightarrow{#3}^{#1}}}	% ex. \limit[-]{h}{2}
+\newcommand{\units}[1]{\mathrm{#1}}
+
+% Show last update date in bottom right corner
+\usepackage{draftwatermark}
+\DraftwatermarkOptions{
+	angle=0,
+	fontsize=6pt,
+	colorspec=0.9,
+	hanchor=r, vanchor=b,
+	hpos=0.99\paperwidth, vpos=0.99\paperheight
+	}
+\SetWatermarkText{\today}
+\usepackage[yyyymmdd]{datetime}
+\renewcommand{\dateseparator}{.}
+
+\title{Precalculus Workbook \faPencil{} \\ with Connections to Calculus}
+\author{\href{mailto:Reeve\_Hunter@baylor.edu}{Dr. Reeve Hunter} \\ Baylor Mathematics Department}
+% \author{Baylor Mathematics Department}
+\date{Last revised: \today}
+
+
+%   %   %   %
+%   TODOS   %
+%   %   %   %
+
+\usepackage[textsize=scriptsize,color=orange!50]{todonotes}

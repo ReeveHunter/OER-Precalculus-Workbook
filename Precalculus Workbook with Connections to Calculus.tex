@@ -1,0 +1,339 @@
+% ============================================================
+% PRECALCULUS WORKBOOK -- PUBLIC EDITION
+% ============================================================
+% This is the public/OER release version: a standalone document,
+% textbook-agnostic. Chapter and section titles use simplified
+% wording, chapters are grouped the way a typical precalculus text
+% groups them, and section numbers run contiguously (1.1, 1.2,
+% 1.3, ...) instead of matching any particular textbook's numbering.
+% ============================================================
+
+\documentclass{book}
+\input{./Shared TeX Files/Preamble - Packages and Formatting}
+
+\begin{document}
+
+
+%%%%%%%%%%%%%%
+% TITLE & TOC
+
+\frontmatter
+
+\maketitle
+\tableofcontents
+
+% The following will get rid of "CONTENTS" in the header after the TOC
+\clearpage
+\markboth{}{}
+
+%%%%%%%%%%%%%%%%%%%
+% Acknowledgements
+
+\chapter*{Acknowledgements}
+
+\input{0 Front Matter/Acknowledgements.tex}
+
+\cleardoublepage
+
+
+%%%%%%%%%%%%%%%
+% MAIN CONTENT
+
+\mainmatter
+
+% % % % %
+% Part I
+%\part{Basics of Functions}
+%\label{FUN} % Function Foundations
+
+
+% Chapter 1
+\chapter{Function Foundations and Operations}
+\label{FUN:Basics}
+\label{FUN:Ops}
+
+% Section 1.1
+\section{Function Basics}
+\label{FUN:Basics:Basics}
+\label{SEC:FunctionBasics}
+
+\input{1 Functions and How They Change/Function Basics}
+
+\cleardoublepage
+
+% Section 1.2
+\section{Average Rate of Change}
+\label{FUN:Basics:AROC}
+\label{SEC:AverageRateOfChange}
+
+\input{1 Functions and How They Change/Average Rate of Change}
+
+\cleardoublepage
+
+% Section 1.3
+\section{Graphs and Behavior of Functions}
+\label{FUN:Basics:Graphs}
+\label{SEC:RatesAndConcavity}
+
+\input{1 Functions and How They Change/Instantaneous Rate of Change and Concavity}
+
+\cleardoublepage
+
+% Section 1.4
+\section{End Behavior and Introduction to Limit Notation}
+\label{FUN:Basics:EndBehavior}
+\label{SEC:EndBehaviorAndLimits}
+
+\input{1 Functions and How They Change/End Behavior and Limits}
+
+\cleardoublepage
+
+% Section 1.5
+\section{Combining Functions}
+\label{FUN:Ops:BuildingFuncs}
+\label{SEC:CombiningAndComposingFunctions}
+
+\input{2 Operations on Functions and Graphs/Combining and Composing Functions}
+
+\cleardoublepage
+
+% Section 1.6
+\section{Inverse Functions}
+\label{FUN:Ops:InverseFuncs}
+\label{SEC:InverseFunctions}
+
+\input{2 Operations on Functions and Graphs/Inverse Functions}
+
+\cleardoublepage
+
+% Section 1.7
+\section{Transformations of Functions}
+\label{FUN:Ops:TransOfGraphs}
+\label{SEC:TransformationsOfFunctions}
+
+\input{2 Operations on Functions and Graphs/Transformations of Functions}
+
+\cleardoublepage
+
+
+% % % % %
+% Part II
+%\part{Four Major Classes of Functions}
+%\label{LPREL}
+
+% Chapter 2
+\chapter{Linear, Polynomial, and Rational Functions}
+\label{LPREL:LinPolyRat}
+
+% Section 2.1
+\section{Linear Functions}
+\label{LPREL:LinPolyRat:Lin}
+\label{SEC:LinearFunctions}
+
+\input{3 Linear and Exponential Functions/Linear Functions}
+
+\cleardoublepage
+
+% Section 2.2
+\section{Quadratic Functions}
+\label{LPREL:LinPolyRat:Quad}
+\label{SEC:QuadraticFunctions}
+
+\input{5 Polynomial and Rational Functions/Quadratic Functions}
+
+\cleardoublepage
+
+% Section 2.3
+\section{Zeros of Polynomials}
+\label{LPREL:LinPolyRat:Zeros}
+\label{SEC:ZerosOfPolynomials}
+
+\input{5 Polynomial and Rational Functions/Zeros of Polynomials}
+
+\cleardoublepage
+
+% Section 2.4
+\section{Graphs of Polynomials}
+\label{LPREL:LinPolyRat:PolyGraphs}
+\label{SEC:GraphsOfPolynomials}
+
+\input{5 Polynomial and Rational Functions/Graphs of Polynomials}
+
+\cleardoublepage
+
+% Section 2.5
+\section{Rational Functions}
+\label{LPREL:LinPolyRat:RatFuncs}
+\label{SEC:RationalFunctions}
+
+\input{5 Polynomial and Rational Functions/Rational Functions}
+
+\cleardoublepage
+
+
+% Chapter 3
+\chapter{Exponential and Logarithmic Functions}
+\label{LPREL:ExpLog}
+
+% Section 3.1
+\section{Exponential Functions}
+\label{LPREL:ExpLog:Exp}
+\label{SEC:ExponentialFunctions}
+
+\input{3 Linear and Exponential Functions/Exponential Functions}
+
+\cleardoublepage
+
+% Section 3.2
+\section{Modeling with Exponential Functions}
+\label{LPREL:ExpLog:ModelingWithExp}
+\label{SEC:ModelingWithExponentialFunctions}
+
+\input{3 Linear and Exponential Functions/Modeling with Exponential Functions}
+
+\cleardoublepage
+
+% Section 3.3
+\section{Logarithms}
+\label{LPREL:ExpLog:LogProp}
+\label{SEC:IntroductionToLogarithms}
+
+\input{4 Logarithmic Functions/Introduction to Logarithms}
+
+\cleardoublepage
+
+% Section 3.4
+\section{Properties of Logarithms}
+\label{LPREL:ExpLog:LogLaws}
+\label{SEC:PropertiesOfLogarithms}
+
+\input{4 Logarithmic Functions/Properties of Logarithms}
+
+\cleardoublepage
+
+% Section 3.5
+\section{Solving Exponential and Logarithmic Equations}
+\label{LPREL:ExpLog:LogAndExpEqns}
+\label{SEC:SolvingExponentialAndLogarithmicEquations}
+
+\input{4 Logarithmic Functions/Solving Exponential and Logarithmic Equations}
+
+\cleardoublepage
+
+
+% % % % % %
+% Part III
+%\part{Trigonometry}
+%\label{TRIG}
+
+
+% Chapter 4
+\chapter{Trigonometric Functions}
+\label{TRIG:Basics}
+
+% Section 4.1
+\section{Angles}
+\label{TRIG:Basics:Angles}
+\label{SEC:AnglesAndTriangleBasics}
+
+\input{6 Foundations of Trigonometry/Angles and Triangle Basics}
+
+\cleardoublepage
+
+% Section 4.2
+\section{The Six Basic Trigonometric Functions}
+\label{TRIG:Basics:TrigDefnRtTri}
+\label{SEC:SixTrigonometricFunctions}
+
+\input{6 Foundations of Trigonometry/The Six Trigonometric Functions}
+
+\cleardoublepage
+
+% Section 4.3
+\section{Trigonometric Functions Using The Unit Circle}
+\label{TRIG:Basics:TrigDefnUnitCircle}
+\label{SEC:TheUnitCircle}
+
+\input{6 Foundations of Trigonometry/The Unit Circle}
+
+\cleardoublepage
+
+% Section 4.4
+\section{Graphs of Sine and Cosine}
+\label{TRIG:Basics:SinAndCosGraphs}
+\label{SEC:GraphsOfSineAndCosine}
+
+\input{7 Graphs and Periodicity of Trigonometric Functions/Graphs of Sine and Cosine}
+
+\cleardoublepage
+
+% Section 4.5
+\section{Graphs of the Other Trigonometric Functions}
+\label{TRIG:Basics:OtherBasicTrigGraphs}
+\label{SEC:GraphsOfOtherTrigFunctions}
+
+\input{7 Graphs and Periodicity of Trigonometric Functions/Graphs of the Other Trigonometric Functions}
+
+\cleardoublepage
+
+% Section 4.6
+\section{Inverse Trigonometric Functions}
+\label{TRIG:Equations:InvTrig}
+\label{SEC:InverseTrigonometricFunctions}
+
+\input{8 Trigonometric Equations and Inverses/Inverse Trigonometric Functions}
+
+\cleardoublepage
+
+% Section 4.7
+\section{Solving Trigonometric Equations}
+\label{TRIG:Equations:TrigEqns}
+\label{SEC:SolvingTrigonometricEquations}
+
+\input{8 Trigonometric Equations and Inverses/Solving Trigonometric Equations}
+
+
+%%%%%%%%%%%%%
+% APPENDICES
+
+\begin{appendices}
+
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\filcenter}{}{-10em}
+{\titlerule[1.5pt]\vspace{2ex} \LARGE Appendix \thechapter{}: }[\vspace{1ex}{\titlerule[1.5pt]}]
+
+\crefalias{chapter}{appendix}
+
+\appendixpage
+\noappendicestocpagenum
+\addappheadtotoc
+
+\chapter{Library of Basic Functions}
+\label{Appendix:FunctionLibrary}
+
+\input{0 Appendices/A - Library of Functions.tex}
+
+\chapter{Transformations of Functions}
+\label{Appendix:TransformationsExplained}
+
+\input{0 Appendices/B - Transformations of Functions.tex}
+
+\chapter{The Unit Circle and Reference Angles}
+\label{Appendix:UnitCircle}
+
+\input{0 Appendices/C - The Unit Circle and Reference Angles.tex}
+
+\chapter{Graphs of the Trigonometric \& Inverse Trigonometric Functions}
+\label{Appendix:TrigonometricGraphs}
+
+\input{0 Appendices/D - Graphs of the Trigonometric and Inverse Trigonometric Functions.tex}
+
+\chapter{Learning Objectives}
+\label{Appendix:LearningObjectives}
+
+\input{./Shared TeX Files/Learning Objectives}
+
+\end{appendices}
+
+
+\end{document}

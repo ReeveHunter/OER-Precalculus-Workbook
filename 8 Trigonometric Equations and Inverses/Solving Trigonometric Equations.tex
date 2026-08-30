@@ -1,0 +1,185 @@
+\subsection*{Solving Basic Trigonometric Equations Using the Unit Circle}
+
+\begin{Note}
+	We can often solve trigonometric equations by following these steps:
+	\begin{enumerate}
+		\item Rewrite all trigonometric functions in terms of sine, cosine, or tangent.
+		\item Isolate the trigonometric term.
+		\item Use the unit circle to determine the solutions.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Determine all the solutions to the following trigonometric equations in the given intervals.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $2\sin(x)=-\sqrt{3}$ in $[-\pi,\pi]$
+			\item $\tan^2(x)=1$ in $[0,2\pi]$
+			\item $6 = 3 \csc^2(x)$ in $\left[-\frac{\pi}{2},\frac{3\pi}{2}\right]$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Note}
+	Many basic trigonometric equations, like $\sin(\theta)=1/2$, have infinitely many solutions (as there are infinitely many angles that have a sine value of $1/2$). Using the unit circle, we can determine two angles between $0$ and $2\pi$ that satisfy $\sin(\theta)=1/2$: $\theta=\pi/6$ and $\theta=5\pi/6$. Any angle coterminal with $\theta=\pi/6$ or $\theta=5\pi/6$ will also be a solution to $\sin(\theta)=1/2$.
+	\begin{align*}
+		\sin(\theta) &= \frac{1}{2} && \longrightarrow &
+		\theta &= \frac{\pi}{6} + 2\pi k, \quad \theta = \frac{5\pi}{6} + 2\pi k \tag{for any integer $k$}
+	\end{align*}
+\end{Note}
+
+
+\begin{Example}
+	Determine all possible solutions to the following trigonometric equations.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $\cos(t)=-\frac{1}{2}$
+			\item $\sec(\theta)=-2$
+			\item $\sqrt{3}+3\tan(k)=0$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Solving Basic Trigonometric Equations Using Inverse Trigonometric Functions}
+
+\begin{Note}
+	We may use inverse trigonometric functions to find one solution to a trigonometric equation. We then use our trigonometric function and unit circle knowledge to determine all other solutions.
+
+	If we try to solve $\sin(\theta)=1/2$ by calculating $\theta=\arcsin(1/2)$,
+	\MarginQR[desmos]{Multiple Solutions From One Solution}{https://www.desmos.com/calculator/x8n34f953o}
+	we only get one solution, $\theta=\pi/6$. We know, in fact, that there are infinitely many solutions: any angle coterminal with $\theta=\pi/6$ or $\theta=5\pi/6$ is a solution to $\sin(\theta)=1/2$.
+
+	\begin{multicols}{2}
+		In general, to solve $\sin(\theta)=k$ for some $0\leq k\leq 1$, use $\theta=\arcsin(k)$ to generate one solution (with $-\pi/2\leq\theta\leq\pi/2$). Another solution can be calculated using symmetry: determine another point on the unit circle with the same $y$-coordinate, and use symmetry to calculate the associated angle (in this case, $\pi-\theta$).\footnote{To see how this works for equations involving cosine or tangent, explore the Desmos interactive linked in the margin.}
+		\columnbreak
+
+		\,\vspace{-3em}
+		\begin{center}
+			\begin{tikzpicture}
+				% Scale factor
+				\pgfmathsetmacro{\figscale}{1.5}
+				\pgfmathsetmacro{\axislength}{\figscale+0.1}
+				% Begin Axis
+				\tkzInit[xmin=-\axislength, xmax=\axislength, ymin=-\axislength, ymax=\axislength]
+				\tkzDrawX[label=]
+				\tkzDrawY[label=]
+				% Define point A, O, P, and X
+				\tkzDefPoint(0,0){O}
+				\tkzDefPoint(\figscale,0){A}
+				\tkzDefPoint(\figscale*sqrt(3)/2,\figscale/2){P}
+				\tkzDefPoint(-\figscale*sqrt(3)/2,\figscale/2){Q}
+				% Draw circle
+				\tkzDrawCircle[\fcolorthree, ultra thick](O,A)
+				% \tkzDrawArc[\fcolorthree, ultra thick](O,A)(X)
+				% Mark and label angles
+				\tkzDrawSegments[\fcolorone, ultra thick](A,O O,P)
+				\tkzMarkAngle[\fcolortwo, ultra thick, size=0.4*\figscale](A,O,P)
+				\tkzLabelAngle[\fcolortwo, pos=0.4*\figscale, right](A,O,P){$\theta=\arcsin(k)$}
+				\tkzDrawSegments[\fcolorone, ultra thick](A,O O,Q)
+				\tkzMarkAngle[\fcolortwo, ultra thick, size=0.4](A,O,Q)
+				\tkzLabelAngle[\fcolortwo, pos=0.6](A,O,Q){$\pi-\theta$}
+				% Mark and label point
+				\tkzDrawPoint[\fcolorone, size=5](P)
+				\tkzLabelPoint[\fcolorone, above right](P){$(x,k)$}
+				\tkzDrawPoint[\fcolorone, size=5](Q)
+				\tkzLabelPoint[\fcolorone, above left](Q){$(-x,k)$}
+			\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+	% Using this method allows one to solve trigonometric equations that cannot be solved using familiar angles and ratios from the unit circle.
+	% \begin{align*}
+	% 	\sin(\theta) &= \frac{6}{7} && \longrightarrow &
+	% 	\theta_1 &= \arcsin\left(\frac{6}{7}\right), \quad \theta_2 = \pi - \theta_1 = \pi - \arcsin\left(\frac{6}{7}\right)
+	% \end{align*}
+	% The full solution would then be $\theta = \arcsin\left(\frac{6}{7}\right) + 2\pi k$, $\pi - \arcsin\left(\frac{6}{7}\right) + 2\pi k$ for any integer $k$.
+\end{Note}
+
+
+\begin{Example}
+	In each example below, you are given one solution to the trigonometric equation. Determine another solution within $2\pi$ units of the given solution.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\cos(\theta)=k$, $\theta=\arccos(k)$.
+			\item $\tan(\theta)=t$, $\theta=\arctan(t)$.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+
+\subsection*{Solving Basic Trigonometric Equations Involving Multiple Trigonometric Functions}
+
+\begin{Note}
+	If trigonometric equations include multiple trigonometric functions that cannot easily be written in terms of a single trigonometric function, you may try grouping terms on one side of the equation and factoring out common terms. Then apply the zero-product property to break the equation down into two simpler equations.
+\end{Note}
+
+\begin{Example}
+	Determine all the solutions to the following trigonometric equations in the interval $[0,2\pi]$.
+	$$ 4\sin(x)\cos(x) = 2\sin(x) $$
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\begin{Example}
+	Determine all solutions to the following trigonometric equations.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $(3\sqrt{3}+6\cos(x))(\sqrt{2}+2\sin(x))=0$
+			\item $(2\sqrt{3}\sec(x)-4)(-3\csc(x)-6)=0$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% Use this code to produce similar problems
+% https://sagecell.sagemath.org/?z=eJylVEFugzAQvFfqHyzlAqlbBUhyy61P6M3igJy1sAR2a4yU53dt7OJUSCX0YMEsM7OzK2BH3kFIBUSNPZjGakOuoHQvlb__bKQZiMA7rvteK4IUqbFidE9sC2RU0hIuDe_g-WlHBqkmyYUwdqBFTQkraOkuw5exWZknoAqgQF7t1LZZUgduZCZqL_tPS66HzdpNYfnAZ1E5EUoaeiVgdnATwgYR13YW_ZkLm7SjEB1kcZ35XIpbSkpx-JQVRktKMfidl40llxGE8Alx6bTyOUSB-CcFO9SsqPcIs1v-wlstOWTs1Y2Q71PSAfGvxwFOTbCfKJ1zHCY4I1xwTklrnCvnHHcSnBEuOKekNc5HnzmsNmYe-FLmhLTG-eT3DHfOCJf2DI85n6c92_s928U920ec0bvh-Fvyr4woKBElngrPEc8Jz7meX7XAnXSoCBgbvfVjFx8z9zG0urtePswIE5mSrrFwy0T-DU6Qj7I=&lang=sage&interacts=eJyLjgUAARUAuQ==
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Apply a change of variables to solve an equation.
+		\item Apply previous techniques in a new context.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Determime the solutions to the following trigonometric equation in the given interval.
+	\MarginNote[hint]{Change the Varibale}{Try replacing $2t$ with $\theta$, and find all possible solutions to the new equation. Then replace $\theta$ with $2t$ and solve for $t$ in the given interval.}
+	$$ (-\sqrt{3}\sec(2t)+2)(3\tan(2t)-3) = 0, \quad \left[-\frac{\pi}{2},\frac{3\pi}{2}\right] $$
+\end{Exercise}
+\vfill
+
+\begin{Exercise}
+	Solve the following trigonometric equation using factoring by grouping.
+	$$ -4\sin(x)\tan(x) - 4\sqrt{3}\sin(x) - 2\sqrt{2}\tan(x) - 2\sqrt{6} = 0 $$
+	% $$ 4\cos(x) \sin(x) + 2\cos(x) - 4\sin(x) - 2  = 0 $$
+
+	% Use this link to generate more similar examples
+	% https://sagecell.sagemath.org/?z=eJyNkcFqxCAQhu-FvsPAXmJqIW567a1vIR7EVSIkumsM5PE7MUpsWNienH_yz_fr5AI_2linwS2TDjL6ADft_GRdqu_ShhkMVspPk3eAFuuxE_wEcdCwOBtB2aBG_f52gdk65ed96hs47ygTFDij1-2YHyE2V1KJPguGPrEBonRPprO3OKvpNHZO_W_cn7CXKZgzLMaMuqnyyNEtNLJZjVS4P4bkysw7wZlosdOs5EMN3ird8M8tjLQnXycK5HqCsARB-QLCakiPkHLBfA2UTwi1qRPHU9KS8qtovlg-e3EsIZvTDpTXxqQ5_CG0p187DhunzCx3P2kLBPPbUqINR_V6l-6GgL1ozL5rCvkLhVFGvTZZkl8f5ucv&lang=sage&interacts=eJyLjgUAARUAuQ==
+\end{Exercise}
+\vfill
+
+
+\newpage
+
+
+\thispagestyle{empty}
+
+\,\vfill
+\begin{center}
+	\ducksay[duck-family, body-mirrored=true]{Well...~that's the tail-end of it. \\ We've paddled across a pond of knowledge. \\ There's no waddling way we could learn more.}
+	%\ducksay[duck-family, body-mirrored=true]{Well...~that's a wrap, quackers. \\ We've paddled across a pond of knowledge. \\ There's no flocking way we could learn more.}
+\end{center}
+\vfill
+\hfill\duckthink[small-duck]{O RLY?}

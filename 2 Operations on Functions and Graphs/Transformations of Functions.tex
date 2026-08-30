@@ -1,0 +1,469 @@
+
+\MarginRef[link]{Check out \Cref{Appendix:TransformationsExplained}: \nameref{Appendix:TransformationsExplained} for explanations of each transformation with examples.}
+
+\subsection*{Changing the Equation of a Function and the Effects on the Graph}
+
+\begin{Note}
+	Given a function $f(x)$, we can make changes to the function through multiplication and addition:
+	\begin{align*}
+		g(x) &= af(bx+c)+d
+	\end{align*}
+	Each parameter above---$a$, $b$, $c$, and $d$---affects the graph in a different way.
+	\begin{itemize}
+		\item Vertical and Horizontal Shifts
+		\begin{itemize}
+			\item $\boldsymbol{d}$ is added to the output of $f(x)$ and is responsible for \emph{vertical shifts} up and down.
+			\item $\boldsymbol{c}$ is added to the input of $f(x)$ and is responsible for \emph{horizontal shifts} to the left or right.
+		\end{itemize}
+		\item Stretches, Compressions, and Reflections
+		\begin{itemize}
+			\item $\boldsymbol{a}$ multiplies the output of $f(x)$ and is responsible for \emph{vertical stretching or compressing} away from or toward the $x$-axis and possible \emph{reflection over the $\boldsymbol{x}$-axis} whenever $a<0$.
+			\item $\boldsymbol{b}$ multiplies with input of $f(x)$ and is responsible for \emph{horizontal compression or stretching} toward or away from the $y$-axis and possible \emph{reflection over the $\boldsymbol{y}$-axis} whenever $b<0$.
+		\end{itemize}
+	\end{itemize}
+\end{Note}
+
+\subsection*{Vertical and Horizontal Shifts}
+
+\begin{Note}
+	For $y=f(x)+d$, the graph of $f(x)$ is shifted up by $d$ units.
+	\MarginQR[desmos]{Interactive Transformations of Graphs}{https://www.desmos.com/calculator/f4io3aaahm}
+\end{Note}
+
+\begin{Example}
+	The graph of $f(x)$ is given below. Draw the graph of the following transformed functions.
+	\begin{multicols}{3}
+		\noindent
+		\begin{tikzpicture}
+			% Define function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1-3,2)-1}}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in, 
+			scale only axis,
+			xmin=-0.5, xmax=6.5,
+			ymin=-3.5, ymax=5.5,
+			xtick={0,...,6}, ytick={-3,...,5},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, , mark=none, domain=1:4, samples=60] {myfunc(x)} node[pos=.8, below right, align=center] {$f(x)$};
+			% Plot points
+			\point{(1,3)}
+			\point{(4,0)}
+			\end{axis}
+		\end{tikzpicture}
+
+	\columnbreak
+
+	\begin{enumerate}
+		\item Graph $y=f(x)+1$ \\
+		\hfill\BlankAxes[height=1.3in]{0}{6}{-3}{5}
+		\columnbreak
+		\item Graph $y=f(x)-2$ \\
+		\hfill\BlankAxes[height=1.3in]{0}{6}{-3}{5}
+	\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{-2em}
+
+\begin{Note}
+	For $y=f(x+c)$, the graph of $f(x)$ is shifted $|c|$ units left if $c>0$ and $|c|$ units right if $c<0$.
+	\MarginNote[caution]{Careful!}{The equation $y=f(x+3)$ shifts the graph of $f(x)$ horizontally by $-3$ units, not $3$ units.}
+\end{Note}
+
+\begin{Example}
+	The graph of $f(x)$ is given below. Draw the graph of the following transformed functions.
+	\begin{multicols}{3}
+		\noindent
+		\begin{tikzpicture}
+			% Define function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1-3,2)-1}}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in, 
+			scale only axis,
+			xmin=-0.5, xmax=6.5,
+			ymin=-3.5, ymax=5.5,
+			xtick={0,...,6}, ytick={-3,...,5},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, , mark=none, domain=1:4, samples=60] {myfunc(x)} node[pos=.8, below right, align=center] {$f(x)$};
+			% Plot points
+			\point{(1,3)}
+			\point{(4,0)}
+			\end{axis}
+		\end{tikzpicture}
+
+	\columnbreak
+
+	\begin{enumerate}
+		\item Graph $y=f(x+1)$ \\
+		\BlankAxes[height=1.3in]{0}{6}{-3}{5}
+		\columnbreak
+		\item Graph $y=f(x-2)$ \\
+		\BlankAxes[height=1.3in]{0}{6}{-3}{5}
+	\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Vertical Stretches, Compressions, and Reflections}
+
+\begin{Note}
+	For $y=af(x)$, the graph of $f(x)$ is stretched away from the $x$-axis by a factor of $a$ when $a>1$, compressed toward the $x$-axis when $0<a<1$, and reflected over the $x$-axis when $a=-1$.
+\end{Note}
+
+\begin{Example}
+	The graph of $f(x)$ is given below. Draw the graph of the following transformed functions.
+	\begin{multicols}{3}
+		\noindent
+		\begin{tikzpicture}
+			% Define function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1-3,2)-1}}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.8in, 
+			scale only axis,
+			xmin=-0.5, xmax=6.5,
+			ymin=-3.5, ymax=6.5,
+			xtick={0,...,6}, ytick={-3,...,6},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, , mark=none, domain=1:4, samples=60] {myfunc(x)} node[pos=.8, below right, align=center] {$f(x)$};
+			% Plot points
+			\point{(1,3)}
+			\point{(4,0)}
+			\end{axis}
+		\end{tikzpicture}
+
+	\columnbreak
+
+	\begin{enumerate}
+		\item Graph $y=2f(x)$ \\
+		\BlankAxes[height=1.6in]{0}{6}{-3}{6}
+		\columnbreak
+		\item Graph $y=-f(x)$ \\
+		\BlankAxes[height=1.6in]{0}{6}{-3}{6}
+	\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Horizontal Stretches, Compressions, and Reflections}
+
+\begin{Note}
+	For $y=f(bx)$, the graph of $f(x)$ is compressed toward the $y$-axis by a factor of $1/b$ when $b>1$, stretched away from the $y$-axis when $0<b<1$, and reflected over the $y$-axis when $b=-1$.
+\end{Note}
+
+\begin{Example}
+	The graph of $f(x)$ is given below. Draw the graph of the following transformed functions.
+	\begin{multicols}{3}
+		\noindent
+		\begin{tikzpicture}
+			% Define function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1-3,2)-1}}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.8in, 
+			scale only axis,
+			xmin=-5.5, xmax=5.5,
+			ymin=-2.5, ymax=4.5,
+			xtick={-5,...,5}, ytick={-2,...,4},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\addplot[\fcolorone, ultra thick, , mark=none, domain=1:4, samples=60] {myfunc(x)} node[pos=.8, below right, align=center] {$f(x)$};
+			% Plot points
+			\point{(1,3)}
+			\point{(4,0)}
+			\end{axis}
+		\end{tikzpicture}
+
+	\columnbreak
+
+	\begin{enumerate}
+		\item Graph $y=f(2x)$ \\
+		\BlankAxes[height=1.6in]{-4}{4}{-2}{4}
+		\columnbreak
+		\item Graph $y=f(-x)$ \\
+		\BlankAxes[height=1.6in]{-4}{4}{-2}{4}
+	\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\begin{Note}
+	Dealing with horizontal transformations may seem counterintuitive. For instance, why is the graph of $y=f(2x)$ compressed horizontally by 2 instead of stretched by 2? \\
+	Here are two ways to think about horizontal compression or stretching that may help.
+	\begin{itemize}
+		\item For $y=f(2x)$, when we multiply $x$ by 2, then $x$ need only be half the size it was before to output the same $y$-value as the original function, $f(x)$. Hence the horizontal compression!
+		\item You can view horizontal changes like $y=f(2x)$ as stretching the $x$-axis by a factor of 2 (which effectively compresses the graph by a factor of 2).
+	\end{itemize}
+	Both of these perspectives can be generalized to horizontal shifts and reflections, as well.
+\end{Note}
+
+
+\newpage
+
+
+\subsection*{Identifying Transformations from the Graph}
+
+% The next 4 commands are taken from the transformation appendix and used here to generate lots of transformations of the same function
+\newcommand{\ParentFunction}[1][myfunc]{\pgfmathdeclarefunction{#1}{1}{\pgfmathparse{-abs(##1-1)+1}}}
+
+\newcommand{\Horizontal}[1]{\pgfmathparse{(#1-\c)/\b}}
+\newcommand{\Vertical}[1]{\pgfmathparse{\a*#1 + \d}}
+
+\newcommand{\TransformedFunction}[5][]{
+\begin{tikzpicture}
+	% Define Function
+	\ParentFunction[myfunc]
+	% Specify domain min and max for this function
+	\pgfmathsetmacro{\DomainMin}{-1}
+	\pgfmathsetmacro{\DomainMax}{2}
+	% Define transformation parameters: y = af(bx+c)+d
+	\pgfmathsetmacro{\a}{#2}
+	\pgfmathsetmacro{\b}{#3}
+	\pgfmathsetmacro{\c}{#4}
+	\pgfmathsetmacro{\d}{#5}
+	% Calculate transformed domain
+	\Horizontal{\DomainMin}
+	\pgfmathsetmacro{\TransDomainMin}{\pgfmathresult}
+	\Horizontal{\DomainMax}
+	\pgfmathsetmacro{\TransDomainMax}{\pgfmathresult}
+	% Define example P=(Px,Py) along with transformed coordinate Q=(Qx,Qy)
+	\pgfmathsetmacro{\Px}{1}
+	\pgfmathparse{myfunc(\Px)}
+	\pgfmathsetmacro{\Py}{\pgfmathresult}
+	\Horizontal{\Px}
+	\pgfmathsetmacro{\Qx}{\pgfmathresult}
+	\Vertical{\Py}
+	\pgfmathsetmacro{\Qy}{\pgfmathresult}
+	% Compute points at endpoints of domain
+	\pgfmathsetmacro{\Ax}{\DomainMin}
+	\pgfmathsetmacro{\Bx}{\DomainMax}
+	\Horizontal{\Ax}
+	\pgfmathsetmacro{\Cx}{\pgfmathresult}
+	\Horizontal{\Bx}
+	\pgfmathsetmacro{\Dx}{\pgfmathresult}
+	\pgfmathparse{myfunc(\Ax)}
+	\pgfmathsetmacro{\Ay}{\pgfmathresult}
+	\pgfmathparse{myfunc(\Bx)}
+	\pgfmathsetmacro{\By}{\pgfmathresult}
+	\Vertical{\Ay}
+	\pgfmathsetmacro{\Cy}{\pgfmathresult}
+	\Vertical{\By}
+	\pgfmathsetmacro{\Dy}{\pgfmathresult}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=.2\textwidth, height=1.1in,
+	scale only axis, % axis equal,
+	xmin=-3.5, xmax=4.5,
+	ymin=-3.5, ymax=4.5,
+	xtick={-3,...,4}, ytick={-3,...,4},
+	% xticklabels={,-2,,,,2,,4}, yticklabels={,-2,,,,2,,4},
+	% ticks=none,
+	xticklabel style={font=\tiny},
+	yticklabel style={font=\tiny},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% % Plot function
+	% \addplot[\fcolorone, ultra thick, domain=\DomainMin:\DomainMax, restrict y to domain=\pgfkeysvalueof{/pgfplots/ymin}:\pgfkeysvalueof{/pgfplots/ymax}, samples=50] {myfunc(x)};
+	% Plot transformed function
+	\addplot[\fcolorone, ultra thick, domain=\TransDomainMin:\TransDomainMax, restrict y to domain=\pgfkeysvalueof{/pgfplots/ymin}:\pgfkeysvalueof{/pgfplots/ymax}, samples=15] {\a*myfunc(\b*x+\c)+\d} node[pos=0.7, above right] {#1};
+	% Plot points
+	% \coordinate (P) at (\Px,\Py);
+	\coordinate (Q) at (\Qx,\Qy);
+	% \coordinate (A) at (\Ax,\Ay);
+	% \coordinate (B) at (\Bx,\By);
+	\coordinate (C) at (\Cx,\Cy);
+	\coordinate (D) at (\Dx,\Dy);
+	% \point{(A)}
+	% \point{(B)}
+	% \point{(P)}
+	\point{(C)}
+	\point{(D)}
+	\point{(Q)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+\begin{Example}
+	The graph of $f(x)$ is given below. Match the transformations with their graphs. If the graph is not shown, state that fact.
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $y=2f(x)$							% Vertical Stretch
+			\item $y=f\left(\frac{1}{2}x\right)$	% Horizontal Stretch
+			\item $y=f(2x)$							% Horizontal Compression
+			\item $y=\frac{1}{2}f(x)$				% Vertical Compression
+			\item $y=f(x+2)$						% Horizontal Shift
+			\item $y=f(x)+2$						% Vertical Shift
+			\item $y=f(-x)$							% Reflect over y-axis
+			\item $y=-f(x)$							% Reflect over x-axis
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{center}
+		\begin{tabular}{c|c|c|c}
+			\TransformedFunction[$f(x)$]{1}{1}{0}{0}
+				& \TransformedFunction{1}{1/2}{0}{0}
+				& \TransformedFunction{-1}{1}{0}{0} 
+				& \TransformedFunction{1}{1}{2}{0} \\ \hline
+			\TransformedFunction{1}{-1}{0}{0}
+				& \TransformedFunction{1}{1}{0}{2}
+				& \TransformedFunction{2}{1}{0}{0} 
+				& \TransformedFunction{1}{2}{0}{0}
+		\end{tabular}
+	\end{center}
+\end{Example}
+
+
+\subsection*{Combining Transformations}
+
+\begin{Note}
+	Given $f(x)$ and $g(x)=af(bx+c)+d$, the order of transformations
+	\MarginNote[bullhorn]{Order Matters!}{For $af(bx+c)+d$, you can always use this order:
+	\begin{enumerate*}
+		\item Horz shift, 
+		\item All stretches, compressions, and reflections, 
+		\item Vert shift
+	\end{enumerate*}
+	}
+	to get from $f(x)$ to $g(x)$ is important! In particular:
+	\begin{enumerate}
+		\item Horizontal shifts should be applied \emph{before} horizontal compressions, stretches, and reflections.
+		\item Vertical shifts should be applied \emph{after} vertical stretches, compressions, and reflections.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Draw the graph of the following functions. Use transformations of $y=x^2$.
+	\begin{multicols}{2}
+	\begin{enumerate}
+		\item $y=-\frac{1}{2}x^2+3$
+			\begin{center}
+			\BlankAxes[height=2.75in]{-6}{6}{-6}{6}
+			\end{center}
+		\columnbreak
+		\item $y=\left(\frac{1}{3}x-2\right)^2-2$
+		\MarginQR[desmos]{Check Your Work}{https://www.desmos.com/calculator/qq5qqsq7rv}
+			\begin{center}
+			\BlankAxes[height=2.75in]{-6}{6}{-6}{6}
+			\end{center}
+	\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Even and Odd Functions}
+
+\begin{Definition}
+	A function $f(x)$ is an \emph{even function} if $f(x)=f(-x)$ for all $x$ in the domain of $f$. Even function are symmetric about the $y$-axis since the graph of an even function does not change when you reflect it over the $y$-axis.
+	
+	A function $f(x)$ is an \emph{odd function} if $f(x)=-f(-x)$ for all $x$ in the domain of $f$. Odd functions are symmetric about the origin since the graph of an odd function does not change when you reflect it over both the $x$- and $y$-axes. 
+\end{Definition}
+
+\begin{Example}
+	Determine if each of the graphs below represent a function of $x$ that is even, odd, or neither.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{abs(#1)-1}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					xmin=-3.5, xmax=3.5,
+					ymin=-1.5, ymax=2.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in
+					]
+					% Plot function
+					\addplot[\fcolorone, ultra thick, mark=none, domain=-3:2, samples=50] {myfunc(x)};
+					\point{(-3,2)}
+					\point{(2,1)}
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{cos(2*#1 r)}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					xmin=-3.5, xmax=3.5,
+					ymin=-2.5, ymax=2.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, mark=none, domain=-3:3, samples=50] {myfunc(x)};
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{4*(#1-1)*#1*(#1+1)}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					xmin=-1.5, xmax=1.5,
+					ymin=-2.5, ymax=2.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, mark=none, domain=-1.5:1.5, restrict y to domain=-2.5:2.5, samples=50] {myfunc(x)};
+					\end{axis}
+				\end{tikzpicture}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+\begin{Note}
+	To determine if a function $f(x)$ is even, odd, or neither, compute $f(-x)$.
+	\MarginNote[gears]{Challenge}{What function has domain $(-\infty,\infty)$ and is both even and odd? There is only one such function!}
+	\begin{enumerate}
+		\setlength{\itemsep}{0em}
+		\item If $f(-x)=f(x)$, the function is even.
+		\item If $f(-x)=-f(x)$, the function is odd.
+	\end{enumerate}
+	Otherwise, the function is neither even nor odd.
+\end{Note}
+
+\begin{Example}
+	Determine if the given functions are even, odd, or neither.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x)=x^4-2x^2-1$
+			\item $g(x)=\frac{x-x^3}{\sqrt{1+x^2}}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Determine limits at infinity, $\limit{x}{\pm\infty}f(x)$.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Assume that $f(x)$ is an odd function and $\limit{x}{-\infty} f(x) = -3$. Determine the following.
+	$$\limit{x}{\infty} f(x)$$
+\end{Exercise}

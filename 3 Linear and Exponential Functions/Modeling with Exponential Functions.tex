@@ -1,0 +1,162 @@
+
+\subsection*{Percentage Change}
+
+\begin{Note}
+	\begin{minipage}{0.8\linewidth}   
+		When someone says the price of rubber ducks has had a 5\% increase, they mean that the new price is 105\% of the old price---take the old price and multiply by $1.05$. If the price of a rubber duck is $\$3$, a 5\% increase would be calculated $$3 + 3\cdot0.05 = 3(1+0.05) = 3(1.05) = 3.15,$$ to give \$3.15. If the price increases by 5\% again, we get $3(1.05)(1.05) = 3(1.05)^2$.
+	\end{minipage}
+	~~~~~
+	\begin{minipage}{0.1\linewidth}
+		\begin{center}
+			\begin{tikzpicture}
+				% https://github.com/samcarter/tikzducks/blob/main/documentation.pdf
+				\duck[body=\fcolorthree, bill=\fcolortwo]
+				% \duck[body=\fcolorthree, bill=\fcolortwo, water=\fcolorone, think={\color{\fcolortwo}\faHeart}, bubblecolor=\fcolorone!20]
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+\end{Note}
+
+\begin{Definition}
+	We model \emph{percentage change} as follows:
+	\begin{align*}
+		\text{Percentage Increase: } y &= a(1+r)^t	&
+		\text{Percentage Decrease: } y &= a(1-r)^t
+	\end{align*}
+	Here $a$ is the \emph{initial value} and $r$ is the decimal representation for the \emph{percentage increase (or decrease)} with each unit increase in time. Note that simplifying gives us a function of the form $y=ab^t$, where $b=1\pm r$ depending on whether we are dealing with percentage increase or decrease.
+\end{Definition}
+
+\begin{Example}
+	Determine an exponential equation of the form $y=a\cdot b^t$ to model the following scenarios. Be sure to identify your units for $t$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item A population of bacteria starts with 150 cells. The population grows by $14\%$ each minute.
+			\columnbreak
+			\item The cost of a new item is $\$2,000$. Each year the cost decreases by 18\%.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+%% NOTE
+%% Difference between old and new value divided by old value gives percentage of old value.
+
+\subsection*{Half-Lives and Exponential Decay}
+
+\begin{Definition}
+	The \emph{half-life} of a substance is the time it takes for half of the substance to decay.
+\end{Definition}
+
+\begin{Note}
+	The concept of half-life is commonly used in the context of radioactive decay. For example, if you have 100 grams of a radioactive substance with a half-life of 10 years, after 10 years you will have 50 grams left. After another 10 years, you will have 25 grams left, and so on.
+\end{Note}
+
+% \begin{Definition}
+% 	We model \emph{half-life} decay as follows:
+% 	\[
+% 		y = a\left(\frac{1}{2}\right)^{\frac{t}{h}}
+% 	\]
+% 	Here, $a$ is the initial quantity, $t$ is the time elapsed, and $h$ is the half-life of the substance.
+% \end{Definition}
+
+\begin{Example}
+	A science lab has isolated 500 grams of a radioactive substance with a half-life of 28 years. Create exponential functions to model how much of the substance is left after a given number of half-lives, \( h \), or years, \( t \), have gone by.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Create a function in terms of half-lives.
+			\item Create a function in terms of years.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Graphing Percentage Change and Exponential Decay}
+
+\begin{Example}
+	Sketch the graph of each scenario described below.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Initial amount is 4 and there is a 50\% increase with each 2 unit increase in the input.  \\
+			\BlankAxes[height=2in]{0}{6}{0}{14}
+			\columnbreak
+			\item The initial amount is 18 and the half-life of the substance is 3 units. \\
+			\BlankAxes[xlabel={$t$}, ylabel={$A$}, height=2in]{0}{8}{0}{20}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\subsection*{Logistic Growth Models}
+
+% Choose your preferred labelling for the logistic function
+\newcommand{\LogisticCarryingCapacity}{K}
+\newcommand{\LogisiticCoefficient}{b}
+\newcommand{\LogisticGrowthConstant}{r}
+\newcommand{\LogisticInitialAmount}{N_0}
+\newcommand{\LogisticFunctionName}{N}
+
+\begin{Definition}
+	\begin{multicols}{2}
+		The \emph{logistic function} is a mathematical model used to describe growth with an initial exponential phase followed by a slowing down as the population approaches its maximum sustainable level. It is given by the formula:
+		\MarginNote[bullhorn]{What's Important Here?}{For our purposes, work to understand the behavior of logistic models rather than memorize the formula.}
+		\[
+			\LogisticFunctionName(t) = \frac{\LogisticCarryingCapacity}{1 + \LogisiticCoefficient e^{-\LogisticGrowthConstant t}}
+		\]
+		The number $\LogisticCarryingCapacity$ is called the \emph{carrying capacity} and represents the threshhold over which growth becomes unsustainable. The coefficient $\LogisiticCoefficient=\frac{\LogisticCarryingCapacity}{\LogisticInitialAmount}-1$, where $\LogisticInitialAmount$ is the initial size of the output. The number $\LogisticGrowthConstant$ is a growth constant which determines the growth rate in the absence of limiting factors. When $\LogisticGrowthConstant$ is negative, we get logistic decay rather than growth.
+
+		\columnbreak
+
+		\begin{center}
+			\begin{tikzpicture}
+				\pgfmathsetmacro{\carryingcapacity}{20}
+				\pgfmathsetmacro{\initialvalue}{2}
+				\pgfmathparse{\carryingcapacity/\initialvalue - 1}
+				\pgfmathsetmacro{\coefficient}{\pgfmathresult}
+				\pgfmathsetmacro{\growthconstant}{0.7}
+				\pgfmathsetmacro{\ymaxbuffer}{\carryingcapacity/6}
+				% Define Function
+				\pgfmathdeclarefunction{mylogistic}{1}{\pgfmathparse{\carryingcapacity/(1+\coefficient*e^(-\growthconstant*#1))}}
+				% Begin Axis
+				\begin{axis}[
+				axis x line=center, axis y line=middle,
+				width=0.8\linewidth, height=2.25in,
+				scale only axis,
+				xmin=0, xmax=10.5,
+				ymin=0, ymax=\carryingcapacity + \ymaxbuffer,
+				% xtick={0,...,10}, ytick={5,10,...,20},
+				xlabel={$t$}, ylabel={$N$},
+				grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+				]
+				% Plot asymptote
+				\hasymptote{\carryingcapacity}
+				% Plot function
+				\addplot[->, \fcolorone, ultra thick, domain=0:10.5, samples=50] {mylogistic(x)} node[pos=0.5, below right] {$N(t) = \frac{\carryingcapacity}{1-\pgfmathprintnumber[precision=2]{\coefficient} e^{-\pgfmathprintnumber{\growthconstant}t}}$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+\end{Definition}
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Determine limits at infinity, $\limit{x}{\pm\infty}f(x)$.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	A population of owls, $P$, in a national park as a function of time, $t$, in years is given by $$P(t) = \frac{440}{1+21e^{-0.5t}}.$$
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\setlength{\itemsep}{2em}
+			\item What is the initial population of owls?
+			\item After a long time, the population of owls will approach 440. Use what you know about end-behavior of exponential functions and limits to explain why this is the case.
+		\end{enumerate}
+		\columnbreak
+		\phantom{blank space}
+	\end{multicols}
+\end{Exercise}

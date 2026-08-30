@@ -1,0 +1,630 @@
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+% Tables with arrows above and below
+% Adapted from https://tex.stackexchange.com/a/47626 with permission
+% from Peter Grill (see the Acknowledgements). This system is only
+% used in this file (the "Linear Functions" TabularArrows example
+% below), so it's defined here rather than in the shared preamble.
+% It does still depend on the collcell package, which -- since
+% packages can only be loaded before \begin{document} -- is loaded
+% once in "Preamble - Packages and Formatting.tex".
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+\newcommand{\tikzmark}[2]{%
+    \tikz[overlay,remember picture,baseline] \node [anchor=base] (#1) {\phantom{#2}};#2%
+}
+
+\newcounter{NumberOfTopColumns}%    Could just use one counter, but this handles case if we
+\newcounter{NumberOfBottomColumns}% ever have a different number of columns on top vs. bottom.
+
+\newcommand*{\TopPrefix}{top}%
+\newcommand*{\BottomPrefix}{bottom}%
+\newcommand*{\CurrentTikzmarkPrefix}{}%  Gets redefined for top and bottom rows
+\newcommand*{\IncrementColumnCounter}{}% Gets redefined for top and bottom rows
+\newcommand*{\TopRowText}{}%
+\newcommand*{\BottomRowText}{}%
+
+\newcommand*{\StartTopRow}[1]{%
+    \global\def\TopRowText{#1}%
+    \setcounter{NumberOfTopColumns}{0}%
+    \setcounter{NumberOfBottomColumns}{0}%
+    \global\def\CurrentTikzmarkPrefix{\TopPrefix\arabic{NumberOfTopColumns}}%
+    \global\def\IncrementColumnCounter{\stepcounter{NumberOfTopColumns}}%
+}%
+\newcommand*{\EndTopRow}[1]{%
+    \global\def\BottomRowText{#1}%
+    \global\def\CurrentTikzmarkPrefix{\BottomPrefix\arabic{NumberOfBottomColumns}}%
+    \global\def\IncrementColumnCounter{\stepcounter{NumberOfBottomColumns}}%
+}%
+
+\newcommand{\AddAppropriateTikzmark}[1]{%
+    \tikzmark{\CurrentTikzmarkPrefix}{#1}%
+    \IncrementColumnCounter%
+}%
+
+\newcolumntype{M}[1]{>{\collectcell\AddAppropriateTikzmark}m{#1}<{\endcollectcell}}%
+
+\newenvironment{TabularArrows}[1]{%
+    % Adjusting \arraystretch here means you'll need to adjust \YShift in the \DrawArrow command.
+    \renewcommand{\arraystretch}{1.5}
+    \vspace{1.5em}
+    \begin{tabular}{#1}%
+}{%
+    \end{tabular}%
+    \vspace{1.5em}
+    \addtocounter{NumberOfTopColumns}{-1}%
+    \foreach \Column in {1,...,\arabic{NumberOfTopColumns}}{%
+        \pgfmathtruncatemacro{\PreviousColumn}{\Column-1}%
+        \DrawArrow[\fcolorone]{\TopPrefix\PreviousColumn}{\TopPrefix\Column}{\TopRowText}%
+    }
+    \addtocounter{NumberOfBottomColumns}{-1}%
+    \foreach \Column in {1,...,\arabic{NumberOfBottomColumns}}{%
+        \pgfmathtruncatemacro{\PreviousColumn}{\Column-1}%
+        \DrawArrow*[\fcolortwo]{\BottomPrefix\PreviousColumn}{\BottomPrefix\Column}{\BottomRowText}%
+    }
+}%
+
+\newcommand*{\XShift}{0.5ex}%
+\newcommand*{\ArcDistance}{1em}%
+% Optional argument is #2 which indicates the color of arrows and text.
+\NewDocumentCommand{\DrawArrow}{s O{} g g g g}{%
+    \IfBooleanTF {#1} {% starred variant - draw arrows below
+        \newcommand*{\OutAngle}{-60}%
+        \newcommand*{\InAngle}{-120}%
+        \newcommand*{\AnchorPoint}{south}%
+        \newcommand*{\ShortenBegin}{2pt}%
+        \newcommand*{\ShortenEnd}{1pt}%
+        \newcommand*{\ArcVector}{-\ArcDistance}%
+        \newcommand*{\YShift}{-0.1}%
+    }{% non-starred - draw arrows above
+        \newcommand*{\OutAngle}{60}%
+        \newcommand*{\InAngle}{120}%
+        \newcommand*{\AnchorPoint}{north}%
+        \newcommand*{\ShortenBegin}{0pt}%
+        \newcommand*{\ShortenEnd}{0pt}%
+        \newcommand*{\ArcVector}{\ArcDistance}%
+        \newcommand*{\YShift}{0.1}%
+    }%
+    \begin{tikzpicture}[overlay,remember picture]
+        \draw[->, thick, distance=\ArcDistance, shorten <=\ShortenBegin, shorten >=\ShortenEnd, out=\OutAngle, in=\InAngle, #2]
+            ($(#3.\AnchorPoint)+(2*\XShift,\YShift)$) to ($(#4.\AnchorPoint)+(\XShift,\YShift)$);
+        \node [#2] at ($(#3.\AnchorPoint)!0.5!(#4.\AnchorPoint) + (\XShift,\ArcVector) + (0,\YShift)$) {#5};
+    \end{tikzpicture}
+}
+
+
+\subsection*{Definition of an Exponential Function}
+
+\begin{Definition}
+	An \emph{exponential function} is a function that can be written in the form
+	$$ f(x) = ab^x $$
+	for some constants $a\neq 0$ and $b>0$ with $b\neq 1$. The number $b$ is called the \emph{base} of the exponential function. The number $a$ is the \emph{$\boldsymbol{y}$-intercept} (or \emph{initial value}) of the function.
+\end{Definition}
+
+\begin{Example}
+	Write each exponential function in the form $y=ab^x$. If the function is not an exponential function, state that fact.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = x^{3x}$
+			\item $y = 3^{4x-2}$
+			\item $y = \left(2^x\right)^{-3}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\subsection*{Identifying Linear and Exponential Functions}
+
+\begin{Note}
+	\begin{multicols}{2}
+		\subsubsection*{Linear Functions}
+
+		\emph{Linear functions} are characterized by their \emph{constant rate of change}. This means each one unit increase in the input causes the output to increase by \emph{adding} the same amount each time.
+
+		\begin{TabularArrows}{|m{2em}|*6{M{0.5cm}|}M{0.1cm}|}
+			\cline{1-7}
+			% Specify top text
+			\StartTopRow{\scriptsize$+1$}
+			$\boldsymbol{x}$	& $-2$	& $-1$	& $0$	& $1$	& $2$	& $3$ \\ \cline{1-7}
+			% Specify bottom text
+			\EndTopRow{\scriptsize$+3$}
+			$\boldsymbol{f(x)}$	& $-5$	& $-2$	& $1$	& $4$	& $7$	& $10$ \\ \cline{1-7}
+		\end{TabularArrows}
+
+		Given a linear function written in the form $y=mx+b$, \emph{the slope, $\boldsymbol{m}$, determines the number added to the output} each time $x$ increases by one.
+		
+		In this case, $f(x) = 3x + 1$, so $3$ is added to each output in the table above. A two unit increase in $x$ adds $2\cdot m = 2\cdot 3 = 6$ to the output.
+
+		\columnbreak
+
+		\subsubsection*{Exponential Functions}
+
+		% % % % % % % % % % % % % % % % % % % % % %
+		% NOTE: THIS SHOULD BE ALTERED FOR THE OER.
+		% In particular, this phrase ``constant proportional change''
+		\emph{Exponential functions} change with a rate \emph{proportional to their output}. This means each one unit increase in the input causes the output to increase by the same \emph{multiple} each time.
+
+		\begin{TabularArrows}{|m{2em}|*6{M{0.5cm}|}M{0.1cm}|}
+			\cline{1-7}
+			% Specify top text
+			\StartTopRow{\scriptsize$+1$}
+			$\boldsymbol{x}$	& $-2$	& $-1$	& $0$	& $1$	& $2$	& $3$ \\ \cline{1-7}
+			% Specify bottom text
+			\EndTopRow{\scriptsize$\times 3$}
+			$\boldsymbol{g(x)}$	& $2/9$	& $2/3$	& $2$	& $6$	& $18$	& $54$ \\ \cline{1-7}
+		\end{TabularArrows}
+
+		Given an exponential function written in the form $y=a\cdot b^x$, \emph{the base, $\boldsymbol{b}$, determines the number the output is multiplied by} each time $x$ increases by one.
+		
+		In this case, $g(x) = 2\cdot3^x$, so each output in the table above is multiplied by $3$. A two unit increase in $x$ multiplies the output by $b^2 = 3^2 = 9$.
+	\end{multicols}
+\end{Note}
+
+
+\begin{Example}
+    Extrapolating from the information in the given tables, determine if each function represented is linear, exponential, or neither. If the function is exponential, determine an equation for the function.
+	\MarginQR[desmos]{Check Your Work}{https://www.desmos.com/calculator/1pgcrquvvt}
+	\begin{multicols}{3}
+		% Make tables a little more compact horizontally and a bit less compact vertically
+		\setlength{\tabcolsep}{.9ex}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{enumerate}
+			\item % f(x) = 6(2/3)^x
+				\begin{tabular}{|c|c|c|c|c|c|}
+					\hline
+					$\boldsymbol{x}$	& $-1$ & $0$ & $1$ & $2$   & $3$	\\ \hline
+					$\boldsymbol{f(x)}$	& $9$  & $6$ & $4$ & $8/3$ & $16/9$	\\ \hline
+				\end{tabular}
+			\item % g(x) = (1/2)(x+1)^2+1
+				\begin{tabular}{|c|c|c|c|c|c|}
+					\hline
+					$\boldsymbol{x}$	& $-1$ & $0$   & $1$ & $2$	  & $3$ \\ \hline
+					$\boldsymbol{g(x)}$	& $1$  & $3/2$ & $3$ & $11/2$ & $9$ \\ \hline
+				\end{tabular}
+			\item % h(x) = -3x+8
+				\begin{tabular}{|c|c|c|c|c|c|}
+					\hline
+					$\boldsymbol{x}$	& $-1$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+					$\boldsymbol{h(x)}$	& $11$ & $8$ & $5$ & $2$ & $-1$ \\ \hline
+				\end{tabular}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\begin{Example}
+	Assume $f(x)$ is an exponential function with base $3$. Suppose $f(4)=2$. Determine the following.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $f(5)$
+			\item $f(7)$
+			\item $f(2)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{1em}
+
+
+\subsection*{Determine an Equation for an Exponential Function}
+
+\begin{Example}
+	Determine an equation for $f(x)=a\cdot b^x$ given $f(2)=6$ and $f(3)=4$.
+\end{Example}
+\vfill
+
+
+\subsection*{Graphs of Exponential Functions of the Form $\boldsymbol{f(x)=b^x}$}
+\MarginQR[desmos]{Graphs of Exponentials}{https://www.desmos.com/calculator/dnibuzvw8j}
+
+\begin{Note}
+	Given an exponential function of the form ${f(x)=b^x}$, notice the following:
+	\vspace{-1em}
+	\begin{multicols}{2}
+		\begin{itemize}
+			\item	Domain: $(-\infty,\infty)$, \quad Range: $(0,\infty)$
+			% This next item can be stated in terms of horizontal asymptotes if that language has been defined already.
+			\item	The graph of $f(x)$ approaches the line $y=0$.
+			\item	If $b>1$, then $f(x)$ is increasing. This behavior is called \emph{exponential growth}. \\ If $0<b<1$, then $f(x)$ is decreasing. This behavior is called \emph{exponential decay}.
+			\item	The graph of $f(x)$ is concave up.
+			\item	Points on graph: $\left(-1,\frac{1}{b}\right)$, $(0,1)$, and $(1,b)$.
+			\item	Graph more complicated functions like $$g(x)=-4\cdot b^{x+2}+3$$ using transformations of $f(x)=b^x$.
+			% \item	$f(x)$ is 1-1 so it has an inverse.
+		\end{itemize}
+
+	\columnbreak
+
+	\begin{center}
+		\begin{tikzpicture}
+			% Choose base
+			\pgfmathsetmacro{\expbaseone}{2}
+			\def\explabelone{$f(x)=2^x$}
+			\pgfmathsetmacro{\expbasetwo}{3}
+			\def\explabeltwo{$g(x)=3^x$}
+			\pgfmathsetmacro{\expbasethree}{1/2}
+			\def\explabelthree{$h(x)=\left(\frac{1}{2}\right)^x$}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=2.5in, height=2.5in,
+			scale only axis,
+			xmin=-3.5, xmax=3.5,
+			ymin=-0.5, ymax=6.5,
+			xtick={-3,...,3}, ytick={0,...,6},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot b^x
+			\addplot[<->, \fcolorone, line width=1.5pt, mark=none, domain=-3.5:3.5, restrict y to domain=0:6.5, samples=30] {pow(\expbaseone,x)} node[pos=.7, below right] {\explabelone};
+			\addplot[<->, \fcolortwo, line width=1.5pt, mark=none, domain=-3.5:3.5, restrict y to domain=0:6.5, samples=30] {pow(\expbasetwo,x)} node[pos=.8, above left] {\explabeltwo};
+			\addplot[<->, \fcolorthree, line width=1.5pt, mark=none, domain=-3.5:3.5, restrict y to domain=0:6.5, samples=30] {pow(\expbasethree,x)} node[pos=.45, below left] {\explabelthree};
+			% Plot points
+			\point[\fcolorone]{(-1,1/\expbaseone)}
+			\point[\fcolorone]{(1,\expbaseone)}
+			\point[\fcolortwo]{(-1,1/\expbasetwo)}
+			\point[\fcolortwo]{(1,\expbasetwo)}
+			\point[\fcolorthree]{(-1,1/\expbasethree)}
+			\point[\fcolorthree]{(1,\expbasethree)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\end{multicols}
+\end{Note}
+
+\begin{Example}
+	Sketch the graph the given functions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = 3^{-x}$ \\
+			\BlankAxes[width=0.7\linewidth, height=1.8in]{-3}{3}{0}{10}
+			\item $g(x) = 3^x/2^x$ \\
+			\BlankAxes[width=0.7\linewidth, height=1.8in]{-3}{3}{0}{10}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{The Number $\boldsymbol{e}$}
+
+\begin{Note}
+	When studying exponential functions and rates of growth, there is one particular base that shows up often: the number $e$. The number $e$ is irrational%
+	\footnote{As with $\pi$, the decimal expansion of $e$ never ends and never repeats!
+	% 1000 digits of pi and e are defined here
+	\pgfmathsetmacro{\pidigits}{
+		3.14159 26535 89793 23846 26433 83279 50288 41971 69399 37510
+		58209 74944 59230 78164 06286 20899 86280 34825 34211 70679
+		82148 08651 32823 06647 09384 46095 50582 23172 53594 08128
+		48111 74502 84102 70193 85211 05559 64462 29489 54930 38196
+		44288 10975 66593 34461 28475 64823 37867 83165 27120 19091
+		45648 56692 34603 48610 45432 66482 13393 60726 02491 41273
+		72458 70066 06315 58817 48815 20920 96282 92540 91715 36436
+		78925 90360 01133 05305 48820 46652 13841 46951 94151 16094
+		33057 27036 57595 91953 09218 61173 81932 61179 31051 18548
+		07446 23799 62749 56735 18857 52724 89122 79381 83011 94912
+		98336 73362 44065 66430 86021 39494 63952 24737 19070 21798
+		60943 70277 05392 17176 29317 67523 84674 81846 76694 05132
+		00056 81271 45263 56082 77857 71342 75778 96091 73637 17872
+		14684 40901 22495 34301 46549 58537 10507 92279 68925 89235
+		42019 95611 21290 21960 86403 44181 59813 62977 47713 09960
+		51870 72113 49999 99837 29780 49951 05973 17328 16096 31859
+		50244 59455 34690 83026 42522 30825 33446 85035 26193 11881
+		71010 00313 78387 52886 58753 32083 81420 61717 76691 47303
+		59825 34904 28755 46873 11595 62863 88235 37875 93751 95778
+		18577 80532 17122 68066 13001 92787 66111 95909 21642 01989
+	}
+	\pgfmathsetmacro{\edigits}{
+		2.71828 18284 59045 23536 02874 71352 66249 77572 47093 69995
+		95749 66967 62772 40766 30353 54759 45713 82178 52516 64274
+		27466 39193 20030 59921 81741 35966 29043 57290 03342 95260
+		59563 07381 32328 62794 34907 63233 82988 07531 95251 01901
+		15738 34187 93070 21540 89149 93488 41675 09244 76146 06680
+		82264 80016 84774 11853 74234 54424 37107 53907 77449 92069
+		55170 27618 38606 26133 13845 83000 75204 49338 26560 29760
+		67371 13200 70932 87091 27443 74704 72306 96977 20931 01416
+		92836 81902 55151 08657 46377 21112 52389 78442 50569 53696
+		77078 54499 69967 94686 44549 05987 93163 68892 30098 79312
+		77361 78215 42499 92295 76351 48220 82698 95193 66803 31825
+		28869 39849 64651 05820 93923 98294 88793 32036 25094 43117
+		30123 81970 68416 14039 70198 37679 32068 32823 76464 80429
+		53118 02328 78250 98194 55815 30175 67173 61332 06981 12509
+		96181 88159 30416 90351 59888 85193 45807 27386 67385 89422
+		87922 84998 92086 80582 57492 79610 48419 84443 63463 24496
+		84875 60233 62482 70419 78623 20900 21609 90235 30436 99418
+		49146 31409 34317 38143 64054 62531 52096 18369 08887 07016
+		76839 64243 78140 59271 45635 49061 30310 72085 10383 75051
+	}
+	\begin{align*}
+	\pi	&= \mathtt{\pgfmathprintnumber[precision=100]{\pidigits}...} \\
+	e	&= \mathtt{\pgfmathprintnumber[precision=99]{\edigits}...}
+	\end{align*}
+	\vspace{-2em}
+	}%
+	, like $\pi$, but we can approximate $e$ as $e\approx 2.718$.
+\end{Note}
+
+
+\begin{multicols}{2}
+	\begin{Definition}
+		\MarginQR[desmos]{The Definition of $\boldsymbol{e}$}{https://www.desmos.com/calculator/avasgfidnp}
+		\emph{The number $\boldsymbol{e}$} is defined as $$ e=\limit{x}{\infty} \left(1 + \frac{1}{x}\right)^x \approx 2.718. $$
+		In other words, it is given by the end behavior of the function $f(x)=\left(1 + \frac{1}{x}\right)^x$ as $x\rightarrow\infty$.\\
+		\begin{center}
+			\begin{tikzpicture}
+				% Define Function (1+1/x)^x
+				\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{(1+1/#1)^#1}}
+				% Begin Axis
+				\begin{axis}[
+				axis x line=center, axis y line=middle,
+				width=2.5in, height=1.25in,
+				scale only axis,
+				xmin=0, xmax=22.5,
+				ymin=0, ymax=3.2,
+				xtick={0,5,...,20}, ytick={0,1,2,3},
+				xlabel={$x$}, ylabel={$y$},
+				% grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+				]
+				% Plot asymptote
+				\hasymptote{e}
+				\draw[\fcolortwo] (20,e) node[above] {$y=e$};
+				% Plot function
+				\addplot[->, \fcolorone, ultra thick, domain=0.01:22, samples=60] {myfunc(x)} node[pos=0.5, below right] {$f(x)=\left(1+\frac{1}{x}\right)^x$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{Definition}
+	
+	\columnbreak
+
+	\begin{Definition}
+		The \emph{natural exponential function} is defined as $f(x)=e^x$.
+	
+		\begin{center}
+			\begin{tikzpicture}
+				% Begin Axis
+				\begin{axis}[
+				axis x line=center, axis y line=middle,
+				width=2.5in, height=2.3in,
+				scale only axis,
+				xmin=-3.5, xmax=3.5,
+				ymin=-0.5, ymax=6.5,
+				xtick={-3,...,3}, ytick={0,...,6},
+				xlabel={$x$}, ylabel={$y$},
+				grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+				]
+				% Plot e^x
+				\addplot[<->, \fcolorone, line width=1.5pt, mark=none, domain=-3.5:3.5, restrict y to domain=0:6.5, samples=30] {exp(x)} node[pos=.8, below right] {$f(x)=e^x$};
+				% Plot points on e^x
+				\pointlabeled{(-1,1/e)}{above left}{\left(-1,\frac{1}{e}\right)}
+				\pointlabeled{(0,1)}{below right}{(0,1)}
+				\pointlabeled{(1,e)}{below right}{(1,e)}
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{Definition}
+\end{multicols}
+
+\subsection*{Transformations of Exponential Functions}
+
+\begin{Example}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item The graph of $y=2^x$ is given. Sketch the graph of $y=-4+2\cdot 2^{x}$ on the same axes using transformations of graphs.
+			\begin{center}
+				\begin{tikzpicture}
+					% Choose base
+					\pgfmathsetmacro{\expbaseone}{2}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					width=0.9\linewidth, height=3in,
+					scale only axis,
+					xmin=-5.5, xmax=5.5,
+					ymin=-10.5, ymax=10.5,
+					xtick={-5,...,5}, ytick={-10,...,10},
+					xlabel={$x$}, ylabel={$y$},
+					grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot b^x
+					\addplot[<->, \fcolorone, line width=1.5pt, mark=none, domain=-5.5:3.5, restrict y to domain=0:10.5, samples=30] {pow(\expbaseone,x)};
+					% Plot points
+					\point{(-1,1/\expbaseone)}
+					\point{(0,1)}
+					\point{(1,\expbaseone)}
+					\point{(2,{pow(\expbaseone,2)})}
+					\point{(3,{pow(\expbaseone,3)})}
+					\end{axis}
+				\end{tikzpicture}
+			\end{center}
+
+			\columnbreak
+
+			
+			\item The graph of $y=e^x$ is given. Sketch the graph of $y=-e^{x-2}$ on the same axes using transformations of graphs.
+			\begin{center}
+				\begin{tikzpicture}
+					% Choose base
+					\pgfmathsetmacro{\expbaseone}{e}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					width=0.9\linewidth, height=3in,
+					scale only axis,
+					xmin=-5.5, xmax=5.5,
+					ymin=-10.5, ymax=10.5,
+					xtick={-5,...,5}, ytick={-10,...,10},
+					xlabel={$x$}, ylabel={$y$},
+					grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot b^x
+					\addplot[<->, \fcolorone, line width=1.5pt, mark=none, domain=-5.5:2.5, restrict y to domain=0:10.5, samples=30] {pow(\expbaseone,x)};
+					% Plot points
+					\point{(-1,1/\expbaseone)}
+					\point{(0,1)}
+					\point{(1,\expbaseone)}
+					\point{(2,{pow(\expbaseone,2)})}
+					\point{(3,{pow(\expbaseone,3)})}
+					\end{axis}
+				\end{tikzpicture}
+			\end{center}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Applications Involving Exponential Functions}
+
+\begin{Note}
+	Exponential functions are characterized by the fact that they grow (or shrink) at a rate proportional to their size. This behavior is common in many applications of mathematics such as population growth. When a population is small, the rate of growth is typically small. When a population gets larger, the rate of growth is typically also larger. In other words, the rate of growth of the population is proportional to the size of the population!
+\end{Note}
+
+
+\begin{Example}
+	The number of bacteria present in a sample at time $t$ in hours is given by $B(t)=200\cdot 5^t$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item What is the initial size of the population?
+			\item How many bacteria are present at time $t=3$?
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Draw the graph of a function given properties of the function.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Note}
+	Populations rarely adhere long term to a strict exponential growth model. Population growth is restricted by factors such as availability of resources, predation, and environmental conditions.
+
+	The \emph{carrying capacity} of a population is the maximum number of animals of a certain type that the environment can support. In \emph{logistic growth models}, populations appear to grow exponentially until the population reaches about half of the carrying capacity at which point population growth begins to slow down and eventually level off.
+\end{Note}
+
+
+\begin{Exercise}
+	% This exercise is based on the actual years Lake Waco was first established and when the water level was raised.
+	% Set the lake name and dam name here.
+	\newcommand{\LakeName}{Lake Waco}
+	\newcommand{\DamName}{Bosque River Dam}
+	\textbf{Bass Population in \LakeName{}}
+	\begin{multicols}{2}
+		\LakeName{} was established in 1930 with the completion of the \DamName{}. At that point bass populations appeared to grow exponentially starting with a population of about $5,000$ bass. At this time, \LakeName{} had a carrying capacity of $30,000$ bass. The growing bass population reached an inflection point in 1950. In 1965, the level of the lake was increased by several feet, disrupting the growth of the bass population.
+
+		\begin{enumerate}
+			\item Draw one possible graph
+			\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+			of this scenario from 1930 to 1965 on the axes provided using the ideas about logistic growth models in the note above.
+			\item Indicate the carrying capacity with a dashed, horizontal line.
+			\item Indicate any points of inflection.
+			\item State intervals of increasing or decreasing.
+			\item State where the graph is concave up or down.
+		\end{enumerate}
+		
+		\columnbreak
+
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=0.75\linewidth, height=2.2in,
+				axis x line=middle,
+				axis y line=middle,
+				scale only axis,
+				xmin=1929, xmax=1970,
+				ymin=0, ymax=40000,
+				xtick={1930,1935,...,1965},
+				xticklabels={
+					1930,1935,1940,1945,
+					\emph{1950},1955,1960,
+					\emph{1965}
+				},
+				xticklabel style={
+					/pgf/number format/1000 sep={},
+					rotate=50, % Rotate the tick labels
+					anchor=north east, % Align them correctly
+					% font=\scriptsize % Adjust font size if necessary
+				},
+				ytick={0,5000,...,35000},
+				scaled y ticks=false,
+				xlabel={$t$}, ylabel={$P$},
+				grid=both, grid style={thick, draw=gray, dotted}
+				]
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Exercise}
+
+% I like this exercise, but it gets a little too off-track once the carrying capacity is altered.
+% \begin{Exercise}
+% 	% This exercise is based on the actual years Lake Waco was first established and when the water level was raised.
+% 	% Set the lake name and dam name here.
+% 	\newcommand{\LakeName}{Lake Waco}
+% 	\newcommand{\DamName}{Bosque River Dam}
+% 	\textbf{Bass Population in \LakeName{}}
+% 	\begin{multicols}{2}
+% 		\LakeName{} was established in 1930 with the completion of the \DamName{}. At that point bass populations appeared to grow exponentially starting with a population of about $5,000$ bass. At this time, \LakeName{} had a carrying capacity of $30,000$ bass. The growing bass population reached an inflection point in 1950. In 1965, the level of the lake was increased by several feet, increasing the carrying capacity to $40,000$. With the increased water volume, the bass population appeared once again to begin growing exponentially until 1990 when the bass population reached another inflection point.
+% 		% Uncomment this version for color hinting.
+% 		% Lake Waco was established in 1930 with the completion of the Bosque River dam. At that point bass populations appeared to grow exponentially starting with a population of about $5,000$ bass. At this time, the new lake had a carrying capacity of $30,000$ bass. {\color{\fcolortwo} The growing bass population reached an inflection point in 1950.} {\color{\fcolorone} In 1965, the level of the lake was increased by several feet, increasing the carrying capacity to $40,000$. With the increased water volume, the bass population appeared once again to begin growing exponentially} {\color{\fcolortwo} until 1990 when the bass population reached another inflection point.}
+
+% 		\begin{enumerate}
+% 			\item Draw one possible graph
+% 			\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+% 			of this scenario on the axes provided using the ideas about logistic growth models in the note above.
+% 			\item Indicate the carrying capacity of the lake with dashed, horizontal line segments.
+% 			\item Indicate any points of inflection.
+% 			\item State intervals of increasing or decreasing.
+% 			\item State where the graph is concave up or down.
+% 		\end{enumerate}
+		
+% 		\columnbreak
+
+% 		\begin{tikzpicture}
+% 			\begin{axis}[
+% 				width=2.5in, height=2.2in,
+% 				axis x line=middle,
+% 				axis y line=middle,
+% 				scale only axis,
+% 				xmin=1929, xmax=2030,
+% 				ymin=0, ymax=45000,
+% 				xtick={1930,1935,...,2025},
+% 				xticklabels={
+% 					1930,1935,1940,1945,
+% 					\emph{1950},1955,1960,
+% 					\emph{1965},1970,1975,1980,1985,
+% 					\emph{1990},1995,2000,2005,2010,2015,2020,2025
+% 				},
+% 				% Uncomment this version for color hinting
+% 				% xticklabels={
+% 				% 	1930,1935,1940,1945,
+% 				% 	\textcolor{\fcolortwo}{1950},1955,1960,
+% 				% 	\textcolor{\fcolorone}{1965},1970,1975,1980,1985,
+% 				% 	\textcolor{\fcolortwo}{1990},1995,2000,2005,2010,2015,2020,2025
+% 				% },
+% 				xticklabel style={
+% 					/pgf/number format/1000 sep={},
+% 					rotate=50, % Rotate the tick labels
+% 					anchor=north east, % Align them correctly
+% 					font=\scriptsize % Adjust font size if necessary
+% 				},
+% 				ytick={0,5000,...,40000},
+% 				% yticklabel style={
+% 				% 	rotate=40, % Rotate the tick labels
+% 				% 	anchor=south east, % Align them correctly
+% 				% 	font=\scriptsize % Adjust font size if necessary
+% 				% },
+% 				scaled y ticks=false,
+% 				xlabel={$t$}, ylabel={$P$},
+% 				grid=both, grid style={thick, draw=gray, dotted}
+% 				]
+% 			\end{axis}
+% 		\end{tikzpicture}
+% 	\end{multicols}
+% \end{Exercise}

@@ -1,0 +1,321 @@
+\subsection*{Instantaneous Rate of Change and Tangent Lines}
+
+\begin{multicols}{2}
+	\begin{Definition}
+		Informally\footnote{A more formal definition for the tangent line and the ``slope of a curve'' will be given in Calculus when studying limits and derivatives.}, a \emph{tangent line} to a curve is a line that touches the curve at a point matching the slope of the curve at that point.
+
+		The \emph{instantaneous rate of change} (or simply \emph{rate of change}) of a function $f(x)$ at the point $x=a$ is equal to the slope of the tangent line to $f(x)$ at $x=a$.
+	\end{Definition}
+
+	\columnbreak
+
+	\begin{Note}
+		Here is an example of a {\color{\fcolorasy} secant line} between two points and a {\color{\fcolorthree} tangent line} at $x=a$.
+		\begin{center} % Line (Slope-Intercept)
+			\begin{tikzpicture}
+			% Declare Functions
+			% -4.9x^2 + 15x (4.9 indicates velocity is in m/s)
+			\pgfmathdeclarefunction{para}{1}{\pgfmathparse{15*#1 - 4.9*pow(#1,2)}}
+			\pgfmathdeclarefunction{paraderiv}{1}{\pgfmathparse{15 - 9.8*#1}}
+			% Declare Variables
+			\pgfmathsetmacro{\a}{.7}
+			\pgfmathsetmacro{\b}{2}
+			\pgfmathparse{para(\a)}
+			\pgfmathsetmacro{\ay}{\pgfmathresult}
+			\pgfmathparse{para(\b)}
+			\pgfmathsetmacro{\by}{\pgfmathresult}
+			% Compute tangent slope
+			\pgfmathparse{paraderiv(\a)}
+			\pgfmathsetmacro{\tanslope}{\pgfmathresult}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=3in, height=1.8in,
+			xtick={\a,\b},
+			xticklabels={$a$,$b$},
+			ytick={\ay,\by},
+			yticklabels={,},
+			xmin=0, xmax=3.5,
+			ymin=0, ymax=12]
+			% Plot parabola
+			\addplot[\fcolorone, ultra thick, mark=none, domain=0:3.065, samples=40] {para(x)} node[pos=.9, above right] {$f(x)$};
+			% Secant Points
+			\coordinate (A) at (\a,\ay);
+			\coordinate (B) at (\b,\by);
+			% Draw Secant Line
+			\draw[\fcolorasy, dashed, ultra thick, shorten >= -1cm, shorten <=-1cm]
+			(A) -- (B) node[pos=1.2, below right] {secant line};
+			% Draw Tangent Line
+			\draw[\fcolorthree, ultra thick, shorten >= -1in, shorten <=-1in] (A) -- ++(1,\tanslope) node[pos=-0.3, below right] {tangent line};
+			% Plot Points
+			\point{(A)}
+			\point{(B)}
+			\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{Note}
+\end{multicols}
+
+
+\begin{Example}
+	A line passing through the point $(1,-5)$ is tangent to the function $h(t)=t^2+2t+1$ at $t=-2$. What is the rate of change of $h(t)$ at $t=-2$?
+\end{Example}
+\vfill
+
+
+\subsection*{Increasing and Decreasing}
+
+\begin{Definition}
+	A function $f(x)$ is \emph{increasing} on the interval $(a,b)$ if, whenever $a<x_1<x_2<b$, ${f(x_1) < f(x_2)}$.
+	Similarly, $f(x)$ is \emph{decreasing} on the interval $(a,b)$ if, whenever $a<x_1<x_2<b$, ${f(x_1) > f(x_2)}$.
+\end{Definition}
+
+\begin{Note}
+	When the tangent slope
+	\MarginQR[desmos]{Tangent Slope \& Function Behavior}{https://www.desmos.com/calculator/q9ndgubg2j}
+	is positive, a function has a positive rate of change and is increasing. When the tangent slope is negative, a function has a negative rate of change and is decreasing.
+\end{Note}
+
+\begin{Example}
+	Use the given graph of $f(x)$ below to answer what follows.
+
+	\begin{tikzpicture}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		width=0.9\textwidth, height=2in,
+		scale only axis,
+		xmin=-1.5, xmax=7.5,
+		ymin=-1.5, ymax=5.5,
+		xtick={-1,...,7}, ytick={-1,...,5},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\draw[\fcolorone, ultra thick] plot [smooth, tension=0.5] coordinates {(-1,0) (1,3) (3,1) (5,4)};
+		\draw[\fcolorone, ultra thick] plot [smooth, tension=0.7] coordinates {(5,5) (6,2) (7,1)} (6,2) node[above right] {$f(x)$};
+		% Plot points
+		\point{(-1,0)}
+		\point{(5,4)}
+		\hole{(5,5)}
+		\point{(7,1)}
+		\end{axis}
+	\end{tikzpicture}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Determine the intervals on which the function has a negative rate of change.
+			\item Determine the intervals on which the function is increasing.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Maximum and Minimum Values of a Function}
+
+\begin{Definition}
+	A function $f$ has a \emph{maximum value}
+	\MarginNote[caution]{Careful}{When an exercise asks for a max or min value, it's referring to the output value, not the input value!}
+	(or \emph{absolute maximum value}) of $M$ at $x=c$ if ${M \geq f(x)}$ for all $x$ in the domain of $f$. Similarly, a function $f$ has a \emph{minimum value} (or \emph{absolute minimum value}) of $m$ at $x=c$ if ${m \leq f(x)}$ for all $x$ in the domain of $f$.
+
+	A function $f$ has a \emph{local maximum} (or \emph{relative maximum}) at $x=c$ if there is an open interval $(a,b)$ with $a<c<b$ such that $f(c)\geq f(x)$ for all $x$ in $(a,b)$. Similarly, a function $f$ has a \emph{local minimum} (or \emph{relative minimum}) at $x=c$ if there is an open interval $(a,b)$ with $a<c<b$ such that $f(c)\leq f(x)$ for all $x$ in $(a,b)$.
+\end{Definition}
+
+\begin{Note}
+	Informally, the max and min values of a function are the highest and lowest output values on the entire graph of the function. The relative max and min values are output values on the graph of the function that are the highest or lowest output values on a small, nearby portion of the domain.
+\end{Note}
+
+\begin{Example}
+	Use the given graph to estimate the correct values (or state that they do not exist).
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\setlength{\itemsep}{3em}
+			\item Determine the maximum value of $f(x)$.
+			\item Determine the minimum value of $f(x)$.
+			\item Determine the local maximum values of $f(x)$.
+			\item Determine the local minimum values of $f(x)$.
+		\end{enumerate}
+
+		\columnbreak
+
+		\begin{tikzpicture}
+			% Declare Functions
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{2/(1-#1)}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.45\textwidth, height=2in,
+			scale only axis,
+			xmin=-1.5, xmax=7.5,
+			ymin=-1.5, ymax=5.5,
+			xtick={-1,...,7}, ytick={-1,...,5},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[\fcolorone, ->, ultra thick, mark=none, domain=-1:1, restrict y to domain=0:5.5, samples=40] {myfunc(x)};
+			\draw[\fcolorone, ultra thick] (1,2) -- (3,0) -- (5,3);
+			\draw[\fcolorone, ultra thick] plot [smooth, tension=0.7] coordinates {(5,5) (6,3) (7,2)} (6,3) node[above right] {$f(x)$};
+			% Plot asymptote
+			\vasymptote{1}
+			% Plot points
+			\point{(-1,1)}
+			\point{(1,2)}
+			\hole{(5,3)}
+			\point{(5,5)}
+			\hole{(7,2)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\begin{Example}
+	Draw the graph of a function, $f(x)$, that has all of the following properties:
+	\begin{enumerate}
+		\item The domain of $f(x)$ is all real numbers, $(-\infty,\infty)$.
+		\item $f(x)$ is increasing on $(-\infty,-2)$ and $(2,\infty)$ and decreasing on $(-2,2)$.
+		\item $f(x)$ has both an absolute maximum value and an absolute minimum value.
+	\end{enumerate}
+
+	\BlankAxes[height=1.8in]{-6}{6}{-3}{3}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Concavity}
+
+\begin{Definition}
+	Informally\footnote{A more formal definition for concavity will be given in Calculus when studying higher order derivatives.}, \emph{concavity} describes how a curve bends as the input increases.
+	\MarginNote[]{\faSmileO{} vs. \faFrownO{}}{If a curve looks like part of a smile, it's concave up. If it looks like part of a frown, it's concave down.}
+	A curve is \emph{concave up} if the curve tends upward and \emph{concave down} if the curve tends downwards. A point at which a curve changes from concave up to concave down (or vice versa) is called an \emph{inflection point} (or \emph{point of inflection}).
+\end{Definition}
+
+\begin{Note}
+	The rate of a change of a function at a point
+	\MarginQR[desmos]{Tangent Slope \& Concavity}{https://www.desmos.com/calculator/plghbppksa}
+	is related to the slope of the tangent line to the function at that point. Concavity of a function indicates how the tangent slope is changing. When a function is concave up, the tangent slope and the rate of change of the function are increasing. When a function is concave down, the tangent slope and the rate of change of the function are decreasing.
+\end{Note}
+
+\begin{Example}
+	\label{EX:Concavity:OwlPopulation}
+	The graph below shows the approximate population of owls, $P$, in a national park as a function of time, $t$, in years.
+	\begin{multicols}{2}
+		\begin{tikzpicture}
+			\pgfmathsetmacro{\midpoint}{3}
+			\pgfmathsetmacro{\supremum}{120}
+			\pgfmathsetmacro{\growthconstant}{1}
+			% Define Function
+			\pgfmathdeclarefunction{mylogistic}{1}{\pgfmathparse{\supremum/(1+e^(-\growthconstant*(#1-\midpoint)))}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=2.8in, height=2in,
+			scale only axis,
+			xmin=0, xmax=6.5,
+			ymin=0, ymax=\supremum + 10,
+			xtick={0,...,6}, ytick={0,10,...,120},
+			xlabel={$t$}, ylabel={$P$},
+			grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot asymptote
+			\hasymptote{120}
+			% Plot function
+			\addplot[->, \fcolorone, ultra thick, domain=0:6.5, samples=50] {mylogistic(x)};
+			\end{axis}
+		\end{tikzpicture}
+		
+		\columnbreak
+
+		\begin{enumerate}
+			\setlength{\itemsep}{4em}
+			\item Over what period of time is the graph concave up? Give your best approximate answer in interval form.
+			\item What is happening to the rate of change of the population during this time period?
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	the graph of $f(x)$ is given below.
+
+	\begin{tikzpicture}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		width=0.9\textwidth, height=2in,
+		scale only axis,
+		xmin=-1.5, xmax=7.5,
+		ymin=-1.5, ymax=5.5,
+		xtick={-1,...,7}, ytick={-1,...,5},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\draw[\fcolorone, ultra thick] plot [smooth, tension=0.7] coordinates {(-1,0) (1,3) (3,1) (5,5)};
+		\draw[\fcolorone, ultra thick] plot [smooth, tension=0.7] coordinates {(5,5) (6,2) (7,1)} (6,2) node[above right] {$f(x)$};
+		% Plot points
+		\point{(-1,0)}
+		\point{(7,1)}
+		\end{axis}
+	\end{tikzpicture}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item Determine on what interval or intervals $f(x)$ is concave up.
+			\item Determine on what interval or intervals $f(x)$ is concave down.
+			\item Label any points of inflection on the graph.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Draw the graph of a function given properties of the function.
+		\item Estimate an instantaneous rate of change with a numerical limit process.
+	\end{itemize}
+\end{Calculus}
+
+\subsection*{Graph Sketching from Given Properties}
+
+\begin{Exercise}
+	Draw the graph of a function, $g(x)$, that has all of the following properties:
+	\begin{enumerate}
+		\item The domain of $g(x)$ is $[0,10]$
+		\item $g(x)$ is increasing on $(0,3)$.
+		\item $g(x)$ has a negative rate of change on $(3,6)$ and a positive rate of change on $(6,10)$.
+		\item $g(x)$ is concave down on $(8,10)$ and nowhere else.
+	\end{enumerate}
+	
+	\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+	\BlankAxes[]{0}{10}{0}{4}
+\end{Exercise}
+\vfill
+
+\subsection*{Approximating Instantaneous Rate of Change}
+
+\begin{Exercise}
+	a robot on the surface of Mars drops a stone off a cliff. The stone's distance traveled in meters after $t$ seconds is given by $s(t) = 1.885t^2$. Estimate the instantaneous velocity
+	\MarginNote[caution]{Careful!}{Velocity conveys speed and direction, so be sure to indicate which direction the object is moving!}
+	at $t=2$ by using the chart below. Write a sentence for your answer, round to 2 decimal places, and include correct units. \\[1em]
+
+	\renewcommand*{\arraystretch}{2.5}
+	\begin{tabular}{|c|c|}
+		\hline
+		\textbf{Interval}	& \textbf{Average Velocity} \\ \hline
+		$[2,2.1]$	& $\frac{s(2.1)-s(2)}{2.1-2} = \frac{0.77285}{0.1} = 7.7285$ \\ \hline
+		$[2,2.01]$	& $\frac{s(2.01)-s(2)}{2.01-2} = \frac{0.0755885}{0.01} = 7.55885$ \\ \hline
+		$[2,2.001]$	& $\frac{s(2.001)-s(2)}{2.001-2} = \frac{0.007541885}{0.001} = 7.541885$ \\ \hline
+		$[2,2.0001]$	& $\frac{s(2.0001)-s(2)}{2.0001-2} = \frac{0.00075401885}{0.001} = 7.5401885$ \\ \hline
+		% $[2,2.00001]$	& $\frac{s(2.00001)-s(2)}{2.00001-2} = \frac{0.0000754001885}{0.001} = 7.54001885$ \\ \hline
+	\end{tabular}
+\end{Exercise}
+\vfill

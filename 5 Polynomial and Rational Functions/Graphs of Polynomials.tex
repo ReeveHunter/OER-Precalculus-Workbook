@@ -1,0 +1,301 @@
+\subsection*{Order of Zeros of a Polynomial Function}
+
+\begin{Definition}
+	The \emph{multiplicity} (or \emph{order}) of a zero $r$ of a polynomial function $f(x)$ is the highest power of $(x-r)$ that appears in the fully-factored form of $f(x)$.
+\end{Definition}
+
+\begin{Exercise}
+	The graph of the polynomial $f(x) = \frac{1}{4}(x+2)^2(x+1)(x-1)^3(x^2+1)$ is given below.
+	\MarginQR[desmos]{Polynomial Behavior Near Zeros}{https://www.desmos.com/calculator/3xthhmd0yo}
+	\begin{multicols}{2}
+		\begin{center}
+			\begin{tikzpicture}
+				% Define Function
+				\pgfmathdeclarefunction{mypoly}{1}{\pgfmathparse{(1/4)*pow(#1+2,2)*(#1+1)*pow(#1-1,3)*(pow(x,2)+1)}}
+				% % Define approximating taylor polynomials
+				% \pgfmathdeclarefunction{taylorone}{1}{\pgfmathparse{(135/4)*pow(#1+2,2)}}
+				% \pgfmathdeclarefunction{taylortwo}{1}{\pgfmathparse{-4*(#1+1)}}
+				% \pgfmathdeclarefunction{taylorthree}{1}{\pgfmathparse{9*pow(#1-1,3)}}
+				% Begin Axis
+				\begin{axis}[
+				axis x line=center, axis y line=middle,
+				width=0.9\linewidth, height=2.25in,
+				scale only axis,
+				xmin=-2.5, xmax=2.5,
+				ymin=-2.5, ymax=3.5,
+				xtick={-2,...,2}, ytick={-2,...,3},
+				xlabel={$x$}, ylabel={$y$},
+				grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+				]
+				% % Plot approximating taylor polynomials near zeros
+				% \addplot[<->, \fcolorthree, ultra thick, dotted, domain=-3:-1, restrict y to domain=0:3.5, samples=40] {taylorone(x)};
+				% \addplot[<->, \fcolorthree, ultra thick, dotted, domain=-3:0, restrict y to domain=-2.5:3.5, samples=40] {taylortwo(x)};
+				% \addplot[<->, \fcolorthree, ultra thick, dotted, domain=0:2.5, restrict y to domain=-2.5:3.5, samples=40] {taylorthree(x)};
+				% Plot function
+				\addplot[<->, \fcolorone, ultra thick, domain=-2.5:2.5, restrict y to domain=-2:3.5, samples=90] {mypoly(x)} node[pos=0.9, above right] {$f(x)$};
+				% % Plot points
+				% \point{(-2,0)}
+				% \point{(-1,0)}
+				% \point{(1,0)}
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+
+		\columnbreak
+
+		What do you notice about the behavior of the function near each zero? In particular, how does this relate to the multiplicity of each zero?
+	\end{multicols}
+\end{Exercise}
+
+
+\begin{Definition}
+	A quadratic function that cannot be factored into linear factors using real numbers is called an \emph{irreducible quadratic}.
+\end{Definition}
+
+
+\begin{Note}
+	Irreducible quadratics,
+	\MarginNote[bullhorn]{When is a Quadratic Irreducible?}{A quadratic is irreducible or ``unfactorable'' whenever the discriminant, $b^2-4ac$, is negative.}
+	like $y=x^2+1$ or $y=x^2-4x+5$, cannot be factored using real numbers---you have to use complex numbers to factor them into linear factors! Whenever a polynomial has irreducible quadratic factors, it means an even number of the zeros are complex. Why an even number? Because each irreducible quadratic has a pair of associated complex zeros.
+
+	The polynomial $f(x) = \frac{1}{4}(x+2)^2(x+1)(x-1)^3(x^2+1)$ has 3 real zeros, $x=-2$, $x=-1$, and $x=1$---one for each distinct linear factor in the fully-factored form of the polynomial. Since $x^2+1$ is an irreducible quadratic, it cannot be factored into linear factors using real numbers, so the function has no more real zeros.
+\end{Note}
+
+\begin{Theorem}
+	A polynomial of degree $n$ has exactly $n$ zeros if we count each zero (perhaps more than once) according to its multiplicity. If the polynomial factors completely into linear factors, all the zeros are real.
+\end{Theorem}
+
+
+\begin{Example}
+	A polynomial function $P(x)$ has degree 7. One real zero has multiplicty 2 and another real zero has multiplicty 3. How many distinct real zeros might $P(x)$ have in total? Give all possiblities and explain your answers.
+\end{Example}
+\vfill
+
+
+
+\newpage
+
+
+\subsection*{Local Extreme Values (Maxima and Minima)}
+
+\begin{Definition}
+	A \emph{local minimum} value of $f(x)$ if $f(c)$ if there is some interval $(a,b)$ containing $c$ such that $f(c)\leq f(x)$ for all $x$ in the interval $(a,b)$. Likewise, a \emph{local maximum} value of $f(x)$ if $f(c)$ if there is some interval $(a,b)$ containing $c$ such that $f(c)\geq f(x)$ for all $x$ in the interval $(a,b)$.
+	
+	Informally, the local maximum or minimum values refer to the largest or smallest $y$-values at the peaks or valleys of the graph of the function.
+\end{Definition}
+
+
+\begin{Example}
+	What are the local maximum and minimum values of $f(x)$ and where do they occur? Use the graph of $f(x)$ given below.
+
+	\begin{tikzpicture}
+		% Define Function
+		%\pgfmathdeclarefunction{piecewiseA}{1}{\pgfmathparse{-(2*x+3)/(x+1)}}
+		\pgfmathdeclarefunction{piecewiseB}{1}{\pgfmathparse{pow(x-3,2)-2}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		width=0.5\linewidth, height=1.5in,
+		scale only axis,
+		xmin=-4.5, xmax=6.5,
+		ymin=-3, ymax=5.5,
+		xtick={-4,...,6}, ytick={-2,...,5},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\draw[<->, \fcolorone, ultra thick, looseness=0.4] (-4,-2.5) to[out=70, in=180] (-2,3) to[out=0, in=180] (0,1) to[out=0, in=180] (2,5) to[out=0, in=180] (4,0) to[out=0, in=-110] (6,4.5);
+		\draw[\fcolorone] (5,2) node[pos=0.5, above left] {$f(x)$};
+		\end{axis}
+	\end{tikzpicture}
+\end{Example}
+
+% Sagemath code to generate polynomials with integer-valued points at local maxs and mins. This is not that helpful, because maxs and mins become so large when restricted to integer valued points only.
+% https://sagecell.sagemath.org/?z=eJyNVMGO0zAQvVfqP4yyh3VKG7YspxWcQHDhgIADUlutXHvcWkrsyHZLqtX-OzNOQlsBgqpqE783M-_NTHIDH9FhkAmh9fXJ-cbKGn7YtAfsUsBGgkxgXcIdBjjK-oCamHQQpxMTfANBOk1_tml9SBD3B2NqHLAod1jFU7P1tVVVzkKlrHfjdT3GWafRWGcTPo7QdDKd3MB7PkZIe6TqwcptjUAVIWKCVgbZYMJAWjp4ywRx292WHNmR1khnqxkJ3KFYvJrD63LTJ_1Kwe7QbMmSN2ejlFYF5F7UNiaGBjsauoXyPmjrCKVqjjLfTycDLHIxKpuwabkmlTE-gCVb0Jd35cN0AvRhSiXbFp3uw1Z2U57lMnxlXGOwR-rZEVmPySINiEO0bnet6tJK8qMTI1XyIYPcw4t0xCGRis-iDeSxkV3M-Rvr2I02JGj5dysZ12YmusWFEz5Ue28VitViOV9uytkfhiu0mUNX9lY_ZBnKozFWWaTdYnFbHPcuzlm7A22PViNsT7DL5mhGyjeN75HoA2mm7Igkwb1g5aIr6brvgeWqGS5nZjq5KkczU6u7DTcEFFs11SUueHF2ShOPfsUlNDg2LwlgN6dx74Yd6Dhbbs_QtUwYN4AFjhlgAaamcQrazPZUNSidyGRm7OPemkQ0ftyoLWJxz_t8tkhD6DllhV1LJDE099fz_Ul-w-_UME1PZ00H3SNfU2y-EWbgf8G2ljSOYj0v-hdBUdD57xH5pgo9XRSwXs-hoG9BiayBvtVvlneD738meBqD_4v9PLJZ8-dALcn7nanZZJ4lzbllTJiit_-OkAd4Omd8LsqfggacIw==&lang=sage&interacts=eJyLjgUAARUAuQ==
+
+
+\begin{Example}
+	Sketch the graph of a polynomial function with the given properties.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item A local minimum at $x=-1$ and a local maximum at $x=-3$.
+			
+			\BlankAxes[height=1.5in]{-4}{4}{-3}{3}
+
+			\columnbreak
+
+			\item Zeros at $x=-3$ and $x=2$ and a local minimum $x=0$.
+			
+			\BlankAxes[height=1.5in]{-4}{4}{-3}{3}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+\subsection*{Minimum Degree of a Polynomial Based on Zeros and Extrema}
+
+\begin{Theorem}
+	Suppose $f(x)$ is a polynomial function with degree $n$. Then the maximum number of real zeros $f(x)$ will have is $n$ and the maximum number of local maxima or minima $f(x)$ will have is $n-1$.
+	\begin{align*}
+		\text{\# of Zeros} &\leq \text{Degree} &
+		\text{\# of Local Extrema} &\leq \text{Degree} -1
+	\end{align*}
+\end{Theorem}
+
+
+\begin{Example}
+	Identify the minimum possible degree of each polynomial function given the graph.
+	\MarginQR[desmos]{Check Your Work}{https://www.desmos.com/calculator/stoir7pdmt}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item \,\\[-1em]
+				\begin{tikzpicture}
+					% Define Function
+					\pgfmathdeclarefunction{mypoly}{1}{\pgfmathparse{-(1/2)*pow(#1,2)*(#1-2)*(#1+2)}}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					width=0.9\linewidth, height=1.5in,
+					scale only axis,
+					xmin=-2.5, xmax=2.5,
+					ymin=-2.5, ymax=2.5,
+					xtick={-2,...,2}, ytick={-2,...,2},
+					xlabel={$x$}, ylabel={$y$},
+					ticks=none,
+					%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, domain=-2.5:2.5, restrict y to domain=-2.5:2.5, samples=90] {mypoly(x)};
+					\end{axis}
+				\end{tikzpicture}
+
+			\columnbreak
+
+			\item \,\\[-1em]
+				\begin{tikzpicture}
+					% Define Function
+					\pgfmathdeclarefunction{mypoly}{1}{\pgfmathparse{(1/5)*pow(#1-2,2)*pow(#1+1,2)*(#1+2)}}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					width=0.9\linewidth, height=1.5in,
+					scale only axis,
+					xmin=-3.5, xmax=3.5,
+					ymin=-1.5, ymax=3.5,
+					xtick={-3,...,3}, ytick={-1,...,3},
+					xlabel={$x$}, ylabel={$y$},
+					ticks=none,
+					%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, domain=-3.5:3.5, restrict y to domain=-1.5:3.5, samples=90] {mypoly(x)};
+					\end{axis}
+				\end{tikzpicture}
+
+			\columnbreak
+
+			\item \,\\[-1em]
+				\begin{tikzpicture}
+					% Define Function
+					\pgfmathdeclarefunction{mypoly}{1}{\pgfmathparse{(1/10)*pow(#1-3,3)*(#1+1)}}
+					% Begin Axis
+					\begin{axis}[
+					axis x line=center, axis y line=middle,
+					width=0.9\linewidth, height=1.5in,
+					scale only axis,
+					xmin=-1.5, xmax=5.5,
+					ymin=-3.5, ymax=2.5,
+					xtick={-1,...,5}, ytick={-3,...,2},
+					xlabel={$x$}, ylabel={$y$},
+					ticks=none,
+					%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, domain=-1.5:5.5, restrict y to domain=-3.5:2.5, samples=90] {mypoly(x)};
+					\end{axis}
+				\end{tikzpicture}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Determine Where Polynomial Functions are Positive or Negative}
+
+\begin{Note}
+	A polynomial function can only change from positive to negative (or vice versa) at real zeros of the function. To determine where a polynomial function is positive or negative, create a sign diagram:
+	\begin{enumerate}
+		\setlength{\itemsep}{0em}
+		\item Completely factor the polynomial function and determine the real zeros.
+		\item Plot the real zeros on a number line.
+		\item Choose one value on each interval of the subdivided numberline and evaluate the function there to see if the output is positive or negative.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Determine the intervals on which the following polynomial function is positive by constructing a sign diagram.
+	\MarginNote[hint]{Factoring Technique}{Try factoring polynomials of the form $ax^4 + bx^2 + c$ as you would a quadratic using $x^2$ instead of $x$ in the factorization.}
+	$$ f(x) = x^4 - 10x^2 + 9 $$
+\end{Example}
+\vfill
+
+\subsection*{Sketching Graphs of Polynomials}
+
+\begin{Note}
+	We can use a combination of several techniques to graph polynomial functions.
+	\begin{itemize}
+		\setlength{\itemsep}{0em}
+		\item Plot the real zeros (based on the linear factors).
+		\item Determine behavior near the zeros (based on multiplicity of each zero).
+		\item Determine the end behavior (based on the leading term).
+		\item Determine where the polynomial is positive or negative (based on a sign diagram).
+		\item Determine the $y$-intercept and plot points (based on evaluating the function at several values).
+	\end{itemize}
+\end{Note}
+
+\begin{Example}
+	Apply the techniques listed above to sketch a graph of $p(x) = -x^2(3+x)$.
+
+	\hfill
+	\BlankAxes[width=0.4\linewidth]{-4}{4}{-5}{5}
+\end{Example}
+
+
+\newpage
+
+
+\begin{Example}
+	Sketch a graph of the $h(x) = 9 - 9 x - x^2 + x^3$.
+
+	\hfill
+	\BlankAxes[width=0.4\linewidth, ytick={-10,-5,...,25}]{-4}{4}{-10}{25}
+\end{Example}
+
+
+\begin{Example}
+	Sketch a graph of $g(x) = (x^4-4x^3+3x^2)(x^2-6x+9)$.
+	\MarginQR[desmos]{Check Your Work}{https://www.desmos.com/calculator/ibtmqzo06h}
+
+	\hfill
+	\BlankAxes[width=0.4\linewidth]{-1}{4}{-5}{3}
+\end{Example}
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Determine where a function is increasing or decreasing.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Note}
+	An important concept introduced in Calculus I is the \emph{derivative} of a function. Given a function $f(x)$, one can analyze the derivative, $f'(x)$, to determine certain behavior of the original function. In particular, a function $f(x)$ is increasing whenever its derivative, $f'(x)$, is positive. Similarly, a function $f(x)$ is decreasing whenever its derivative, $f'(x)$, is negative.
+\end{Note}
+
+\begin{Exercise}
+	The function $f(x) = -\frac{1}{3}x^3 + \frac{5}{2}x^2 + 14x - 15$ is increasing whenever $y=-x^2 +  5x + 14$ is positive. Determine the intervals on which $f(x)$ is increasing.
+\end{Exercise}
+\vfill
+
+% Use this code to generate more cubic functions with integer valued (nonzero) roots.
+% https://sagecell.sagemath.org/?z=eJyFUsFu2zAMvRvwPxDuobKaZLO7ywrstGK79DAUOwxYhkGRqFiAIwW0k3oL-u-j5CaLe0gBA5LIx_fIZ17BV_RIqkfQu5XTYHde9y74Dp6a0CEYJLdXvdtjB43aIzjf4xoJKIS-yzNLYQOdWuOi-7NZhdbpRUIwJbMc7y24zTZQz9UGrfOux9_HVJ7l2dX_Nkh5w5Q--L9IAfaq3SHrKPgEuglOo_g5r2bVr1JGJJOIagYfyjyj6iLkY4TUb0L0RUT9vhzbvY9TIPQNcofk1KplfxiXIjhsCbuO58-zgfkYIa6Hay61_BLq3W0pBylvYR4fdSkFVTdUp2ANN6AkVZJqOfBd55mJVUqKYU5VmY66fImyEosKY8tXLj6o7_gDdDDIoi1HYh_pFDYVT2MngkfctkojFMtZAU-ub6AozhjGy4JGlChguZxBwV8xITUXcVHnG7GjyaxAbu08b0h0b5wHzZmF_O-3ESxs8eVlN-_gYJ8j0zFxf1pSTplp7jHuKQSbxMw5kKrnJHqgelLxkKb4zN6BDQQ2gYy9O8ccxgkndQdzCv4DFY8Jvg==&lang=sage&interacts=eJyLjgUAARUAuQ==

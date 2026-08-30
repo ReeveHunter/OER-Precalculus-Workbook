@@ -1,0 +1,295 @@
+\begin{Definition}
+	There are six possible ratios of sides for a right triangle. Each of these ratios gives us one of the 6 trigonometric functions: \emph{sine}, \emph{cosine}, \emph{tangent}, \emph{cosecant}, \emph{secant}, and \emph{cotangent}.
+	\MarginNote[bullhorn]{SOH-CAH-TOA}{The mnemonic device SOH-CAH-TOA can be used to remember which trigonometric functions are associated with which ratios.}
+\begin{multicols}{2}
+	\begin{tikzpicture}[scale=6]
+	% Draw Triangle
+	\draw[\fcolorone, ultra thick]
+	(0,0) -- (30:1) -- +(0,-0.5) -- cycle;
+	% Draw Right Angle
+	\draw[\fcolortwo, ultra thick] (30:1) ++(0,-0.5) ++(-.07,0) -- ++(0,.07) -- ++(.07,0);
+	% Draw and Label Theta
+	\draw[\fcolortwo, ultra thick] (0.3,0) arc (0:30:0.3cm);
+	\draw[\fcolortwo] (15:0.24) node {$\theta$};
+	% Label Triangle
+	\draw (30:1) ++(0,-0.25) node[rotate=90, above] {Opposite};
+	\draw (0.5,0) node[above] {Adjacent};
+	\draw (30:0.5) node[above, rotate=30] {Hypotenuse};
+	\end{tikzpicture}
+	\columnbreak
+	\begin{align*}
+	\sin(\theta) &= \frac{O}{H} & \csc(\theta) &= \frac{1}{\sin(\theta)} = \frac{H}{O} \\[8pt]
+	\cos(\theta) &= \frac{A}{H} & \sec(\theta) &= \frac{1}{\cos(\theta)} = \frac{H}{A} \\[8pt]
+	\tan(\theta) &= \frac{O}{A} & \cot(\theta) &= \frac{1}{\tan(\theta)} = \frac{A}{O}
+	\end{align*}
+\end{multicols}
+\end{Definition}
+
+% \begin{Note}
+% 	The ratio of side lengths of a right triangle depends only on the angles of the right triangle. In turn, we can use the ratio of side lengths of a right triangle to tell us something about the angle measurements of the right triangle\footnote{The word \emph{trigonometry}
+% 	\MarginQR[link]{Ancient Trigonometry}{https://en.wikipedia.org/wiki/Rhind\_Mathematical\_Papyrus\#Pyramids}
+% 	comes from a Greek word meaning ``triangle measuring.'' People have been leveraging the relationship between a triangle's side lengths and its angles for almost 4000 years. The Rhind Mathematical Papyrus, for example, depicts Egyptian math problems related to trigonometry from around 1550 BC.}.
+% \end{Note}
+
+\subsection*{Determine Values of the 6 Basic Trigonometric Functions Using Right Triangles}
+
+\begin{Example}
+	Use the triangles below to compute the value of the six trigonometric functions of the indicated angles.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item \,\\[-1em]
+			% List of primitive Pythagorean triples
+			% (3, 4, 5)	(5, 12, 13)	(7, 24, 25)	(8, 15, 17)	(9, 40, 41)	(11, 60, 61)	(12, 35, 37)	(13, 84, 85)	(15,112,113)	(16, 63, 65)	(17,144,145)	(19,180,181)	(20, 21, 29)	(20, 99,101)	(21,220,221)	(23,264,265)	(24,143,145)	(25,312,313)	(27,364,365)	(28, 45, 53)	(28,195,197)	(29,420,421)	(31,480,481)	(32,255,257)	(33, 56, 65)	(33,544,545)	(35,612,613)	(36, 77, 85)	(36,323,325)	(37,684,685)
+			\begin{tikzpicture}
+				\begin{scope}[xscale=-1]
+					% Scale final triangle size
+					\pgfmathsetmacro{\scaledown}{0.5}
+					% Choose a Pythagorean triple
+					% Specify length of legs and hypotenuse
+					\pgfmathsetmacro{\legA}{8}
+					\pgfmathsetmacro{\legB}{6}
+					\pgfmathsetmacro{\hyp}{10}
+					% Define point A, 0, and B
+					\tkzDefPoint(\scaledown*\legA,0){A}
+					\tkzDefPoint(0,0){O}
+					\tkzDefPoint(0,\scaledown*\legB){B}
+					% Mark right angle
+					\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,O,B)
+					% Draw Triangle
+					\tkzDrawPolygon[\fcolorone, ultra thick](A,O,B)
+					% Label Sides
+					\tkzLabelSegment[\fcolorone, below](O,A){$\legA$}
+					\tkzLabelSegment[\fcolorone, above left](A,B){$\hyp$}
+					% Mark and label angles
+					\tkzMarkAngle[\fcolortwo, ultra thick, size=0.5](O,B,A)
+					\tkzLabelAngle[\fcolortwo, pos=0.75](O,B,A){$\theta$}
+				\end{scope}
+			\end{tikzpicture}
+			% \begin{align*}
+			% 	\sin(\theta) & = & \csc(\theta) &= \\[1em]
+			% 	\cos(\theta) & = & \sec(\theta) &= \\[1em]
+			% 	\tan(\theta) & = & \cot(\theta) &=
+			% \end{align*}			
+			\columnbreak
+			\item \, \\[-1em]
+				\begin{tikzpicture}
+					% Scale final triangle size
+					\pgfmathsetmacro{\scaledown}{0.7}
+					\begin{scope}
+						% This one is not a Pythagorean triple
+						% Specify length of one leg and hypotenuse
+						\pgfmathsetmacro{\legA}{5}
+						\pgfmathsetmacro{\hyp}{6}
+						% Compute length of 2nd leg
+						\pgfmathparse{sqrt(\hyp^2-\legA^2)}
+						\pgfmathsetmacro{\legB}{\pgfmathresult}
+						% Define point A, 0, and B
+						\tkzDefPoint(\scaledown*\legA,0){A}
+						\tkzDefPoint(0,0){O}
+						\tkzDefPoint(0,\scaledown*\legB){B}
+						% Mark Angles
+						\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,O,B)
+						% Draw Triangle
+						\tkzDrawPolygon[\fcolorone, ultra thick](A,O,B)
+						% Label Sides
+						\tkzLabelSegment[\fcolorone, below](O,A){$\legA$}
+						\tkzLabelSegment[\fcolorone, above right](A,B){$\hyp$}
+						% % Mark and label angle
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.75](B,A,O)
+						\tkzLabelAngle[\fcolortwo, pos=1](B,A,O){$t$}
+					\end{scope}
+				\end{tikzpicture}
+				% \begin{align*}
+				% 	\sin(t) & = & \csc(t) &= \\[1em]
+				% 	\cos(t) & = & \sec(t) &= \\[1em]
+				% 	\tan(t) & = & \cot(t) &=
+				% \end{align*}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\subsection*{Construct a Right Triangle Based on Given Information}
+\begin{Example}
+	Label the side lengths of the given right triangles based on the given information. There are multiple correct solutions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\sec(\alpha) = \frac{7}{4}$
+
+			\begin{tikzpicture}
+				% Scale final triangle size
+				\pgfmathsetmacro{\scaledown}{0.5}
+				\begin{scope}
+					% Specify length of one leg and hypotenuse
+					\pgfmathsetmacro{\legA}{4}
+					\pgfmathsetmacro{\hyp}{7}
+					% Compute length of 2nd leg
+					\pgfmathparse{sqrt(\hyp^2-\legA^2)}
+					\pgfmathsetmacro{\legB}{\pgfmathresult}
+					% Define point A, 0, and B
+					\tkzDefPoint(\scaledown*\legA,0){A}
+					\tkzDefPoint(0,0){O}
+					\tkzDefPoint(0,\scaledown*\legB){B}
+					% Mark Angles
+					\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,O,B)
+					% Draw Triangle
+					\tkzDrawPolygon[\fcolorone, ultra thick](A,O,B)
+					% % Label Sides
+					% \tkzLabelSegment[\fcolorone, below](O,A){$\legA$}
+					% \tkzLabelSegment[\fcolorone, above right](A,B){$\hyp$}
+					% % Mark and label angle
+					\tkzMarkAngle[\fcolortwo, ultra thick, size=0.75](B,A,O)
+					\tkzLabelAngle[\fcolortwo, pos=1](B,A,O){$\alpha$}
+				\end{scope}
+			\end{tikzpicture}
+			\columnbreak
+			\item $\tan(\beta) = 2$
+
+			\begin{tikzpicture}
+				\begin{scope}[xscale=-1]
+					% Scale final triangle size
+					\pgfmathsetmacro{\scaledown}{2.5}
+					% Specify length of legs
+					\pgfmathsetmacro{\legA}{2}
+					\pgfmathsetmacro{\legB}{1}
+					% Calculate hypotenuse
+					\pgfmathparse{sqrt(\legA^2+\legB^2)}
+					\pgfmathsetmacro{\hyp}{\pgfmathresult}
+					% Define point A, 0, and B
+					\tkzDefPoint(\scaledown*\legA,0){A}
+					\tkzDefPoint(0,0){O}
+					\tkzDefPoint(0,\scaledown*\legB){B}
+					% Mark right angle
+					\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,O,B)
+					% Draw Triangle
+					\tkzDrawPolygon[\fcolorone, ultra thick](A,O,B)
+					% % Label Sides
+					% \tkzLabelSegment[\fcolorone, below](O,A){$\legA$}
+					% \tkzLabelSegment[\fcolorone, right](O,B){$\legB$}
+					% \tkzLabelSegment[\fcolorone, above left](A,B){$\pgfmathprintnumber{\hyp}$}
+					% Mark and label angles
+					\tkzMarkAngle[\fcolortwo, ultra thick, size=0.5](O,B,A)
+					\tkzLabelAngle[\fcolortwo, pos=0.75](O,B,A){$\beta$}
+				\end{scope}
+			\end{tikzpicture}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{$\boldsymbol{30\degree}$-$\boldsymbol{60\degree}$-$\boldsymbol{90\degree}$ and $\boldsymbol{45\degree}$-$\boldsymbol{45\degree}$-$\boldsymbol{90\degree}$ Triangles}
+
+\begin{Example}
+	Use the given triangles along with geometry and the Pythagorean theorem to complete what follows.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item \,
+			\MarginNote[hint]{Half An Equilateral Triangle}{Equilateral triangles have all angles and side lengths equal. Use that to determine one of the legs of half the equilateral triangle shown in the figure.}
+			\\[-1em]
+				% 30-60-90 Triangle
+				\begin{tikzpicture}
+					\begin{scope}
+						% Scale final triangle size
+						\pgfmathsetmacro{\figscale}{4}
+						% Define point A, 0, B, and P (where perpendicular meets base)
+						\tkzDefPoint(0,0){O}
+						\tkzDefPoint(60:\figscale){A}
+						\tkzDefPoint(0:\figscale){B}
+						\tkzDefPoint(0:0.5*\figscale){P}
+						% Mark right angles
+						\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,P,O)
+						% Draw Triangle
+						\tkzDrawSegments[\fcolortwo, ultra thick, dashed](A,P)
+						\tkzDrawSegments[\fcolorthree, ultra thick, dashed](A,B B,P)
+						\tkzDrawPolygon[\fcolorone, ultra thick](A,O,P)
+						% Mark and label angles
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.5](B,O,A)
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.6](B,O,A)
+						\tkzLabelAngle[\fcolortwo, pos=1](B,O,A){$\frac{\pi}{3}$}
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.85](O,A,P)
+						\tkzLabelAngle[\fcolortwo, pos=1.5](O,A,P){$\frac{\pi}{6}$}
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.5](O,A,B)
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.6](O,A,B)
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.5](A,B,O)
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.6](A,B,O)
+						% Label sides
+						% \tkzLabelSegment[\fcolorone, above left](O,A){$1$}
+						% \tkzLabelSegment[\fcolorone, below](O,P){$1/2$}
+						% \tkzLabelSegment[\fcolorone, right](A,P){$\frac{\sqrt{3}}{2}$}
+					\end{scope}
+				\end{tikzpicture}
+			
+			\begin{align*}
+				\sin\left(\frac{\pi}{6}\right) & = & \sin\left(\frac{\pi}{3}\right) &= \\[1em]
+				\cos\left(\frac{\pi}{6}\right) & = & \cos\left(\frac{\pi}{3}\right) &= \\[1em]
+				\tan\left(\frac{\pi}{6}\right) & = & \tan\left(\frac{\pi}{3}\right) &=
+			\end{align*}
+
+			\columnbreak
+
+			\item \,\\[-1em]
+				% 45-45-90
+				\begin{tikzpicture}
+					\begin{scope}
+						% Scale final triangle size
+						\pgfmathsetmacro{\figscale}{5}
+						% Define point A, 0, B, and P (where perpendicular meets base)
+						\tkzDefPoint(0,0){O}
+						\tkzDefPoint(45:\figscale){A}
+						\tkzDefPoint(0:\figscale*cos(pi/4)){B}
+						% Mark right angles
+						\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.3](A,B,O)
+						% Draw Triangle
+						\tkzDrawPolygon[\fcolorone, ultra thick](B,A,O)
+						% Mark and label angles
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.6](B,O,A)
+						\tkzLabelAngle[\fcolortwo, pos=1.25](B,O,A){$\frac{\pi}{4}$}
+						\tkzMarkAngle[\fcolortwo, ultra thick, size=0.6](O,A,B)
+						\tkzLabelAngle[\fcolortwo, pos=1.25](O,A,B){$\frac{\pi}{4}$}
+						% Label sides
+						% \tkzLabelSegment[\fcolorone, above left](O,A){$1$}
+						% \tkzLabelSegment[\fcolorone, below](O,B){$\sqrt{2}/2$}
+						% \tkzLabelSegment[\fcolorone, right](A,B){$\sqrt{2}/2$}
+					\end{scope}
+				\end{tikzpicture}
+			
+				\begin{align*}
+					\sin\left(\frac{\pi}{4}\right) &= \\[1em]
+					\cos\left(\frac{\pi}{4}\right) &= \\[1em]
+					\tan\left(\frac{\pi}{4}\right) &=
+				\end{align*}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\subsection*{Applications of Right Triangle Trigonometry}
+
+
+\begin{Example}
+	% This example is based on the actual height of the Alico building in Waco, TX---282 ft.
+	% Set your building name and height here.
+	\newcommand{\BuildingName}{the Alico building}
+	\pgfmathsetmacro{\BuildingHeight}{282}
+	% Choose 30, 45, or 60 so that this can be calculated without inverse trig
+	\pgfmathsetmacro{\AngleToTop}{60}
+	\pgfmathparse{\BuildingHeight/tan(\AngleToTop)}
+	\pgfmathsetmacro{\DistanceFromBuilding}{\pgfmathresult}
+	Alice wishes to estimate the height of \BuildingName{}. She starts at the base of the building and walks directly away until she is able to measure an angle of \AngleToTop\degree{} to the top of the building. At that point Alice is \pgfmathprintnumber[precision=0]{\DistanceFromBuilding} feet away from the building. About how tall is \BuildingName{}?
+\end{Example}
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Write unknown quantities in terms of given variables.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Given $\sin(\theta)=\frac{x+1}{3}$, determine the value of the six trigonometric functions of an acute angle $\theta$ in terms of $x$.
+\end{Exercise}
+\vfill

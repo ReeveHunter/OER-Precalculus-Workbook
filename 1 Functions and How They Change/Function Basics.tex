@@ -1,0 +1,379 @@
+\subsection*{Definition of a Function}
+
+\begin{Definition}
+	A \emph{relation}
+	\MarginNote{Example of a Relation}{\tiny $\{(1,1),(1,3),(2,5)\}$}
+	is a set of ordered pairs. The set of all the first coordinates of each ordered pair is called the \emph{domain} and the set of all the second coordinates of each ordered pair is called the \emph{range}.
+\end{Definition}
+
+\begin{Definition}
+	A \emph{function}
+	\MarginNote{Example of a Function}{\tiny $\{(1,1),(3,1),(2,5)\}$}
+	is a relation in which each first coordinate (or input) is associated with exactly one second coordinate (or output). The \emph{domain} is the set of all the inputs, and the \emph{range} is the set of all the outputs.
+	The input variable is called the \emph{independent variable} while the output variable is called the \emph{dependent variable}.
+	If the input is $x$ and the output is $y$, we say that ``$y$ is a function of $x$''.
+\end{Definition}
+
+\begin{Note}
+	Functions are usually written as a mathematical expression. The expression tells us the ``rule'' applied to the input to determine the value of the output. Here are some examples:
+	\begin{align*}
+		y &= 4x^2-3x+2 &
+		f(x) &= \frac{x^3+2x}{7-x^5} &
+		g(t) &= 4^t+\sin(t)
+	\end{align*}
+\end{Note}
+
+\subsection*{Evaluating Functions}
+
+\begin{Example}
+	Evaluate $f(x) = 2x^2-3x+4$ at $x=3$.
+	% \begin{multicols}{2}
+	% 	\begin{enumerate}
+	% 		\item $ f(x) = 2x^2-3x+4 $
+	% 		\item $ f(x) = \sqrt{x+7} - \frac{1}{x^2} $
+	% 	\end{enumerate}
+	% \end{multicols}
+\end{Example}
+\vfill
+
+\begin{Example}
+	Use the table and graph below to evaluate the given expression.
+	\begin{multicols}{3}
+		$ \frac{g(4) - h(-2)}{2} =$
+
+		\columnbreak
+
+		\begin{center}
+			\renewcommand{\arraystretch}{1.5}
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				$x$		& $-2$	& $0$	& $2$ & $4$		\\ \hline
+				$g(x)$	& $0$	& $2$	& $5$ & $10.3$	\\ \hline
+			\end{tabular}
+		\end{center}
+
+		\columnbreak
+
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=2in, height=1in, 
+			scale only axis, axis equal,
+			xmin=-2.5, xmax=6.5,
+			ymin=-2.5, ymax=2.5,
+			xtick={-2,...,6}, ytick={-2,...,2},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\draw[\fcolorone, ultra thick] (-2,-1) -- (0,2);
+			\draw[\fcolorone, ultra thick] (0,1) -- (3,1) -- (6,-2) node[pos=0.1, above right] {$h(x)$};
+			% Plot hole
+			\hole{(0,2)}
+			% Plot points
+			\point{(-2,-1)}
+			\point{(0,1)}
+			\point{(6,-2)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Example}
+
+
+\begin{Example}
+	If $f(x)=\sqrt{x}+x^2$, determine the following:
+	%\begin{multicols}{3}
+		\begin{enumerate}
+			\item $f(4)$ \vfill
+			\item $f(a)$ \vfill
+			\item $f(x+h)$ \vfill
+		\end{enumerate}
+	%\end{multicols}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Determining the Domain and Range of a Function}
+
+\begin{Note}
+	When the domain of a function is not given, the domain is assumed to be all possible inputs that result in a real number output. So to determine the domain of a function, throw out all the input values that make the output of the function undefined.
+	\begin{enumerate}
+		\item Eliminate all input values that result in division by zero.
+		\item Eliminate all input values that result in an even root of a negative number.
+	\end{enumerate}
+	The values that remain make up the domain of the function.
+\end{Note}
+
+\begin{Note}
+	To determine the range of a function, use one of these methods:
+	\begin{enumerate}
+		\item Graph the function and determine the range from the graph.
+		\MarginRef[link]{Check out \Cref{Appendix:FunctionLibrary}: \nameref{Appendix:FunctionLibrary} to help with basic graph shapes.}
+		\item Think systematically through what sort of outputs are possible given all the valid inputs.
+	\end{enumerate}
+
+	For example, consider the following function:
+	$ \quad y = -x^2+2x+3, \quad -1 < x \leq 2. $
+	\begin{multicols}{2}
+		\begin{tikzpicture}
+		% Define Function
+		\pgfmathdeclarefunction{mypara}{1}{\pgfmathparse{- pow(#1,2) + 2*#1 + 3}}
+		% Begin Axis
+		\begin{axis}[axis x line=center, axis y line=middle,
+		width=2in, height=1.8in, 
+		scale only axis, axis equal,
+		xmin=-1.5, xmax=2.5,
+		ymin=-0.5, ymax=4.5,
+		xtick={-2,...,3}, ytick={0,...,4},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={thick, draw=gray, dotted},
+		minor tick num=0]
+		% Plot function
+		\addplot[\fcolorone, ultra thick, domain=-1:2, samples=50] {mypara(x)} node[rounded corners=0.2cm, fill=white, pos=.5, below right, align=center] {$y=-x^2+2x+3$};
+		% Plot points
+		\pointlabeled{(2,3)}{above right}{(2,3)}
+		% Plot hole
+		\hole{(-1,0)}
+		\end{axis}
+		\end{tikzpicture}
+		
+		\columnbreak
+		
+		The domain is given: $x$ can be between $-1$ and $2$, not including $-1$, but including 2:
+		$$ \text{Domain: } (-1,2] $$
+		Every $y$ value between $0$ and $4$ is included in the range. Note that the point $(-1,0)$ is not included in the graph, so $0$ is not in the range, while the point $(1,4)$ is included, so $4$ is in the range.
+		$$ \text{Range: } (0,4] $$
+	\end{multicols}
+	The interval notation used to express the domain above works like this: a parenthesis is used to show $-1$ is not included in the domain while a bracket is used to show $2$ is included in the domain.
+\end{Note}
+
+\begin{Example} Determine the domain of the following functions. Give your answer in interval notation.
+	\MarginNote[bullhorn]{Watch For}{(i) Division \\ by zero \\ (ii) Even roots \\ of negative numbers}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = \sqrt{x + 3}$
+			\item $f(x) = \frac{x-5}{x^2 - x - 6}$
+			\item $g(x) = \frac{10}{(x-3)^{3/4}}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill\vfill
+
+
+\begin{Example} Determine the range of the following functions.
+	\MarginQR[desmos]{Graph of Functions}{https://www.desmos.com/calculator/djaoypbvjf}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = \sqrt{x+3}$
+			\item $g(x) =
+				\begin{cases}
+					2x + 1,	& x < -1 \\
+					-2,		& x = -1 \\
+					x^2,	& x > -1
+				\end{cases}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Equations May Or May Not Represent Functions}
+
+
+\begin{Note}
+	Equations involving one or more variables describe relationships between those variables. Given an equation involving $x$ and $y$, ordered pairs, $(x,y)$, that satisfy the relationship are simply pairs of numbers that make the equation true.
+	
+	\textbf{An equation with two variables will always represent a relation but may or may not represent a function.}
+	\MarginQR[desmos]{Desmos \\ Equation Examples}{https://www.desmos.com/calculator/bkhuhoqqy8}
+	For example, $ y^2 + x = 1 $ is a relation---choosing a value for $x$ narrows down the possibilities for $y$, but there may be many values of $y$ for some choices of $x$.
+
+	To determine if an equation represents $y$ as a function of $x$,
+	\begin{enumerate}
+		\item solve the equation for $y$, and
+		\item check to see that there is at most one $y$ value for each $x$ value.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Determine if the equation represents $y$ as a function of $x$.
+	\MarginNote[bullhorn]{Steps}{(i) Solve for $y$ \\ (ii) Need one $y$ for each $x$}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $x^2+y^3 = -9$
+			\item $y^2 - x = 4$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Graphs May Or May Not Represent Functions}
+
+\begin{Note}
+	A graph in the $xy$-plane will always represent a relation but it may not always represent a function. To determine if a graph in the $xy$-plane represents $y$ as a function of $x$, use the \emph{vertical line test}: 
+	\begin{enumerate}
+		\item Check if each vertical line through the graph intersects the graph in at most one point.
+		\item If any vertical line intersects the graph in more than one point, then the graph cannot represent a function of $x$.
+	\end{enumerate}
+	\begin{multicols}{2}
+		\textbf{The graph below represents $\boldsymbol{y}$ as a function of $\boldsymbol{x}$}, because every $x$-value is associated with only one $y$-value.
+			\begin{center}
+				\begin{tikzpicture}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					width=2in, height=1.25in,
+					scale only axis, axis equal,
+					xmin=-4.2, xmax=1.5,
+					ymin=-2, ymax=3,
+					ticks=none,
+					xticklabel style={draw=none, inner sep=2pt, fill=white, text opacity=1},
+					xlabel={$x$}, ylabel={$y$},]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, samples=80, restrict y to domain=-2.5:2.5] (x,{(2/3)*x+2});
+					% Vert Asy
+					\vasymptote{-2}
+					% Plot points
+					\draw[fill, \fcolorasy] (-2,2/3) circle (2.5pt) node[right=1ex, \mygreen] {\faCheck};
+					\end{axis}
+					\end{tikzpicture}
+			\end{center}
+				
+		\columnbreak
+		
+		\textbf{The graph below does not represent $\boldsymbol{y}$ as a function of $\boldsymbol{x}$}, because there are some $x$-values that have 2 associated $y$-values.
+		\MarginNote[gears]{Challenge}{The graph on the right does not represent $y$ as a function of $x$. Can it represent a function from some other view point?}
+		
+		\begin{center}
+			\begin{tikzpicture}
+				% Begin Axis
+				\begin{axis}[axis x line=center, axis y line=middle,
+				width=2in, height=1.25in,
+				scale only axis, axis equal,
+				xmin=-4.2, xmax=1.5,
+				ymin=-3, ymax=3,
+				ticks=none,
+				xlabel={$x$}, ylabel={$y$},]
+				% Plot function
+				\addplot[<->, \fcolorone, ultra thick, samples=80, restrict y to domain=-2.5:2.5] (1-x*x,x);
+				% Vert Asy
+				\vasymptote{-3}
+				% Plot points
+				\draw[fill, \fcolorasy] (-3,2) circle (2.5pt) node[above right, \myred] {\faClose};
+				\draw[fill, \fcolorasy] (-3,-2) circle (2.5pt) node[above right, \myred] {\faClose};
+				\end{axis}
+				\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\begin{Example}
+	Determine which of the graphs represent $y$ as a function of $x$. Explain your answer.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					width=1.2in, height=1.2in, 
+					scale only axis, axis equal,
+					xmin=-2.5, xmax=2.5,
+					ymin=-2.5, ymax=2.5,
+					xtick={-2,...,2}, ytick={-2,...,2},
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					]
+					% Plot function
+					\draw[\fcolorone, ultra thick] (0,0) circle (2);
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					% Define Function
+					\pgfmathdeclarefunction{squiggle}{1}{\pgfmathparse{2.5*sin(2*#1 r)*cos(#1 r)}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					width=1.2in, height=1.2in, 
+					scale only axis, axis equal,
+					xmin=-2.5, xmax=2.5,
+					ymin=-2.5, ymax=2.5,
+					xtick={-2,...,2}, ytick={-2,...,2},
+					xlabel={$x$}, ylabel={$y$},
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, domain=-2.3:2.3, samples=50] {squiggle(x)};
+					% Plot points
+					\draw[fill, \fcolorone] (2,3) circle (2.5pt) node[rounded corners=0.5cm, fill=white, above right] {$(2,3)$};
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					width=1.2in, height=1.2in, 
+					scale only axis, axis equal,
+					xmin=-2.5, xmax=2.5,
+					ymin=-2.5, ymax=2.5,
+					xtick={-2,...,2}, ytick={-2,...,2},
+					xlabel={$x$}, ylabel={$y$},
+					]
+					% Plot function
+					\addplot[<-, \fcolorone, ultra thick, domain=-2.2:0, samples=50] {2*x+2};
+					\addplot[->, \fcolorone, ultra thick, domain=0:2.2, samples=50] {-0.25*x-1};
+					% Plot hole
+					\hole{(0,2)}
+					% Plot points
+					\point{(0,0)}
+					\point{(0,-1)}
+					\end{axis}
+				\end{tikzpicture}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{-3em}
+
+
+\newpage
+
+
+\begin{Calculus}
+	The following exercises are chosen to help you practice skills that are useful in Calculus.
+	\begin{itemize}
+		\item Simplify difference quotients.
+		\item Draw the graph of a function given properties of the function.
+	\end{itemize}
+\end{Calculus}
+
+\subsection*{Evaluating Difference Quotients}
+
+\begin{Exercise}
+	Given $f(x) = 3x^2+1$, evaluate the difference quotients and simplify. To avoid division by zero, assume $h\neq 0$ and $x\neq a$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\frac{f(x+h) - f(x)}{h}$
+			\item $\frac{f(x) - f(a)}{x-a}$
+		\end{enumerate}
+	\end{multicols}
+\end{Exercise}
+\vfill
+
+
+\subsection*{Graph Sketching from Given Properties}
+
+\begin{Exercise}
+	Draw the graph of a function, $f(x)$, that has all of the following properties:
+	\begin{enumerate}
+		\item $f(-4) = 3$
+		\item $f(x)<0$ for $x\geq 3$
+		\item The domain of $f(x)$ is $[-8,2)\cup[3,7]$.
+		\item The range of $f(x)$ is $[-3,4)$.
+	\end{enumerate}
+	
+	\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+	\BlankAxes[]{-8}{8}{-4}{4}
+\end{Exercise}

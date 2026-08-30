@@ -1,0 +1,170 @@
+\subsection*{Graph of the Tangent Function}
+
+\begin{Note}
+	The graph of the tangent function, $y=\tan(x)$, is shown below.
+\begin{center}
+	\begin{tikzpicture}
+		% This uses the form y = a*tan(b(x-c))+d
+		% Set a, b, c, and d
+		\pgfmathsetmacro{\a}{1}
+		\pgfmathsetmacro{\b}{1}
+		\pgfmathsetmacro{\c}{0}
+		\pgfmathsetmacro{\d}{0}
+		% Set xmin and xmax
+		\pgfmathsetmacro{\xmin}{-3*pi/2}
+		\pgfmathsetmacro{\xmax}{5*pi/2}
+		\pgfmathsetmacro{\ymin}{-4}
+		\pgfmathsetmacro{\ymax}{4}
+		% Compute Vertical Stretch, Period, Phase Shift, and Vertical Shift
+		\pgfmathsetmacro{\VerticalStretch}{\a}
+		\pgfmathsetmacro{\Period}{pi/\b}
+		\pgfmathsetmacro{\PhaseShift}{\c}
+		\pgfmathsetmacro{\VertShift}{\d}
+		% Define Function
+		\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*tan(\b*(#1-\c) r) + \d}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		width=0.7\linewidth, height=1.75in,
+		scale only axis,
+		xmin=\xmin-0.5, xmax=\xmax+0.5,
+		domain=\xmin-0.5:\xmax+0.5,
+		ymin=\ymin-0.5, ymax=\ymax+0.5,
+		xtick={\xmin,...,\xmax},
+		ytick={\ymin,...,\ymax},
+		% % Scale with multiples of pi/2
+		% xtick={
+		% 	-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+		% },
+		% xticklabels={
+		% 	$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+		% },
+		% Scale with multiples of pi/4
+		xtick={
+			-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+		},
+		xticklabels={
+			$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+		},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		% \addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift-7*\Period/2:\PhaseShift-5*\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		% \addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift-5*\Period/2:\PhaseShift-3*\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		\addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift-3*\Period/2:\PhaseShift-\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		\addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift-\Period/2:\PhaseShift+\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		\addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift+\Period/2:\PhaseShift+3*\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		\addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift+3*\Period/2:\PhaseShift+5*\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		% \addplot[<->, \fcolorone, ultra thick, samples=50, domain=\PhaseShift+5*\Period/2:\PhaseShift+7*\Period/2, restrict y to domain=\ymin:\ymax] {myfunc(x)};
+		% Plot asymptotes
+		\vasymptote{\PhaseShift-7*\Period/2}
+		\vasymptote{\PhaseShift-5*\Period/2}
+		\vasymptote{\PhaseShift-3*\Period/2}
+		\vasymptote{\PhaseShift-\Period/2}
+		\vasymptote{\PhaseShift+\Period/2}
+		\vasymptote{\PhaseShift+3*\Period/2}
+		\vasymptote{\PhaseShift+5*\Period/2}
+		\vasymptote{\PhaseShift+7*\Period/2}
+		% Label key points
+		\pgfmathsetmacro{\dx}{\Period/4}
+		\point{(\c-\dx,\d-\a)}
+		\point{(\c,\d)}
+		\point{(\c+\dx,\d+\a)}
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+\end{Note}
+
+\begin{Example}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Determine the period of the tangent function using the graph given above.
+			\columnbreak
+			\item List the three points indicated on the graph of the tangent function given above.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% \begin{Example}
+% 	Suppose you know that $\tan\left(\frac{3\pi}{8}\right)=1+\sqrt{2}$. Compute the following using the fact that tangent is periodic.
+% 	\begin{multicols}{2}
+% 		\begin{enumerate}
+% 			\item $\tan\left(-\frac{5\pi}{8}\right)$
+% 			\item $\tan\left(\frac{27\pi}{8}\right)$
+% 		\end{enumerate}
+% 	\end{multicols}
+% \end{Example}
+% \vfill
+
+
+\subsection*{Transformations of the Tangent Function}
+
+\begin{Note}
+	Given a transformed tangent function, we will first make sure it is written in the following form:
+	$$ y = a\tan(b(x-c)) + d $$
+	From this we can determine the vertical stretch, period, phase shift, and vertical shift of the function.
+	\begin{align*}
+		\text{Vertical Stretch: }	& a, &
+		\text{Period: }				& \frac{\text{Usual Period}}{|b|} = \frac{\pi}{|b|}, &
+		\text{Phase Shift: }		& c, &
+		\text{Vertical Shift: }		& d
+	\end{align*}
+	Note that when $a$ is negative, the graph is reflected vertically, and when $b$ is negative, the graph is reflected horizontally.
+\end{Note}
+
+\begin{Example}
+	Sketch a graph of $y=2\tan\left(x+\frac{\pi}{2}\right)$. Use one set of axes for scratch work.
+
+	\BlankAxesNoLabels[height=1.5in, width=0.25\linewidth]{-5}{5}{-4}{4}
+	\hfill
+	\BlankAxesNoLabels[height=1.5in, width=0.25\linewidth]{-5}{5}{-4}{4}
+\end{Example}
+
+
+
+\newpage
+
+
+\subsection*{Graph of the Cosecant, Secant, and Cotangent Functions}
+
+
+\begin{Note}
+	For the graphs of remaining basic trigonometric functions, please refer to \Cref{Appendix:TrigonometricGraphs} (\Cref{Appendix:TrigonometricGraphs:BasicTrigGraphs}: \nameref{Appendix:TrigonometricGraphs:BasicTrigGraphs}).
+\end{Note}
+
+\begin{Example}
+	Describe the location of all vertical asymptotes of the secant function.
+	\MarginNote[hint]{Helpful Trigonometric Identities}{It's helpful to recall that $\sec(x)=\frac{1}{\cos(x)}$, so $y=\sec(x)$ has vertical asymptotes when $\cos(x)=0$.}
+	Use the fact that the asymptotes appear at regular intervals to write your answer in a concise way.
+\end{Example}
+\vfill
+
+
+\subsection*{Evaluating Various Trigonometric Functions}
+
+\begin{Example}
+	Use periodicity, familiar angles, and trigonometric identities to evaluate the following.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $\sec\left(\frac{11\pi}{4}\right)$
+			\item $\cot\left(-\frac{10\pi}{3}\right)$
+			\item $\tan\left(-\frac{19\pi}{6}\right)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Estimate the instantaneous rate of change of a function.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Estimate the instantaneous rate of change of $y=\csc(x)$ at $x=\frac{3\pi}{2}$. No work is necessary, but give a brief explanation of your answer.
+\end{Exercise}
+\vfill

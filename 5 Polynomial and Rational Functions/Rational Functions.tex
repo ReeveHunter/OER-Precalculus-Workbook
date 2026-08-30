@@ -1,0 +1,323 @@
+\subsection*{Definition of a Rational Function}
+
+\begin{Definition}
+	A \emph{rational function} is a function that can be written in the form
+	$$ f(x) = \frac{P(x)}{Q(x)} $$
+	% $$ f(x) = \frac{P(x)}{Q(x)} = \frac{a_nx^n + a_{n-1}x^{n-1} + \cdots + a_2x^2 + a_1x + a_0}{b_mx^m + b_{m-1}x^{m-1} + \cdots + b_2x^2 + b_1x + b_0} $$
+	where $P(x)$, the \emph{numerator}, and $Q(x)$, the \emph{denominator}, are polynomial functions.
+\end{Definition}
+
+\begin{Note}
+	If the numerator and denominator of a rational function share any common factors,
+	\MarginQR[desmos]{Example of Rational Functions Not in Reduced Form}{https://www.desmos.com/calculator/ou445eiq6d}
+	the rational function may be further reduced. Common factors in the numerator and denominator may cause issues like holes in the graph of the function. You may assume all the rational functions in this section are in reduced form.
+\end{Note}
+
+\subsection*{Zeros and Poles of Rational Functions}
+
+\begin{Note}
+	The zeros of a rational function in reduced form occur where the numerator of the function is zero.
+\end{Note}
+
+\begin{Definition}
+	The zeros of the denominator of a rational function in reduced form are called \emph{poles}.
+	\MarginQR[desmos]{Multiplicities of Zeros and Poles}{https://www.desmos.com/calculator/wy9yjvwawv}
+\end{Definition}
+
+\begin{Example}
+	Determine the zeros and poles of the given rational functions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $y=\frac{(x-4)(x+1)}{(x-3)(x+2)}$
+			\item $y=\frac{x^2+1}{x^4-x^3-12x^2}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\subsection*{Local Behavior of Rational Functions}
+
+\begin{multicols}{2}
+	\begin{Definition}
+		\MarginQR[desmos]{Local Behavior at Vertical Asymptotes}{https://www.desmos.com/calculator/aiqmo8sfjl}
+		%https://math.stackexchange.com/a/1261025
+		If a function $f(x)$ has an output that approaches $\infty$ or $-\infty$ as $x$ approaches $c$ (either from the left or the right), then the graph of $f(x)$ will have the \emph{vertical asymptote} $x=c$.
+	\end{Definition}
+
+	\begin{Note}
+		The graph of a rational function $f(x)$ will have the vertical asymptote $x=c$ whenever $x=c$ is a pole of $f(x)$.
+	\end{Note}
+
+	\columnbreak
+
+	\begin{Note}
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{myrat}{1}{\pgfmathparse{1/(#1-2)}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in,
+			scale only axis,
+			xmin=-1.5, xmax=6.5,
+			ymin=-2.5, ymax=2.5,
+			xtick={-1,...,6}, ytick={-2,...,2},
+			xlabel={$x$}, ylabel={$y$},
+			%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, domain=-1.5:2, restrict y to domain=-2.5:2.5, samples=30] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=2:6.5, restrict y to domain=-2.5:2.5, samples=30] {myrat(x)} node[pos=0.4, above right] {$y=\frac{1}{x-2}$};
+			% Plot asymptotes
+			\vasymptote{2}
+			\hasymptote{0}
+			% Explanation
+			\draw[\fcolorone] (2.2,-1.1) node[right] {As $x\rightarrow 2^-$, $y\rightarrow -\infty$.};
+			\draw[\fcolorone] (2.2,-1.9) node[right] {As $x\rightarrow 2^+$, $y\rightarrow +\infty$.};
+			\end{axis}
+		\end{tikzpicture}
+	\end{Note}
+\end{multicols}
+
+% \begin{Definition}
+% 	If a function $f(x)$ has an output that approaches $\infty$ or $-\infty$ as $x$ approaches $c$ (either from the left or the right), then the graph of $f(x)$ will have a \emph{vertical asymptote} at $x=c$.
+% \end{Definition}
+
+% \begin{Note}
+% 	The graph of a rational function $f(x)$ will have the vertical asymptote $x=c$ whenever $x=c$ is a pole.
+% \end{Note}
+
+% \begin{Example}
+	
+% \end{Example}
+% \vfill
+
+
+\newpage
+
+
+\begin{Note}
+	The notation $x\rightarrow 2^-$ means $x$ is approaching the number 2 from the left (numbers smaller than 2). Likewise, $x\rightarrow 2^+$ means $x$ is approaching 2 from the right (numbers larger than 2). Using this notation, we can describe function behavior on either side of a vertical asymptote.
+\end{Note}
+
+
+\begin{Example}
+	Use a calculator to complete the table below.
+	\MarginQR[desmos]{Table of Values}{https://www.desmos.com/calculator/bb8y0vbtsx}
+	\begin{center}
+		\newlength{\mycellwidth}
+		\setlength{\mycellwidth}{2.6em}
+		\renewcommand{\arraystretch}{2}
+		% Uses the "array" package
+		\begin{tabular}{|c||c|*{8}{>{\centering\arraybackslash}p{\mycellwidth}|}}
+		\hline
+		$\boldsymbol{x}$ &
+			 3   &  3.9  &  3.99 &  3.999 &   4 & 4.001 & 4.01 &  4.1  & 5 \\ \hline\hline
+		$\boldsymbol{f(x)=\frac{x-2}{(x+2)(x-4)}}$ &
+			-0.2 & -3.22 &		 &		  & DNE &		&	   & 3.44 & 0.42 \\ \hline
+		\textbf{Num:} $\boldsymbol{x-2}$ &
+			 1   &  1.9  &  1.99 &  1.999 &   2 & 2.001 & 2.01 &  2.1  & 3 \\ \hline
+		\textbf{Den:} $\boldsymbol{(x+2)(x-4)}$ &
+			-5   & -0.59 & -0.06 & -0.006 &   0 & 0.006 & 0.06 &  0.61 & 7 \\ \hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}
+		\item Describe the local behavior of the function $f(x)$ near $x=4$.\\[3em]
+		\item Write an explanation of what is happening when we evaluate $f(x)$ near $x=4$.\\[3em]
+	\end{enumerate}
+\end{Example}
+
+
+\subsection*{End Behavior of Rational Functions}
+
+\begin{Definition}
+	If a function $f(x)$ has an output that approaches $b$ as $x$ approaches $\infty$ or $-\infty$, then the graph of $f(x)$ will have the \emph{horizontal asymptote} $y=b$. We write $x\rightarrow\pm\infty$, $y\rightarrow b$.
+\end{Definition}
+
+
+\begin{Note}
+	The end behavior of a rational function is determined by the ratio of the leading terms of the numerator and denominator.There are three possible outcomes:
+	\MarginQR[desmos]{Rational Functions with Various End Behaviors}{https://www.desmos.com/calculator/j9sizbx6da}
+	\begin{itemize}
+		\setlength{\itemsep}{0em}
+		\item \textbf{The degree of the denominator is larger.} In this case, large positive or negative values of $x$ cause the rational function to approach zero, so $y=0$ is a horizontal asymptote.
+		\item \textbf{The degrees of the numerator and denominator are the same.} In this case, the function will have a horizontal asymptote given by the ratio of the leading coefficients.
+		\item \textbf{The degree of the numerator is larger.} In this case, there is no horizontal asymptote. The end behavior of the function will be $+\infty$ or $-\infty$.
+	\end{itemize}
+	\vspace{-3em}
+	\begin{multicols}{3}
+		$$ b(x) = \frac{x-2}{x^2-x-6} $$
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{myrat}{1}{\pgfmathparse{(#1-2)/(pow(#1,2)-#1-6)}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in,
+			scale only axis,
+			xmin=-4.5, xmax=5.5,
+			ymin=-4.5, ymax=4.5,
+			xtick={-4,...,5}, ytick={-4,-2,...,4},
+			xlabel={$x$}, ylabel={$y$},
+			%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, domain=-4.5:-2, restrict y to domain=-4.5:4.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=-2:3, restrict y to domain=-4.5:4.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=3:5.5, restrict y to domain=-4.5:4.5, samples=50] {myrat(x)};
+			% Plot asymptotes
+			\vasymptote{-2}
+			\vasymptote{3}
+			\hasymptote{0}
+			\end{axis}
+		\end{tikzpicture}
+
+		\columnbreak
+
+		$$ s(x) = \frac{6x^2-6}{2x^2-2x-12} $$
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{myrat}{1}{\pgfmathparse{(6*pow(#1,2)-6)/(2*pow(#1,2)-2*#1-12)}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in,
+			scale only axis,
+			xmin=-6.5, xmax=6.5,
+			ymin=-4.5, ymax=8.5,
+			xtick={-6,...,6}, ytick={-4,-2,...,8},
+			xlabel={$x$}, ylabel={$y$},
+			%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, domain=-6.5:-2, restrict y to domain=-4.5:8.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=-2:3, restrict y to domain=-4.5:8.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=3:6.5, restrict y to domain=-4.5:8.5, samples=50] {myrat(x)};
+			% Plot asymptotes
+			\vasymptote{-2}
+			\vasymptote{3}
+			\hasymptote{3}
+			\end{axis}
+		\end{tikzpicture}
+
+		\columnbreak
+
+		$$ t(x) = \frac{x^3-1}{3x^2-3x-18} $$
+		\begin{tikzpicture}
+			% Define Function
+			\pgfmathdeclarefunction{myrat}{1}{\pgfmathparse{(pow(#1,3)-1)/(3*pow(#1,2)-3*#1-18)}}
+			% Define Slant Asymptote
+			\pgfmathdeclarefunction{myslant}{1}{\pgfmathparse{(1/3)*#1+1/3}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.5in,
+			scale only axis,
+			xmin=-6.5, xmax=6.5,
+			ymin=-4.5, ymax=6.5,
+			xtick={-6,...,6}, ytick={-4,-2,...,6},
+			xlabel={$x$}, ylabel={$y$},
+			%grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, domain=-6.5:-2, restrict y to domain=-4.5:6.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=-2:3, restrict y to domain=-4.5:6.5, samples=50] {myrat(x)};
+			\addplot[<->, \fcolorone, ultra thick, domain=3:6.5, restrict y to domain=-4.5:6.5, samples=50] {myrat(x)};
+			% Plot asymptotes
+			\vasymptote{-2}
+			\vasymptote{3}
+			% Plot oblique asymptote
+			\addplot[dashed, \fcolorasy, ultra thick, domain=-6.5:6.5] {myslant(x)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Note}
+
+
+\newpage
+
+
+\begin{Example}
+	Determine the end behavior of each rational function.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $f(x) = \frac{(3x+2)(x-5)}{2-9x^2}$
+			\item $p(x) = \frac{x^4+x^2}{-3x-3}$
+			\item $q(x) = \frac{80x^4-5x^3+2x}{(2x^2+1)^3}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Sketching Graphs of Rational Functions}
+
+\begin{Note}
+	We can use a combination of several techniques to graph rational functions.
+	\begin{itemize}
+		\setlength{\itemsep}{0em}
+		\item Plot the real zeros (based on the linear factors of the numerator).
+		\item Determine behavior near the zeros (based on multiplicity of each zero).
+		\item Determine the vertical asymptotes (based on zeros of the denominator).
+		\item Determine the end behavior (based on the ratio of leading terms).
+		\item Determine where the rational function is positive or negative (based on a sign diagram).
+			\MarginNote[bullhorn]{Zeros \& Poles}{When creating a sign diagram for a rational function, you'll need to break the numberline up using both the zeros and poles of the function.}
+		\item Determine the $y$-intercept and plot points (based on evaluating the function at several values).
+	\end{itemize}
+\end{Note}
+
+\begin{Example}
+	Apply the techniques listed above to sketch a graph of $R(x) = \frac{3x^2}{(x-4)(x+5)}$.
+
+	\hfill
+	\BlankAxes[width=3.5in, height=3.5in]{-10}{10}{-10}{10}
+\end{Example}
+
+
+\newpage
+
+
+\subsection*{Applications of Rational Functions}
+
+\begin{Example}
+	The seed of a fast growing shrub is planted and sprouts a few weeks later. The shrubs height, in feet, $t$ weeks from when it was planted can be modeled by
+	$$ h(t) = \frac{30-10t}{4-2t}, $$
+	(assuming an appropriate domain restriction).
+	\begin{enumerate}
+		\item Determine the appropriate domain restriction for $h(t)$. As part of your reasoning, determine the relevant poles and zeros of the function for $t\geq 0$ and create a sign diagram. \vfill
+		\item After the shrub grows for a few years, about how tall will it be? Use end behavior analysis in your reasoning. \vfill
+	\end{enumerate}
+\end{Example}
+
+% \begin{Example}
+% 	In the novel \textit{Alice's Adventures in Wonderland}, Alice shrinks down to the size of a bug and meets a caterpillar on top of a mushroom. The caterpillar tells her she can eat one side of the mushroom to grow taller and the other side to grow smaller.
+
+% 	When growing taller, Alice's height can be modeled by $$h(t) = \frac{100t + 15000t^2}{30t^2+20t+10}$$ where $h$ is her height in feet and $t$ is the number of times she has nibbled the mushroom. If she continues to eat the mushroom, will she grow forever? If not, what is the tallest she can grow?
+	
+% 	As part of your reasoning, determine the relevant zeros and poles of the function (for $t\geq 0$) and create a sign diagram. You may also need to consider end behavior.
+% \end{Example}
+% \vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Draw the graph of a function given properties of the function.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Sketch the graph of a rational function with the given properties.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Vertical asymptotes $x=\pm 2$ and horizontal asymptote $y=-1$.
+			
+			\BlankAxes[height=2.5in]{-4}{4}{-4}{4}
+
+			\columnbreak
+
+			\item Zeros at $x=-2$ and $x=1$ with vertical asymptote $x=2$ and no horizontal asymptote.
+			
+			\BlankAxes[height=2.5in]{-4}{4}{-4}{4}
+		\end{enumerate}
+	\end{multicols}
+\end{Exercise}

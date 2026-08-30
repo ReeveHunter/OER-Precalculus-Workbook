@@ -1,0 +1,155 @@
+\subsection*{Definition of a Linear Function}
+
+\begin{Definition}
+	A \emph{linear function} is a function that can be written in the form $$ f(x) = mx+b $$ for some constants $m$ and $b$. The number $m$ is called the \emph{slope} (or \emph{rate of change}) and $b$ is the \emph{$\boldsymbol{y}$-intercept} (or \emph{initial value}).
+	\MarginNote[bullhorn]{Initial Value}{The initial value of a function $f(x)$ is the output value when $x$ is zero: $f(0)$.}
+	This form of a linear equation is called \emph{slope-intercept form}.
+\end{Definition}
+
+\begin{Note}
+	If the input of a linear function $f(x)=mx+b$ increases by one, then the output increases by $m$. In general, if the input increases by $k$, then the output will increase by $k\cdot m$.
+\end{Note}
+
+\begin{Example}
+	Assume $f(x)$ is a linear function with slope $-5$ and $f(3)=11$. Determine the following.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(6)$
+			\item $f(-1)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{2em}
+
+\subsection*{Determining a Linear Function from Two Points}
+
+\begin{Note}
+	Given two points $(x_1,y_1)$ and $(x_2,y_2)$ on the graph of a linear function, determine an equation for the function as follows:
+	\begin{enumerate}
+		\item Compute the slope: \quad $m = \frac{y_2-y_1}{x_2-x_1}$
+		\item Create a linear equation in \emph{point-slope form}: \quad $y-y_1 = m(x-x_1)$
+		\MarginNote[bullhorn]{Point-Slope Form of a Line}{Point-slope form comes from the slope formula:
+		$$ m = \frac{y-y_1}{x-x_1} $$
+		Multiply both sides by $(x-x_1)$.
+		}
+		\item Solve for $y$: \quad $y = m(x-x_1) + y_1$
+	\end{enumerate}
+	Distribute the right-hand-side and simplify if you need the slope-intercept form of the function.
+\end{Note}
+
+
+\begin{Example}
+	In each part below, determine a linear function that passes through the two given points.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $(-2,1)$ and $(4,4)$.
+			\item $(1,5)$ and $(5,-1)$.
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Determining a Linear Function from the Graph}
+
+% Line (Slope-Intercept)
+\newcommand{\SlopeIntercept}[2]{
+\begin{tikzpicture}
+	\pgfmathsetmacro{\slope}{#1}
+	\pgfmathsetmacro{\yint}{#2}
+	% Define Function
+	\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\slope*##1 + \yint}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=0.9\linewidth, height=1.5in,
+	scale only axis,
+	xmin=-2.5, xmax=6.5,
+	ymin=-3.5, ymax=4.5,
+	xtick={-2,...,6}, ytick={-3,...,4},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-2.5:6.5, restrict y to domain=-3.5:4.5, samples=30] {myfunc(x)};
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Vertical Line
+\newcommand{\VerticalLine}[1]{ 
+\begin{tikzpicture}
+	\pgfmathsetmacro{\xint}{#1}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=0.9\linewidth, height=1.5in,
+	scale only axis,
+	xmin=-2.5, xmax=6.5,
+	ymin=-3.5, ymax=4.5,
+	xtick={-2,...,6}, ytick={-3,...,4},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot Line
+	\draw[<->, \fcolorone, ultra thick] (\xint,-3.5) -- (\xint,4.5);
+	\end{axis}
+\end{tikzpicture}
+}
+
+
+\begin{Example}
+	Determine equations for the lines whose graphs are given.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item ~\\[-1em]
+			\SlopeIntercept{3}{-7}
+			\item ~\\[-1em]
+			\SlopeIntercept{-2/5}{2}
+			\item ~\MarginNote[hint]{Hint}{For horizontal lines like $y=4$, all the $y$-values are the same! For vertical lines, all the $x$-values are teh same. What should equations for vertical lines look like?}
+			\\[-1em]
+			\VerticalLine{3}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vspace{5em}
+
+
+\subsection*{Applications of Linear Functions}
+
+\begin{Example}
+	A person that weighs 100 lbs on Earth weighs about 16.6 lbs on the moon. Assuming that the relationship between weight on Earth and weight on the moon is linear, determine a function that converts moon weight to Earth weight.
+\end{Example}
+\vfill
+
+% \begin{Example}
+% 	Determine a linear function to convert Fahrenheit, $C$, to Celsius, $F$, using the formula ${C=\frac{5}{9}(F-32)}$.
+% \end{Example}
+% \vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Characterize functions by their rate of change.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Note}
+	If $f(x)$ is a linear function, $f(x)=mx+b$, then every secant line through two points on the graph is the line itself! That means the average (and instantaneous) rate of change of a linear function is simply the slope of the line. Linear functions are characterized by their constant rate of change.
+\end{Note}
+
+\begin{Exercise}
+	Determine which of these scenarios can be modeled with a linear function. Explain.
+	\begin{enumerate}
+		\setlength{\itemsep}{2em}
+		\item A car loses 10\% of its value each year.
+		\item A car rental agency charges a flat fee of \$30 plus \$0.20 per mile driven.
+		\item A conical tank is being filled with a garden hose. The water level is documented every minute.
+		% This city fine one is kind of tricky. Some variant of the greatest integer function should be used here.
+		\item A city fines drivers \$50 for every 10 miles per hour over the speed limit they drive.
+		% \item A town's population increases by 100 people each year.
+	\end{enumerate}
+\end{Exercise}

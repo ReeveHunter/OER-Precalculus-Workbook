@@ -1,0 +1,158 @@
+\subsection*{Combining Functions Arithmetically}
+
+\begin{Note}
+New functions can be built by combining two existing functions. If $f$ and $g$ are any two functions, we may combine them using basic operations of addition, subtraction, multiplication, and division.
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|}
+		\cline{2-3}
+		\multicolumn{1}{c|}{}	& \textbf{Operation}	& \textbf{Notation} \\ \hline
+		\textbf{Sum}			& $f+g$					& $(f+g)(x) = f(x) + g(x)$ \\ \hline
+		\textbf{Difference}		& $f-g$					& $(f-g)(x) = f(x) - g(x)$ \\ \hline
+		\textbf{Product}		& $f\cdot g$			& $(fg)(x) = f(x) \cdot g(x)$ \\ \hline
+		\textbf{Quotient}		& $f/g$					& $(f/g)(x) = \frac{f(x)}{g(x)}$, where $g(x)\neq 0$ \\ \hline
+	\end{tabular}
+\end{center}
+\end{Note}
+
+\begin{Example}
+	Given $f(x)=x^2+1$ and $g(x)=x-5$, determine the following.
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $(f+g)(1)$
+			\item $(f-g)(1)$
+			\item $(fg)(2)$
+			\item $(f/g)(2)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\subsection*{Composition of Functions}
+
+\begin{Definition}
+	The \emph{composite function}, $f\circ g$, of the two functions $f$ and $g$ is defined by
+	$$(f\circ g)(x) = f\left(g(x)\right).$$
+	The domain of $(f\circ g)(x)$ is the set of all $x$ in the domain of $g$ such that $g(x)$ is in the domain of $f$.
+\end{Definition}
+
+\begin{Note}
+	To evaluate $(f\circ g)(x)=f\left(g(x)\right)$, first evaluate $g(x)$, then plug the result into $f(x)$.
+\end{Note}
+
+\begin{Example}
+	Given $f(x)=x^2+4$ and $g(x)=\sqrt{x-2}$, determine the following.
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $(f\circ g)(3)$
+			\item $(f\circ g)(x)$
+			\item $(g\circ f)(x)$
+			\item $(g\circ f)(3)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\begin{Example}
+	Evaluate each expression using the table and graph below.
+	\begin{multicols}{2}
+		\begin{center}
+			\renewcommand{\arraystretch}{1.5}
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				$x$		& $-2$	& $-1$	& $0$	& $1$ 	& $2$	& $3$	\\ \hline
+				$f(x)$	& $0$	& $-3$	& $-2$	& $-5$ 	& $-1$	& $0$	\\ \hline
+				$g(x)$	& $9$	& $10$	& $-1$	& $2$ 	& $3$	& $5$	\\ \hline
+				%$h(x)$	& $1$	& $-1$	& $-4$	& $-7$ 	& $0$	& $8$	\\ \hline
+			\end{tabular}
+		\end{center}
+		
+		\columnbreak
+
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=2in, height=1in, 
+			scale only axis, axis equal,
+			xmin=-4.5, xmax=4.5,
+			ymin=-2.5, ymax=2.5,
+			xtick={-4,...,4}, ytick={-2,...,2},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\draw[\fcolorone, ultra thick] (-4,-2) -- (0,2);
+			\draw[\fcolorone, ultra thick] (0,1) -- (1,1) -- (4,-2) node[pos=0.1, above right] {$h(x)$};
+			% Plot hole
+			\hole{(0,2)}
+			% Plot points
+			\point{(-4,-2)}
+			\point{(0,1)}
+			\point{(4,-2)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $(f\circ g)(2)$
+			\item $(g\circ f)(2)$
+			\item $(g\circ f \circ h)(2)$
+		\end{enumerate}
+		\todo{Update table of values here}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Composition in Applications}
+\begin{Example}
+	A computer gaming company is analyzing their cost associated with the sale of a popular online game, Grand Scrub Auto: Suds City.
+	% Alternate titles:
+	% Minebuilder on Mars (MoM)
+	% Craftnite
+	% Grand Scrub Auto: Suds City
+	% MineKraft: Autobahn
+	The analysis shows that when they sell subscriptions to their game for $p$ dollars a month, then the number of people who will regularly play the game is $q=f(p)$. With $q$ active players, the size of the gaming company's server (in gigabytes) needs to be $S=g(q)$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Is $f(p)$ increasing or decreasing? Give an explanation of your answer.
+			\item What does $(g\circ f)(p)$ represent?
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% \begin{Example}
+% 	Carla is an arborist who closely monitors the growth of trees in her orchard. The height of a tree, $H(t) = 2.5t + 5$, depends on the number of years, $t$, since the tree was planted. The growth rate of each tree is influenced by the number of waterings per month, $W(H) = \frac{120}{H-1}$, with younger, well-watered trees growing faster.
+% 	\begin{multicols}{2}
+% 		\begin{enumerate}
+% 			\item Determine a formula for $W(H(t))$ and simplify the resulting expression.
+% 			\item Interpret the meaning of the formula for $W(H(t))$ in the context of this scenario.
+% 		\end{enumerate}
+% 	\end{multicols}
+% \end{Example}
+% \vfill
+
+\subsection*{Decomposing Functions}
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Identify the ``inside'' and ``outside'' functions of a composite function.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Example}
+	Determine two functions $g$ and $h$ so that $f(x)=(g\circ h)(x)$. Do not choose $f(x)=x$ or $h(x)=x$.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x)= \frac{2}{\sqrt{x-5}}$
+			\item $f(x)= x^3 + \frac{1}{x^3}$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill

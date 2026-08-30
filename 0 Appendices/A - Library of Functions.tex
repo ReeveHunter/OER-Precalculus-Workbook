@@ -1,0 +1,630 @@
+
+% Note: When tikzpictures are defined in a new command, any pgfmathdeclarefunction requiring #1 needs to be replaced with ##1 so that newcommand does not interpret it as a command argument!
+
+% Line (Slope-Intercept)
+\newcommand{\FunLibLineSlopeIntercept}[2]{
+\begin{tikzpicture}
+	\pgfmathsetmacro{\slope}{#1}
+	\pgfmathsetmacro{\yint}{#2}
+	% Define Function
+	\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\slope*##1 + \yint}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-4.5:4.5, samples=50] {myfunc(x)};
+	% Plot points
+	\point{(-2,{myfunc(-2)})}
+	\point{(0,{myfunc(0)})}
+	\point{(2,{myfunc(2)})}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Linear Increasing
+\newcommand{\FunLibLinearIncreasing}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.3:4.3, samples=3] {x};
+	% Plot points
+	\point{(-2,-2)}
+	\point{(0,0)}
+	\point{(2,2)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Constant
+\newcommand{\FunLibConstant}{
+\begin{tikzpicture}
+	\pgfmathsetmacro{\yint}{3}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.3:4.3, samples=3] {\yint};
+	% Plot points
+	\point{(-2,\yint)}
+	\point{(0,\yint)}
+	\point{(2,\yint)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Linear Decreasing
+\newcommand{\FunLibLinearDecreasing}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.3:4.3, samples=3] {-x};
+	% Plot points
+	\point{(-2,2)}
+	\point{(0,0)}
+	\point{(2,-2)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Absolute Value
+\newcommand{\FunLibAbsoluteValue}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.3:4.3, samples=50] {abs(x)};
+	% Plot points
+	\point{(-2,2)}
+	\point{(0,0)}
+	\point{(2,2)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Quadratic
+\newcommand{\FunLibQuadraticOpenUp}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-2.5, ymax=6.5,
+	xtick={-4,...,4}, ytick={-2,...,6},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-2.5:6.5, samples=50] {pow(x,2)};
+	% Plot points
+	\point{(-2,4)}
+	\point{(-1,1)}
+	\point{(0,0)}
+	\point{(1,1)}
+	\point{(2,4)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Quadratic Open Down
+\newcommand{\FunLibQuadraticOpenDown}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-6.5, ymax=2.5,
+	xtick={-4,...,4}, ytick={-6,...,2},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-6.5:2.5, samples=50] {-pow(x,2)};
+	% Plot points
+	\point{(-2,-4)}
+	\point{(-1,-1)}
+	\point{(0,0)}
+	\point{(1,-1)}
+	\point{(2,-4)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Cubic
+\newcommand{\FunLibCubic}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-4.5:4.5, samples=70] {pow(x,3)};
+	% Plot points
+	\point{(0,0)}
+	\point{(-1,-1)}
+	\point{(1,1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Cubic Reflected
+\newcommand{\FunLibCubicReflected}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-4.5:4.5, samples=70] {-pow(x,3)};
+	% Plot points
+	\point{(0,0)}
+	\point{(-1,1)}
+	\point{(1,-1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Cubic with three roots (includes local max and min)
+\newcommand{\FunLibCubicMaxMin}{
+\begin{tikzpicture}
+	% Define Function
+	\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(##1,3) - 3*pow(##1,2) + 4}}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-2.5, ymax=6.5,
+	xtick={-4,...,4}, ytick={-2,...,6},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=-2.5:6.5, samples=50] {myfunc(x)};
+	% Plot points
+	\point{(-1,0)}
+	\point{(0,4)}
+	\point{(1,2)}
+	\point{(2,0)}
+	\point{(3,4)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Square Root
+\newcommand{\FunLibSquareRoot}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-2.5, xmax=6.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-2,...,6}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[->, \fcolorone, ultra thick, domain=-2.3:6.3, samples=90] {pow(x,1/2)};
+	% Plot points
+	\point{(0,0)}
+	\point{(1,1)}
+	\point{(4,2)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+
+% Cube Root
+\newcommand{\FunLibCubeRoot}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	% Note: Plotted is a function of y to avoid issues with graphing cube roots
+	\addplot[<->, \fcolorone, ultra thick, domain=-1.65:1.65, samples=70] ({pow(x,3)},x);
+	% Plot points
+	\point{(-1,-1)}
+	\point{(0,0)}
+	\point{(1,1)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Exponential Growth
+\newcommand{\FunLibExpGrowth}{
+\begin{tikzpicture}
+	% Set base
+	\pgfmathsetmacro{\b}{3}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-1.5, ymax=7.5,
+	xtick={-4,...,4}, ytick={-1,...,7},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	ticks=none,
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	% Note: Plotted is a function of y to avoid issues with graphing cube roots
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=0:7.5, samples=70] {pow(\b,x)};
+	% Plot points
+	\pointlabeled{(-1,1/\b)}{above left, font = \footnotesize}{\left(-1,\frac{1}{b}\right)}
+	\pointlabeled{(0,1)}{below right, font = \footnotesize}{(0,1)}
+	\pointlabeled{(1,\b)}{below right, font = \footnotesize}{(0,b)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Exponential Decay
+\newcommand{\FunLibExpDecay}{
+\begin{tikzpicture}
+	% Set base
+	\pgfmathsetmacro{\b}{1/e}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-1.5, ymax=7.5,
+	xtick={-4,...,4}, ytick={-1,...,7},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	ticks=none,
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	% Note: Plotted is a function of y to avoid issues with graphing cube roots
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:4.5, restrict y to domain=0:7.5, samples=70] {pow(\b,x)};
+	% Plot points
+	\pointlabeled{(-1,1/\b)}{below left, font = \footnotesize}{\left(-1,\frac{1}{b}\right)}
+	\pointlabeled{(0,1)}{below left, font = \footnotesize}{(0,1)}
+	\pointlabeled{(1,\b)}{above right, font = \footnotesize}{(0,b)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Reciprocal
+\newcommand{\FunLibReciprocal}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:-0.05, restrict y to domain=-4.5:4.5, samples=200] {1/x};
+	\addplot[<->, \fcolorone, ultra thick, domain=0.05:4.5, restrict y to domain=-4.5:4.5, samples=200] {1/x};
+	% Plot points
+	\point{(-2,-1/2)}
+	\point{(-1,-1)}
+	\point{(-1/2,-2)}
+	\pointlabeled{(1/2,2)}{above right, font = \footnotesize}{\left(\frac{1}{2},2\right)}
+	\point{(1,1)}
+	\pointlabeled{(2,1/2)}{above right, font = \footnotesize}{\left(2,\frac{1}{2}\right)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Reciprocal Squared
+\newcommand{\FunLibReciprocalSquared}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-2.5, ymax=6.5,
+	xtick={-4,...,4}, ytick={-2,...,6},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[<->, \fcolorone, ultra thick, domain=-4.5:-0.05, restrict y to domain=-2.5:6.5, samples=200] {1/x^2};
+	\addplot[<->, \fcolorone, ultra thick, domain=0.05:4.5, restrict y to domain=-2.5:6.5, samples=200] {1/x^2};
+	% Plot points
+	\point{(-2,1/4)}
+	\point{(-1,1)}
+	\point{(-1/2,4)}
+	\pointlabeled{(1/2,4)}{above right, font = \footnotesize}{\left(\frac{1}{2},4\right)}
+	\point{(1,1)}
+	\pointlabeled{(2,1/4)}{above right, font = \footnotesize}{\left(2,\frac{1}{4}\right)}
+	\end{axis}
+\end{tikzpicture}
+}
+
+% Greatest Integer
+\newcommand{\FunLibGreatestInteger}{
+\begin{tikzpicture}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=2in, height=2in,
+	scale only axis, axis equal,
+	xmin=-4.2, xmax=5.2,
+	ymin=-4.1, ymax=4.3,
+	xtick={-4,...,5}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function and points
+	% the temp workaround is to make foreach work in the axis environment: https://tex.stackexchange.com/questions/170664/foreach-not-behaving-in-axis-environment
+	\foreach \a in {-5,...,5}{
+		\edef\temp{\noexpand\draw[\fcolorone, ultra thick] (\a, \a) -- (\a + 1, \a);}
+    	\temp
+		\edef\temp{\noexpand\point{(\a,\a)}}
+    	\temp
+		\edef\temp{\noexpand\hole{(\a+1,\a)}}
+    	\temp
+    }
+	\end{axis}
+\end{tikzpicture}
+}
+
+
+\begin{Note}
+	Basic familiarity with the functions in this library is necessary to be successful in Precalculus and beyond. Be sure you are familiar with the graphs and behaviors of each of the functions that follow.
+\end{Note}
+
+\vfill
+
+\begin{figure}[h]
+\captionsetup[subfigure]{labelformat=empty}
+\captionsetup{singlelinecheck=off}
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibLinearIncreasing{}
+	\caption{Increasing Linear Function: \\ (Identity Function) $$y=x$$}
+	\label{FunctionLibrary:LinearIncreasing}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibConstant{}
+	\caption{Constant Linear Function: \\ (Horizontal Line) $$y=b$$}
+	\label{FunctionLibrary:Constant}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibLinearDecreasing{}
+	\caption{Decreasing Linear Function: $$y=-x$$}
+	\label{FunctionLibrary:LinearDecreasing}
+\end{subfigure}
+\end{figure}
+
+\vfill
+
+\begin{figure}[h]
+\captionsetup{singlelinecheck=off}
+\captionsetup[subfigure]{labelformat=empty}
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibAbsoluteValue{}
+	\caption{Absolute Value Function: $$y=|x|$$}
+	\label{FunctionLibrary:AbsoluteValue}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibQuadraticOpenUp{}
+	\caption{Quadratic Function: \\ (Parabola Opening Upward) $$y=x^2$$}
+	\label{FunctionLibrary:QuadraticOpenUp}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibQuadraticOpenDown{}
+	\caption{Quadratic Function Reflected: \\ (Parabola Opening Downward) $$y=-x^2$$}
+	\label{FunctionLibrary:QuadraticOpenDown}
+\end{subfigure}
+\end{figure}
+
+\vfill
+
+\newpage
+
+\, \vfill
+
+\begin{figure}[h]
+\captionsetup[subfigure]{labelformat=empty}
+\captionsetup{singlelinecheck=off}
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibCubic{}
+	\caption{Cubic Function: $$y=x^3$$}
+	\label{FunctionLibrary:Cubic}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibCubicReflected{}
+	\caption{Cubic Function Reflected: \\ (Negative leading coefficient) $$y=-x^3$$}
+	\label{FunctionLibrary:CubicReflected}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibCubicMaxMin{}
+	\caption{Cubic Function with Local Extrema: \\ (Includes local max/min) $$y=x^3-3x^2+4$$}
+	\label{FunctionLibrary:CubicMaxMin}
+\end{subfigure}
+\end{figure}
+
+\vfill
+
+\begin{figure}[h]
+\captionsetup{singlelinecheck=off}
+\captionsetup[subfigure]{labelformat=empty}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibSquareRoot{}
+	\caption{Square Root Function: $$y=\sqrt{x}=x^{1/2}$$}
+	\label{FunctionLibrary:SquareRoot}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibCubeRoot{}
+	\caption{Cube Root Function: $$y=\sqrt[3]{x}=x^{1/3}$$}
+	\label{FunctionLibrary:CubeRoot}
+\end{subfigure}
+\hfill \,
+\end{figure}
+
+\vfill
+
+\newpage
+
+\, \vfill
+
+\begin{figure}[h]
+\captionsetup{singlelinecheck=off}
+\captionsetup[subfigure]{labelformat=empty}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibExpGrowth{}
+	\caption{Exponential Growth: $$y=b^x, \quad b>1 $$}
+	\label{FunctionLibrary:ExpGrowth}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibExpDecay{}
+	\caption{Exponential Decay: $$y=b^x, \quad 0<b<1 $$}
+	\label{FunctionLibrary:ExpDecay}
+\end{subfigure}
+\hfill \,
+\end{figure}
+
+\vfill
+
+\begin{figure}[h]
+\captionsetup{singlelinecheck=off}
+\captionsetup[subfigure]{labelformat=empty}
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibReciprocal{}
+	\caption{Reciprocal Function: $$y=\frac{1}{x}=x^{-1}$$}
+	\label{FunctionLibrary:Reciprocal}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibReciprocalSquared{}
+	\caption{Reciprocal Squared Function: $$y=\frac{1}{x^2}=x^{-2}$$}
+	\label{FunctionLibrary:ReciprocalSquared}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+	\FunLibGreatestInteger{}
+	\caption{Greatest Integer Function: $$y = [x] \quad \text{or} \quad \lfloor x \rfloor$$}
+	\label{FunctionLibrary:GreatestInteger}
+\end{subfigure}
+\end{figure}
+
+\vfill

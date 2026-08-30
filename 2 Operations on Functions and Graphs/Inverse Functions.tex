@@ -1,0 +1,419 @@
+\subsection*{Definition of the Inverse of a Function}
+
+\begin{Note}
+	Recall that for functions, each input has only 1 output. If we want to be able to ``reverse'' or ``invert'' a function, we need to make sure each output is associated with only 1 input. Otherwise, the reverse correspondence is is not a function!
+
+	\vspace{-1em}
+	\begin{multicols}{2}
+		\begin{center}
+			\begin{tikzpicture}[
+			every node/.style={on grid},
+			node distance=2em,
+			setX/.style={fill=\fcolorone,circle,inner sep=3pt},
+			setY/.style={fill=\fcolortwo,rectangle,inner sep=3pt},
+			every fit/.style={draw,color=\fcolorthree,fill=\fcolorthree!15,ellipse,text width=25pt},
+			]
+			% Set X
+			\node[setX,label=left:$a$] (a) {};
+			\node[setX,below = of a,label=left:$b$] (b) {};
+			\node[setX,below = of b,label=left:$c$] (c) {};
+			\node[above=of a,anchor=south] (X) {$X$};
+			\coordinate[below=of c] (X2) {};
+			% Set Y
+			\node[setY,right=3cm of a,label=right:$1$] (x) {};
+			\node[setY,below = of x,label=right:$2$] (y) {};
+			\node[setY,below = of y,label=right:$3$] (z) {};
+			\node[above=of x,anchor=south] (Y) {$Y$};
+			\node[below=of z] (Y2) {};
+			% Arrows
+			\path[->]
+			(X) edge[\fcolorone, thick, bend left] node[above] {$f$} (Y)
+			(a) edge[thick, shorten >=4pt, shorten <=2pt] (x)
+			(b) edge[thick, out=0,in=135, shorten >=4pt, shorten <=2pt] (z)
+			(c) edge[thick, shorten >=4pt, shorten <=2pt] (z)
+			(Y2) edge[\fcolortwo, thick, bend left, shorten >=7pt] node[above] {$g$?} (X2);
+			% Set Shapes
+			\begin{pgfonlayer}{background}
+			\node[fit= (a) (c) ] {};
+			\node[fit= (x) (z) ] {};
+			\end{pgfonlayer}
+			\end{tikzpicture}
+		\end{center}	
+		\columnbreak
+		\noindent
+		In the diagram to the left we have:
+		\begin{align*}
+		f(a) &= 1, &
+		f(b) &= 3, &
+		f(c) &= 3.
+		\end{align*}
+		If we try to reverse the function to create a new function, $g$, we get
+		\begin{align*}
+		g(1) &= a, &
+		g(2) & \text{ is undefined,} &
+		g(3) &= b \text{ and } c.
+		\end{align*}
+		Note $g$ has two outputs for one input which means $g$ is not a function!
+	\end{multicols}
+\end{Note}
+
+\begin{Definition}
+	A function is \emph{one-to-one} (or \emph{1-1}) if every output is associated with one, and only one, input. If a function has two inputs with the same output, it is not a one-to-one function.
+\end{Definition}
+
+\subsection*{Functions May or May Not Be One-To-One}
+
+\begin{Note}
+	When given the graph of a function of $x$ in the $xy$-plane, the \emph{horizontal line test} can determine if the function is one-to-one: 
+	\begin{enumerate}
+		\item Check if each horizontal line through the graph intersects the graph in at most one point.
+		\item If any horizontal line intersects the graph in more than one point, then the graph cannot represent a one-to-one function of $x$.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Determine if each of the graphs below represent a one-to-one function of $x$. Explain.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{-pow({#1+2},2)+3}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					scale=0.8,
+					xmin=-5.5, xmax=2.5,
+					ymin=-2.5, ymax=3.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in, axis equal
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, mark=none, domain=-5:1, restrict y to domain=-2.5:3, samples=40] {myfunc(x)} node[pos=.9, right] {$f(x)$};
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow({#1-1},3)+1}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					scale=0.8,
+					xmin=-1, xmax=2.5,
+					ymin=-2.5, ymax=4.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in, axis equal
+					]
+					% Plot function
+					\addplot[<->, \fcolorone, ultra thick, mark=none, domain=-1:4, restrict y to domain=-2.5:4.5, samples=50] {myfunc(x)} node[pos=.9, below right] {$g(x)$};
+					\end{axis}
+				\end{tikzpicture}
+			\item ~\\[-1em]
+				\begin{tikzpicture}
+					\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{sqrt(#1+2)}}
+					% Begin Axis
+					\begin{axis}[axis x line=center, axis y line=middle,
+					scale=0.8,
+					xmin=-2, xmax=2,
+					ymin=-2.5, ymax=2.5,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					scale only axis, width=1.5in, height=1.25in, axis equal
+					]
+					% Plot graph
+					\addplot[->, \fcolorone, ultra thick, mark=none, domain=-2:2, restrict y to domain=-2:2, samples=50] {myfunc(x)} node[pos=.9, below right] {$h$};
+					\addplot[->, \fcolorone, ultra thick, mark=none, domain=-2:2, restrict y to domain=-2:2, samples=50] {-myfunc(x)};
+					\end{axis}
+				\end{tikzpicture}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\begin{Definition}
+	Given a one-to-one function $f(x)$, the \emph{inverse of $\boldsymbol{f(x)}$} is $f^{-1}(x)$ where
+	\MarginNote[caution]{Careful!}{The $-1$ is not an exponent! ${f^{-1}(x){\color{\myred} \neq}\frac{1}{f(x)}}$}
+	$$ f^{-1}(y)=x \qquad \text{ if, and only if, } \qquad f(x)=y \qquad \text{for all $x$ in the domain of $f$}.$$
+\end{Definition}
+
+\begin{Note}
+	Note that the inputs and outputs switch roles from $f(x)$ to $f^{-1}(x)$.
+	\begin{align*}
+		\text{Domain of $f$} &= \text{Range of $f^{-1}$} &
+		\text{Range of $f$} &= \text{Domain of $f^{-1}$}
+	\end{align*}
+\end{Note}
+
+
+\newpage
+
+\subsection*{Working with Inverse Functions from Given Information}
+
+\begin{Example}
+	Assume $h$ is 1-1 and $h^{-1}(2)=7$. Compute the following.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item	$h(7)$
+			\item	$h^{-1}(h(5))$
+		\end{enumerate}
+	\end{multicols}
+	\vspace{1em}
+\end{Example}
+
+\begin{Example}
+	Use the graph of $f(x)$ below and the given table to compute what follows.
+	\begin{multicols}{2}
+		\begin{center}
+			\begin{tikzpicture}
+				% Begin Axis
+				\begin{axis}[axis x line=center, axis y line=middle,
+				width=2in, height=1.25in, 
+				scale only axis,
+				xmin=-3.5, xmax=4.5,
+				ymin=-1.5, ymax=3.5,
+				xtick={-3,...,4}, ytick={-1,...,3},
+				xlabel={$x$}, ylabel={$y$},
+				grid=both, grid style={thick, draw=gray, dotted},
+				minor tick num=0]
+				% Plot points
+				\pointlabeled{(-2,1)}{above, fill=none}{(-2,1)}
+				\pointlabeled{(1,0)}{above, fill=none}{(1,0)}
+				\pointlabeled{(0,3)}{below right, fill=none}{(0,3)}
+				\pointlabeled{(3,2)}{below, fill=none}{(3,2)}
+				\pointlabeled{(2,-1)}{right, fill=none}{(2,-1)}
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		
+		\columnbreak
+
+		\begin{center}
+			\renewcommand{\arraystretch}{1.5}
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				$x$		& $-2$	& $-1$	& $0$	& $1$ 	& $2$	& $3$	\\ \hline
+				$g(x)$	& $0$	& $1$	& $2$	& $3$ 	& $-1$	& $-2$	\\ \hline
+				$h(x)$	& $-1$	& $7$	& $1$	& $0$ 	& $2$	& $-2$	\\ \hline
+			\end{tabular}
+		\end{center}
+	\end{multicols} 
+
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $f(2)$
+			\item $f^{-1}(2)$
+			\item $\left(g\circ g^{-1}\right)(3)$
+			\item $\left(f^{-1}\circ g\circ h\right)(3)$
+		\end{enumerate}
+	\end{multicols}
+	\vspace{2em}
+\end{Example}
+
+
+\begin{Example}
+	Given the graph of $g(x)$ below, determine the following.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item Domain of $g^{-1}(x)$.
+			\vspace{2em}
+			\item Range of $g^{-1}(x)$.
+		\end{enumerate}
+		~
+
+		\columnbreak
+
+		\hfill
+		\begin{tikzpicture}
+			% Begin Axis
+			\begin{axis}[axis x line=center, axis y line=middle,
+			width=2.5in, height=1.5in, 
+			scale only axis,
+			xmin=-2.5, xmax=6.5,
+			ymin=-3.5, ymax=4.5,
+			xtick={-2,...,6}, ytick={-3,...,4},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted},
+			minor tick num=0]
+			% Plot function
+			\draw[\fcolorone, ultra thick] (-2,1) -- (2,4);
+			\draw[\fcolorone, ultra thick] (2,0) sin (6,-3) node[above] {$g(x)$};
+			% Plot hole
+			\hole{(2,4)}
+			\hole{(2,0)}
+			% Plot points
+			\point{(-2,1)}
+			\point{(6,-3)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Example}
+
+
+\subsection*{Restricting the Domain of a Function and Graphs of Inverse Functions}
+
+\begin{Note}
+	~\vspace{-2.5em}
+	\begin{multicols}{2}
+		Consider the function $f(x)=x^2-3$.
+		\begin{center}
+			\begin{tikzpicture}
+				% Define function
+				\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1,2)-3}}
+				\pgfmathdeclarefunction{myinvfunc}{1}{\pgfmathparse{sqrt(#1+3)}}
+				% Begin Axis
+				\begin{axis}[axis x line=center, axis y line=middle,
+				width=2in, height=1.5in, 
+				scale only axis,
+				xmin=-3.5, xmax=5.5,
+				ymin=-3.5, ymax=3.5,
+				xtick={-3,...,5}, ytick={-3,...,3},
+				xlabel={$x$}, ylabel={$y$},
+				% grid=both, grid style={thick, draw=gray, dotted},
+				% minor tick num=0
+				]
+				% Plot function
+				\addplot[<->, \fcolorone, ultra thick, , mark=none, domain=-4:4, restrict y to domain=-3:3.5, samples=60] {myfunc(x)} node[pos=.6, below right, align=center] {$f(x)=x^2-3$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		Note that \textbf{$\boldsymbol{f(x)}$ is not one-to-one} (the graph fails the horizontal line test). We can \textbf{make it one-to-one}, however, if we restrict the domain to $x\geq 0$. The new restricted function is one-to-one, so it does have an inverse. The graph of $f(x)$ and $f^{-1}(x)$ are shown together to the right.
+		
+		\columnbreak
+		
+		\begin{center}
+			\begin{tikzpicture}
+				% Define function
+				\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{pow(#1,2)-3}}
+				\pgfmathdeclarefunction{myinvfunc}{1}{\pgfmathparse{sqrt(#1+3)}}
+				% Begin Axis
+				\begin{axis}[axis x line=center, axis y line=middle,
+				width=2.5in, height=1.75in, 
+				scale only axis,
+				xmin=-6.5, xmax=5.5,
+				ymin=-3.5, ymax=5.5,
+				xtick={-6,...,5}, ytick={-3,...,5},
+				xlabel={$x$}, ylabel={$y$},
+				% grid=both, grid style={thick, draw=gray, dotted},
+				% minor tick num=0
+				]
+				% Plot y=x
+				\addplot[-,dashed, gray, very thick, domain=-4:5] {x};
+				% Plot function
+				\addplot[->, \fcolorone, ultra thick, , mark=none, domain=0:4, restrict y to domain=-3:5.5, samples=30] {myfunc(x)} node[pos=.15, right, align=center] {$f(x)=x^2-3$ \\ for $x\geq 0$};
+				% Plot inverse function
+				\addplot[->, \fcolortwo, ultra thick, , mark=none, domain=-3:5.5, samples=60] {myinvfunc(x)} node[pos=.3, above left, align=center] {$f^{-1}(x)=\sqrt{x+3}$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		Notice that to obtain the graph of $f^{-1}(x)$, you reflect the graph of $f(x)$ over the line $y=x$. Since $(1,-2)$ is a point on the graph of $f(x)$, $(-2,1)$ is a point on the graph of $f^{-1}(x)$. In general, if $(a,b)$ is on the graph of $f(x)$, $(b,a)$ will be on the graph of $f^{-1}(x)$.
+	\end{multicols}
+\end{Note}
+
+
+\newpage
+
+\subsection*{Determining if Two Functions are Inverses of One Another}
+
+\begin{Note}
+	To determine if two functions $f(x)$ and $g(x)$ are inverses, you need to confirm the two equalities:
+	\begin{enumerate}
+		\item $f(g(x))=x$ for all $x$ in the domain of $g$.
+		\item $g(f(x))=x$ for all $x$ in the domain of $f$.
+	\end{enumerate}
+\end{Note}
+
+\begin{Example}
+	Determine if the given pairs of functions are inverses by checking that $f(g(x))=x$ and $g(f(x))=x$ for all $x$ in the appropriate domains. If they are not inverses, explain why.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\begin{aligned}[t]
+				  f(x) &= 4x+5, &
+				  g(x) &= \frac{x-5}{4}
+				\end{aligned}$
+			\item $\begin{aligned}[t]
+				  f(x) &= x^2, &
+				  g(x) &= \sqrt{x}
+				\end{aligned}$
+			\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\subsection*{Determine the Inverse of a One-To-One Function}
+
+\begin{Note}
+	To determine the inverse of a one-to-one function $f(x)$, follow these steps:
+	\MarginNote[bullhorn]{Limiting the Domain}{Step \ref{FUN:Ops:InverseFuncs:Steps:LimitDomain} is necessary when the result after step \ref{FUN:Ops:InverseFuncs:Steps:Solve} is not one-to-one. For example:
+	\begin{align*}
+		f(x) &= \sqrt{x} \\
+		f^{-1}(x) &= x^2 \\
+		& (x\geq 0)
+	\end{align*}}
+	\begin{enumerate}
+		\setlength{\itemsep}{0em}
+		\item Swap $x$ and $y$. \label{FUN:Ops:InverseFuncs:Steps:SwapxAndy}
+		\item Solve for $y$. \label{FUN:Ops:InverseFuncs:Steps:Solve}
+		\item Limit the domain if necessary. \label{FUN:Ops:InverseFuncs:Steps:LimitDomain}
+	\end{enumerate}
+	Note that steps \ref{FUN:Ops:InverseFuncs:Steps:SwapxAndy} and \ref{FUN:Ops:InverseFuncs:Steps:Solve} can be swapped, but if you solve first, you'll need to solve for $x$. For step \ref{FUN:Ops:InverseFuncs:Steps:LimitDomain}, it helps to note that the domain of the inverse should equal the range of the original function.
+\end{Note}
+
+\begin{Example}
+	Determine the inverse of the following one-to-one functions.
+	\begin{enumerate}
+		\item $f(x) = \frac{3x-2}{5-x}$ \vfill % $\frac{ax+b}{cx+d} \Rightarrow \frac{b-dx}{cx-a}$
+		\item $g(x) = \sqrt{x-2}$
+		% \MarginNote[hint]{Hint}{In this example, it may help to note the range of $g(x)$.}
+		\vfill
+		% \item $y = -\frac{2}{3}x+4$ \vfill
+		% \item $g(x) = \frac{2}{x} + 3$ \vfill
+		% \item $f(x) = (x-2)^{5/3}$ \vfill
+	\end{enumerate}
+\end{Example}
+
+
+\newpage
+
+
+\begin{Example}
+	Determine the inverse of the following function if the inverse exists. If the inverse does not exist, explain why.
+	$$ y=\sqrt{x^2+3} $$
+\end{Example}
+\vfill
+
+
+\subsection*{Inverse Functions in Applications}
+
+\begin{Note}
+	When dealing with application problems, variables usually have context-specific meanings. Swapping variables when computing inverses is, therefore, a bad idea! If you need to determine the inverse of a function in this context, simply solve for the input variable and leave it at that.
+\end{Note}
+
+\begin{Example}
+	The value of an investment, $A$, grows over time with the formula $A(t) = P(1 + rt)$, where $P$ is the principal, $r$ is the annual interest rate, and $t$ is time in years.
+	\begin{enumerate}
+		\item Determine the inverse function, $t(A)$.
+		\MarginNote[caution]{Careful!}{Don't swap $A$ and $t$. Write $A = P(1+rt)$ and solve for $t$.}
+		\vfill
+		\item What does $t(A)$ tell you? \vspace{2em}
+	\end{enumerate}
+\end{Example}
+
+
+\subsection*{Graph Sketching from Given Properties}
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Draw the graph of a function given properties of the function.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Draw the graph of a function, $f(x)$, that has all of the following properties:
+	\begin{enumerate}
+		\item $f(x)$ has domain $[-4,4]$.
+		\item $f(x)$ is decreasing on $(-4,0)$ and increasing on $(0,4)$.
+		\item $f(x)$ has an inverse.
+	\end{enumerate}
+	
+	\MarginNote[group]{Discuss}{Compare your graph with someone else's. What is the same? What is different?}
+	\BlankAxes[height=1.5in]{-4}{4}{0}{4}
+\end{Exercise}

@@ -1,0 +1,157 @@
+\subsection*{Techniques for Solving Equations Involving Logarithms and/or Exponentials}
+
+\begin{Note}
+	Recall that we can always rewrite a logarithmic equation as an exponential equation (and vice verse):
+	$$ b^x = y \qquad \Longleftrightarrow \qquad \log_b(y)=x. $$
+	Because logarithmic functions are 1-1, we also know that if two logs with the same base give the same output, their inputs must be equal (and vice versa as long as $M$ and $N$ are positive):
+	$$ \log_b(M) = \log_b(N) \qquad \Longleftrightarrow \qquad M = N. $$
+\end{Note}
+
+
+\begin{Example}
+	Solve for $x$ by rewriting the equation in logarithmic or exponential form as needed.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\log_7(x) = 3$
+			\item $e^x = 10$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Solve each equation for $x$.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $ \log_3(x-1) = 2 $
+			\item $ e^{2x+5} = 2$
+			\item $ \ln(12-3x) = \ln(5) $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Checking for Extraneous Solutions}
+
+\begin{Note}
+	When solving equations involving logarithmic terms, it is possible to end up with extraneous or ``false'' solutions that don't actually work when you plug them back into the original equation! To avoid this, check your solutions in the original equation before giving your final answer.
+\end{Note}
+
+
+\begin{Example}
+	Solve each equation for $x$.
+	\MarginNote[caution]{Careful!}{Be sure to check your answer in the original equation to eliminate extraneous solutions!}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $ \log_2(x + 9) + \log_2(x + 7) = 3 $
+			\item $ \log_3(-5x + 3) = \log_3(5x + 4) + 3 $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% Generate more equations of the above type using the sage math link below
+%
+% Requires product log law
+% https://sagecell.sagemath.org/?z=eJylVltvokAUfm_S_3CCL4MOrqDtbjexiUB422Qf9q21BnXQyVKwgL2k6X_fcxhGsVorXR7wXL7znW-GudiCQCZzEA_rsJBpkkMaQbEUEKXZPcTpYjJlo-eOa0Kn8rznjm_CEAJ4ksUSZFKIhcggT-O1ImBhAbEI8wLSRBDd01LOEJhDOCvWYRy_wGMYy7nZPT-biwgi7D-paCYbGmb-PD8DfLbEQ7gZn5-p6GiCHGtRBm0Olj1WcXcbz8JkIZh1xcHumSrr1aosLNNV_tGqoFbV5w63ea-qm9YyDoc-hwGHCw6XG504jTDFSdpAq1HpXEC5YD-n8yPKjw7nNcYljPsxRuM8wnnHcRrrE9b_HEtPC7ylmP0FqVZOlqYFfutM6LWRHy-fy3yWyXuZhEmBE8lGbR8Xm9v2zDsHLBi0R22vzVyMWjC9C8zjbCiiTtiV-STHtZ2JzYI69pB2m0RYNRn4kz9kBavzmuY35pCyT-RoUmeP1Po_UhxnKZYGWM0zMyHErVy22wmfMHB6yl1Jow_COBcNapxmNSgdJ6JU33HhGnqlbK-K-Ne9UwXviP6TrRv3d_b6O1_q7zTtX6nu6HIU0aBnqxwBB5eDx8HnEHCYcrUeeMWtXKdyHROStKA9vTlOG_Tb1HTD1Uokc9a0uamPw0wU66wmguL1A_6ju4BwLfidYao8Y2oEdFqhe2hsLX2rIbNxe0v316tBu7nIGGJvLsa0t403Vg_2VPCZXrWwrcL0OpXJOczU10zDnfBgXO36fdEHOn1J8mc8XxTcgl_pXEYvW-UIkckCihQ_-H36KLCquhxmqYgiOZMCPyT-I1iluSzko9gbuTa7mVjF4UwwowOWwcGwUMgJaOzYI_hJYGbZhGXWaWgF1tgVLUqmYXpKVDQypsNXNdtvHEbK7pHtKtsm21O2Q7av7D7ZgbIHZKNhK_eS3HJfKf97lXaU--Nd-mr8ZvAdqZFR33Fbzm0508TlwahpzHc8xm1imP8ABE-ftQ==&lang=sage&interacts=eJyLjgUAARUAuQ==
+
+% Requires quotient log law
+% https://sagecell.sagemath.org/?z=eJydVUuP2jAQvq-0_2FqLg44FPZVtSor5aHcWvXQG4uQExywGhKaxz602v9eT4xDdmEhXR_QeL5vZj5P7KEHgUwXIP5WvJRZWkAWQ7kSEGf5GpJsOQ-p8zhwLbC3O-9x4FswgQAeZLkCUqx5khDI63CeQJEllc5EH1YyWgHPBfCorBTtCe55IhfW8PxsIWKIVeV5w6fWt_MzUGuXYQLT2fmZ9jpzFVsJdOY8XQpqXzO4sTTo7oFfGYxHW9Q7FuofDQ126PSSwRUDDJ1pMHwP1LBqIYQg04a3PZ_BAsSCfczgDuLOYdxwXOS473MMz0Oed5xnuD5y_dNcXD3wRSnytUxF892AqwsVrUT0B2Ssv_jxJIrlwKcJeP2w3w9OVMTVVJoA9esg27U-U8fWGaxOGX5WaxVvUg15MZdpKZYin9d3mVrT0axTIl-kJxKNOyRSTaA8LKhWZsF3vIR1K41b1dm6O7QIV916fKo8KUS3EFTh9M1ZBi7cwqgW4e2c_m1nBW0Vv_OqowhcvVoJA5eBx8BnEDAIWdNltp0kkGYlXtdmZvyHsCZmyDcbkS5oh3qWedy5KKu8VRf97cH1drYh3oNfuboa9XxtBeKbU9tDx-iZuawykrs7nMDPBAZQlDneiOn1zFI78kLbzpF2PuJPyz3WbpzkXTNdHM50aTJNXrmvZtuHty_6QKUPST6V54OCe_AjW8j4aadcUWS6hDJTH3qd3QsVJfUfY5SJOJaRFOpDygI2WSFLeS_2Tm7MYS42CY8EJQOwCQNiKyEd2KriCOmdyNQeI5fa3diabLgbvJTU0ExLtDcm4eRZd_uFgaPtEdqutsdoe9q-QNvX9iXagbav0FaG3t3grn5Nev9l9kLYKykxaQ14E_OGQ-5SYv0D1A9Htg==&lang=sage&interacts=eJyLjgUAARUAuQ==
+
+
+\newpage
+
+
+\subsection*{Inverses of Logarithmic and Exponential Functions}
+
+\begin{Example}
+	Determine the inverse of the following functions.
+	\MarginNote[bullhorn]{Steps to Determine an Inverse Function}{\ref{FUN:Ops:InverseFuncs:Steps:SwapxAndy} Swap $x$ and $y$ \\ \ref{FUN:Ops:InverseFuncs:Steps:Solve} Solve for $y$}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $ y = -2e^{3x-2} + 4$
+			\item $ h(t) = \frac{1}{2}\log_5(-t)+1$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Applications Involving Logarithms and Exponentials}
+
+\begin{Example}
+	A car's fuel efficiency decreases over time and is modeled by $F(t) = 40e^{-0.02t}$ miles per gallon where $t$ is measured in years. Determine how many years it will take for the car's fuel efficiency to drop to 85\% of its original fuel efficiency. Use a calculator to round your answer to 2 decimal places.
+\end{Example}
+\vfill
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Determine $x$-intercepts of mixed expressions.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Determine for which values of $x$ the given functions will equal zero.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $ f(x) = 31 - 4^{\ln(x)} $
+			\item $ g(x) = \ln\left(5+3^x\right) - 15 $
+		\end{enumerate}
+	\end{multicols}
+\end{Exercise}
+\vfill
+
+
+% \newpage
+
+% \subsection*{Exponential Equations with Terms of the Same Base vs Terms of Different Bases}
+
+% \begin{Note}
+% 	\begin{multicols}{2}
+% 		\noindent
+% 		Sometimes exponential equations can be solved by rewriting all the exponential terms as powers of the same base and then simplifying.
+% 		\begin{align*}
+% 		3^{5x} &= \frac{1}{3}\cdot 9^{x+2} \\
+% 		3^{5x} &= \left(3^{-1}\right)\cdot \left(3^2\right)^{x+2} \\
+% 		3^{5x} &= \left(3^{-1}\right)\cdot 3^{2x+4} \\
+% 		3^{5x} &= 3^{2x+3} \\
+% 		5x &= 3x+3 \\
+% 		2x &= 3 \\
+% 		x &= \frac{3}{2}
+% 		\end{align*}
+		
+% 		\columnbreak
+		
+% 		\noindent
+% 		Often, bases will not be the same. In this case we need a different approach. We can use logarithms!
+% 		\begin{align*}
+% 		4^x &= 3^{x+2} \\
+% 		\ln(4^x) &= \ln(3^{x+2}) \\
+% 		x\ln(4) &= (x+2)\ln(3) \\
+% 		x\ln(4) &= x\ln(3)+2\ln(3) \\
+% 		x\ln(4)-x\ln(3) &= 2\ln(3) \\
+% 		x(\ln(4)-\ln(3)) &= 2\ln(3) \\
+% 		x &= \frac{2\ln(3)}{\ln(4)-\ln(3)}
+% 		\end{align*}
+% 	\end{multicols}
+% \end{Note}
+
+
+% \subsection*{Example of Checking for Extraneous Solutions}
+
+% \begin{Note}
+% Sometimes solving a logarithmic equation results in extraneous solutions. Check to makes sure that your solutions satisfy the restrictions of the original equation!
+% \begin{align*}
+% \log(x+2)+\log(x-1) &= 1 \\
+% \log((x+2)(x-1)) &= 1 \\
+% (x+2)(x-1) &= 10^1 \\
+% x^2-3x-2 &= 10 \\
+% x^2-3x-12 &= 0 \\
+% (x+4)(x-3) &= 0
+% \end{align*}
+% So $x=-4$ and $x=3$ seem like they should be solutions to the original equation. Plugging $x=-4$ into the original equation, however, gives you
+% $$ \log(-2)+\log(-5) = 1, $$
+% but $\log(-2)$ and $\log(-5)$ are both undefined! The only solution to the original equation is $x=3$.
+% \end{Note}

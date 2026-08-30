@@ -1,0 +1,255 @@
+\subsection*{Definition of a Logarithmic Function}
+
+\begin{Definition}
+	Let $b$ be a positive real number with $b\neq 1$. The function $y=\log_b(x)$ is called the \emph{logarithmic function with base $\boldsymbol{b}$} (or \emph{base-$\boldsymbol{b}$ logarithm}). The function is defined so that
+	\begin{align*}
+		y &= \log_b(x) &
+		\text{ if, and only if, } &&
+		x &= b^y.
+	\end{align*}
+	In other words, $y=\log_b(x)$ is the inverse of $y=b^x$ (note that the bases are the same).
+\end{Definition}
+
+\begin{Note}
+	Here's a helpful way to think about logarithms (or logs for short): A log is an exponent!
+	\MarginNote[bullhorn]{A Log is an Exponent}{A logarithm is the exponent you raise the base to in order to get the input of the logarithm.}
+	For example, $\log_2(8)$ is the exponent you apply to $2$ in order to get $8$. Since $2^3=8$, that means $\log_2(8)=3$. Logarithms are asking a question:
+	\begin{align*}
+		\log_2(8) &= ? &
+		\text{ is the same question as } &&
+		2^? &= 8. \\
+		\log_b(x) &= ? &
+		\text{ is the same question as } &&
+		b^? &= x.
+	\end{align*}
+\end{Note}
+
+\begin{Example}
+	Rewrite each logarithmic equation as an exponential equation and each exponential equation as a logarithmic equation.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $x = \log_4(64)$
+			\item $27^t = 3$
+			\item $\log_7\left(\frac{1}{49}\right) = y$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Note}
+	We can deduce some properties of logarithms from the definition. Suppose $r$ is any real number and $M$ is any positive real number.
+	\begin{align*}
+		\log_b(b) &= 1		\tag{If some power of $b$ gives you $b$, the power is $1$} \\
+		\log_b(1) &= 0		\tag{If some power of $b$ gives you $1$, the power is $0$} \\
+		\log_b(b^r) &= r	\tag{If some power of $b$ gives you $b^r$, the power is $r$} \\
+		b^{\log_b(M)} &= M	\tag{The power to which $b$ is raised to get $M$ is, by definition, $\log_b(M)$}
+	\end{align*}
+	That last two properties above illustrates that $b^x$ and $\log_b(x)$ are inverse functions: When you compose a logarithm and an exponential with the same base, they cancel each other out!
+\end{Note}
+
+
+\subsection*{Determine Exact Value of Logarithms}
+
+\begin{Example}
+	Determine the exact value of each logarithm. If the exact value is undefined, explain why.
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $\log_2(32)$
+			\item $\log_{10}\left(\frac{1}{10000}\right)$
+			\item $\log_9(3)$
+			\item $\log_4(-2)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Graphs and End Behavior of Logarithms}
+
+\begin{Note}
+	Given a logarithmic function of the form ${f(x)=\log_b(x)}$, notice the following:
+	\MarginQR[desmos]{Graphs of Logarithms}{https://www.desmos.com/calculator/hbyfi4qk6o}
+	\vspace{-1em}
+	\begin{multicols}{2}
+		\begin{itemize}
+			\item	$f(x)=\log_b(x)$ is the inverse of $y=b^x.$
+			\item	Domain: $(0,\infty)$, \quad Range: $(-\infty,\infty)$
+			\item	Vertical asymptote is $x=0$.
+			\item	If $b>1$, $f(x)$ is increasing and concave down. If $0<b<1$, $f(x)$ is decreasing and concave up.
+			\item	Points on graph: $\left(\frac{1}{b},-1\right)$, $(1,0)$, and $(b,1)$.
+			\item	Graph more complicated functions like $$ g(x)=3\log_b\left(\frac{1}{4}x\right)-2 $$ using transformations of $f(x)=\log_b(x)$.
+		\end{itemize}
+
+	\columnbreak
+
+	\begin{center}
+		\begin{tikzpicture}
+			% Create log function
+			\tikzset{declare function={log(\b,\x)=log2(\x)/log2(\b);}}
+			% Choose base
+			\pgfmathsetmacro{\logbase}{2}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=2.5in, height=2.5in,
+			scale only axis,
+			xmin=-3.5, xmax=6.5,
+			ymin=-3.5, ymax=6.5,
+			xtick={-3,...,6}, ytick={-3,...,6},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot log_b(x)
+			\addplot[<->, \fcolorone, ultra thick, mark=none, domain=0:5.5, restrict y to domain=-4.5:6.5, samples=50] {log(\logbase,x)} node[pos=.6, below right] {$f(x)=\log_\logbase(x)$};
+			\addplot[<->, \fcolortwo, ultra thick, dotted, mark=none, domain=-3.5:6.5, restrict y to domain=0:5.5, samples=30] {pow(\logbase,x)} node[pos=.95, below right] {$y=\logbase^x$};
+			\addplot[\fcolorthree, ultra thick, dashed, domain=-4.5:6.5] {x};
+			% Plot points
+			\point[\fcolorone]{(1/\logbase,-1)}
+			\point[\fcolorone]{(1,0)}
+			\point[\fcolorone]{(\logbase,1)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\begin{Example}
+	Sketch the graph the given functions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = \log_3(x)$ \\
+			\BlankAxes[width=0.7\linewidth, height=1.8in]{-1}{10}{-3}{3}
+			\item $g(x) = -\log_2(x-3)$ \\
+			\BlankAxes[width=0.7\linewidth, height=1.8in]{-1}{10}{-3}{3}
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+
+
+\begin{Note}
+	Notice that for $b>1$, $y=\log_b(x)$ increases extremely rapidly from $-\infty$ up to $x$-axis. The rate of growth becomes slower and slower, however, as $x$ increases more and more. Even so, logarithms keep heading upward, so their end behavior as $x$ gets large is infinite, i.e. as $x\rightarrow \infty$, $y=\log_b(x)\rightarrow\infty$.
+\end{Note}
+
+\begin{Example}
+	Show that the function $y=\log_3(x)$ eventually reaches an output value of 100,000.
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Common and Natural Logarithms}
+
+\begin{Definition}
+	The \emph{common logarithm} is the logarithm with base 10. The \emph{natural logarithm}\footnote{The base 10 logarithm is called the ``common'' log because our decimal counting system is built on powers of 10: 1, 10, 100, 1,000, etc. The base $e$ logarithm is called ``natural'' because the number $e$ arises in many mathematical contexts in a mathematically ``natural'' way (continously compounded interest in economics, normal distributions in probability and statistics, etc.). The ``ln'' comes from the Neo-Latin: logarithmus n\=at\=ur\=alis.} is the logarithm with base $e$. These logarithms are unusual in that they have short-hand notation where the base is omitted.
+	\begin{align*}
+		\text{Common Log:} \quad \log(x) &= \log_{10}(x) &
+		\text{Natural Log:} \quad \ln(x) &= \log_e(x)
+	\end{align*}
+\end{Definition}
+
+\begin{Example}
+	Calculate the exact value of each logarithm without a calculator.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $\log(1000)$
+			\item $\ln \left( \frac{1}{\sqrt[3]{e^2}} \right)$
+			\item $\ln \left( \log\left(10^{e^3}\right) \right)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Determine the inverse of the following functions.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = \log(x)$
+			\item $y = e^x$
+			\item $y = \log_{\pi/2}(x)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Change of Base Formula}
+
+\begin{Note}
+	Sometimes it may be helpful to rewrite a logarithm as an expression using a different base. We can use the following change of base formula to do just that:
+	\[ \log_b(x) = \frac{\log_c(x)}{\log_c(b)} \]
+\end{Note}
+
+
+\begin{Example}
+	Use the change of base formula to rewrite the following expression using natural logs and use a calculator to approximate the answer.
+	$$ \log_{3}(21) $$
+\end{Example}
+
+% \begin{multicols}{2}
+% 	\begin{Example}
+% 		Use the change of base formula to rewrite the following expression and compute its value without a calculator.
+% 		$$ \log_{27}(81) $$
+% 	\end{Example}
+% 	\columnbreak
+% 	\begin{Example}
+% 		Use the change of base formula to rewrite the following expression using natural logs and use a calculator to approximate the answer.
+% 		$$ \log_{3}(21) $$
+% 	\end{Example}
+% \end{multicols}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Simplifying Logarithmic Expression Using Properties of Exponents}
+
+
+\begin{Note}
+	The following properties of exponents may be helpful when simplifying logarithms and exponentials. Here $b$ is positive while $M$ and $N$ are any real numbers.
+	\begin{align*}
+		\text{Product Rule:}		& \quad b^M\cdot b^N = b^{M+N} &
+		\text{Power of a Power:}	& \quad \left(b^M\right)^N = b^{M\cdot N}
+	\end{align*}
+\end{Note}
+
+\begin{Example}
+	Rewrite the following expression with no exponential or logarithmic terms.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $ 3^{\log_3(5)+\log_3(10)} $
+			\item $ 3^{\log_5(10)\cdot\log_3(5)} $
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Revisiting Secant Lines and Average Rate of Change}
+
+
+\begin{Example}
+	Determine an equation for the secant line for $g(x) = \ln(x)$ on the interval $[1,5]$.
+\end{Example}
+\vfill
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Simplify difference quotients.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Compute the average rate of change of the given function on the given interval. Simplify as much as possible.
+	\[ f(x) = \log_3(4-x), \qquad [-5,3] \]
+\end{Exercise}
+\vfill

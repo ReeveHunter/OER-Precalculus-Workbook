@@ -1,0 +1,541 @@
+\subsection*{Periodic Functions}
+
+\begin{Definition}
+	A \emph{periodic function} $f(x)$ is a function that repeats after some number of units, i.e., there is some $P>0$ for which $f(x) = f(x+P)$ for all $x$ in the domain of $f$. The smallest value of $P$ for which $f(x) = f(x+P)$ is called the \emph{period} of the function $f$.
+\end{Definition}
+
+\begin{Note}
+	The sine and cosine functions, $y=\sin(x)$ and $y=\cos(x)$, are periodic with period $2\pi$.
+	\begin{align*}
+		\sin(\theta + 2\pi k) &= \sin(\theta) &
+		\cos(\theta + 2\pi k) &= \cos(\theta) \tag{for any integer $k$}
+	\end{align*}
+\end{Note}
+
+
+\begin{Example}
+	Given $\cos\left(\frac{5\pi}{12}\right)=\frac{\sqrt{6}-\sqrt{2}}{4}$, explain why $\cos\left(\frac{-43\pi}{12}\right)$ must also equal $\frac{\sqrt{6}-\sqrt{2}}{4}$.
+\end{Example}
+\vfill
+
+
+\subsection*{Graphs of the Sine and Cosine Functions}
+
+\begin{Note}
+	The graphs of the sine and cosine functions, $y=\sin(x)$ and $y=\cos(x)$, are shown below.
+
+	\begin{center}
+		\begin{tikzpicture}
+			% Set a, b, c, and d
+			% y = a sin(b(x-c)) + d
+			\pgfmathsetmacro{\a}{1}
+			\pgfmathsetmacro{\b}{1}
+			\pgfmathsetmacro{\c}{0}
+			\pgfmathsetmacro{\d}{0}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-pi}
+			\pgfmathsetmacro{\xmax}{3*pi}
+			\pgfmathsetmacro{\ymin}{-1}
+			\pgfmathsetmacro{\ymax}{1}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*sin(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.2in,
+			scale only axis,
+			xmin=\xmin-0.5, xmax=\xmax+0.5,
+			domain=\xmin-0.5:\xmax+0.5,
+			ymin=\ymin-0.3, ymax=\ymax+0.3,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,...,\ymax},
+			% Scale with multiples of pi/2
+			xtick={
+				-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			},
+			xticklabels={
+				$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			},
+			% % Scale with multiples of pi/4
+			% xtick={
+			% 	-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			% },
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% % Indicate 1 cycle with box
+			% \draw[\fcolorthree, ultra thick, dotted] (\PhaseShift,\Midline-\Amplitude) rectangle (\PhaseShift+\Period,\Midline+\Amplitude);
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=90] {myfunc(x)} node[pos=0.475, above right] {$y=\sin(x)$};
+			% % Indicate Amplitude
+			% \draw[|-|, \fcolortwo, ultra thick] (\PhaseShift-\LabelSpacing,\Midline) -- (\PhaseShift-\LabelSpacing,\Midline+\Amplitude) node[midway, left] {Amplitude: $1$};
+			% % Indicate Period
+			% \draw[|-|, \fcolortwo, ultra thick] (\PhaseShift,\Midline+\Amplitude+\LabelSpacing) -- (\PhaseShift+\Period,\Midline+\Amplitude+\LabelSpacing) node[midway, above] {Period: $2\pi$};
+			% % Indicate Midline
+			% \draw[\fcolortwo, ultra thick, dashed] (\PhaseShift,\Midline) -- (\PhaseShift+\Period,\Midline);% node[above right] {Midline: $y=0$};
+			% Plot points
+			\point{(0,0)}
+			\point{(pi/2,1)}
+			\point{(pi,0)}
+			\point{(3*pi/2,-1)}
+			\point{(2*pi,0)}
+			\end{axis}
+		\end{tikzpicture}
+		\vspace{1em}
+
+		\begin{tikzpicture}
+			% Set a, b, c, and d
+			% y = a sin(b(x-c)) + d
+			\pgfmathsetmacro{\a}{1}
+			\pgfmathsetmacro{\b}{1}
+			\pgfmathsetmacro{\c}{0}
+			\pgfmathsetmacro{\d}{0}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-pi}
+			\pgfmathsetmacro{\xmax}{3*pi}
+			\pgfmathsetmacro{\ymin}{-1}
+			\pgfmathsetmacro{\ymax}{1}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*cos(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=1.2in,
+			scale only axis,
+			xmin=\xmin-0.5, xmax=\xmax+0.5,
+			domain=\xmin-0.5:\xmax+0.5,
+			ymin=\ymin-0.3, ymax=\ymax+0.3,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,...,\ymax},
+			% Scale with multiples of pi/2
+			xtick={
+				-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			},
+			xticklabels={
+				$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			},
+			% % Scale with multiples of pi/4
+			% xtick={
+			% 	-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			% },
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% % Indicate 1 cycle with box
+			% \draw[\fcolorthree, ultra thick, dotted] (\PhaseShift,\Midline-\Amplitude) rectangle (\PhaseShift+\Period,\Midline+\Amplitude);
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=90] {myfunc(x)} node[pos=0.35, above right] {$y=\cos(x)$};
+			% % Indicate Amplitude
+			% \draw[|-|, \fcolortwo, ultra thick] (\PhaseShift-\LabelSpacing,\Midline) -- (\PhaseShift-\LabelSpacing,\Midline+\Amplitude) node[midway, left] {Amplitude: $1$};
+			% % Indicate Period
+			% \draw[|-|, \fcolortwo, ultra thick] (\PhaseShift,\Midline+\Amplitude+\LabelSpacing) -- (\PhaseShift+\Period,\Midline+\Amplitude+\LabelSpacing) node[midway, above] {Period: $2\pi$};
+			% % Indicate Midline
+			% \draw[\fcolortwo, ultra thick, dashed] (\PhaseShift,\Midline) -- (\PhaseShift+\Period,\Midline);% node[above right] {Midline: $y=0$};
+			% Plot points
+			\point{(0,1)}
+			\point{(pi/2,0)}
+			\point{(pi,-1)}
+			\point{(3*pi/2,0)}
+			\point{(2*pi,1)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{Note}
+
+\begin{Definition}
+	The \emph{amplitude} of a sine or cosine function is half the vertical distance from the minimum to the maximum output values of the function.
+	The \emph{period} of a trigonometric function is the length of one complete cycle of the graph.
+	The \emph{phase shift} of a trigonometric function is the horizontal shift of the start of one cycle of the graph away from the $y$-axis.
+	The \emph{midline} of a sine or cosine function is the horizontal line at the halfway point between the maximum and minimum values of the function.
+\end{Definition}
+
+
+\newpage
+
+
+\begin{Example}
+	\begin{enumerate}
+		\item Use the graphs of sine and cosine provided to determine the amplitude, period, phase shift, and the equation of the midline for ${y=\sin(x)}$ and ${y=\cos(x)}$.
+		\begin{align*}
+			\text{Amplitude: }		&&
+			\text{Period: }			&&
+			\text{Phase Shift: }	&&
+			\text{Midline: }
+		\end{align*}
+		\item What are the maximum and minimum values of the sine and cosine functions?
+		\vspace{3em}
+		\item For what values of $\theta$ does $y=\sin(\theta)$ have a local minimum? Do you notice a pattern?
+		\vspace{3em}
+		\item For what values of $t$ does $y=\cos(t)$ have a local maximum? Do you notice a pattern?
+		\vspace{3em}
+	\end{enumerate}
+\end{Example}
+
+% \begin{Note}
+% 	For $y=\sin(x)$ and $y=\cos(x)$, we have:
+% 	\begin{align*}
+% 		\text{Amplitude: }		& 1 &
+% 		\text{Period: }			& 2\pi &
+% 		\text{Phase Shift: }	& 0 &
+% 		\text{Midline: }		& y = 0
+% 	\end{align*}
+% 	These values will only change when we look at transformations of sine and cosine.
+% \end{Note}
+
+
+\subsection*{Analyzing Transformations of Sine and Cosine}
+
+
+\begin{Note}
+	Given a transformed sine function, we will first make sure it is written in the following form:
+	\MarginQR[desmos]{Transformations of Sine and Cosine}{https://www.desmos.com/calculator/q9uefz57xz}
+	$$ y = a\sin(b(x-c)) + d $$
+	From this we can determine the amplitude, period, phase shift, and location of the midline of the transformed sine function.
+	\begin{align*}
+		\text{Amplitude: }		& |a| = \frac{y_{\text{max}}-y_{\text{min}}}{2}, &
+		\text{Period: }			& \frac{\text{Usual Period}}{|b|} = \frac{2\pi}{|b|}, &
+		\text{Phase Shift: }	& c, &
+		\text{Midline: }		& y = d
+	\end{align*}
+
+	\begin{center}
+		\begin{tikzpicture}
+			% This uses the form y = a*sin(b(x-c))+d
+			% Set a, b, c, and d
+			\pgfmathsetmacro{\a}{2}
+			\pgfmathsetmacro{\b}{pi/2}
+			\pgfmathsetmacro{\c}{1}
+			\pgfmathsetmacro{\d}{1}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-3}
+			\pgfmathsetmacro{\xmax}{8}
+			\pgfmathsetmacro{\ymin}{-2}
+			\pgfmathsetmacro{\ymax}{4}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*sin(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=0.9\linewidth, height=2in,
+			scale only axis,
+			xmin=\xmin-0.5, xmax=\xmax+0.5,
+			domain=\xmin-0.5:\xmax+0.5,
+			ymin=\ymin-0.5, ymax=\ymax+0.5,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,...,\ymax},
+			% % Scale with multiples of pi/2
+			% xtick={
+			% 	-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			% },
+			% % Scale with multiples of pi/4
+			% xtick={
+			% 	-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			% },
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% Indicate 1 cycle with box
+			\draw[\fcolorthree, ultra thick, dotted] (\PhaseShift,\Midline-\Amplitude) rectangle (\PhaseShift+\Period,\Midline+\Amplitude);
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=90] {myfunc(x)};
+			% Indicate Amplitude
+			\draw[|-|, \fcolortwo, ultra thick] (\PhaseShift-\LabelSpacing,\Midline) -- (\PhaseShift-\LabelSpacing,\Midline+\Amplitude) node[midway, above left] {Amplitude: $|a|$};
+			% Indicate Period
+			\draw[|-|, \fcolortwo, ultra thick] (\PhaseShift,\Midline+\Amplitude+\LabelSpacing) -- (\PhaseShift+\Period,\Midline+\Amplitude+\LabelSpacing) node[midway, above] {Period: $2\pi/|b|$};
+			% Indicate Phase Shift
+			\draw[|->, \fcolortwo, ultra thick] (0,\Midline-\Amplitude) -- (\PhaseShift,\Midline-\Amplitude) node[midway, below] {Phase Shift: $c$};
+			% Indicate Midline
+			%\draw[\fcolortwo, ultra thick, dashed] (\PhaseShift,\Midline) -- (\PhaseShift+\Period,\Midline);
+			\hasymptote[\fcolortwo, dotted]{\Midline}
+			\draw[|->, \fcolortwo, ultra thick] (\PhaseShift+\Period+\LabelSpacing,0) -- (\PhaseShift+\Period+\LabelSpacing,\Midline) node[below right] {Midline: $y=d$};
+			% Label key points
+			\pgfmathsetmacro{\dx}{\Period/4}
+			\point{(\c,\d)}
+			\point{(\c+\dx,\d+\a)}
+			\point{(\c+2*\dx,\d)}
+			\point{(\c+3*\dx,\d-\a)}
+			\point{(\c+4*\dx,\d)}
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	Note that when $a$ is negative, the waveform will be reflected vertically over the midline, and when $b$ is negative, the graph is reflected horizontally. All of the above is true for the cosine function with one distinction: one cycle of the graph of the cosine function will not begin at the midline---it will begin at the top (or bottom if the graph is vertically reflected).
+\end{Note}
+
+
+\begin{Example}
+	Determine the amplitude, period, phase shift, and the equation of the midline for the sine wave graphed in the above figure.
+	\begin{align*}
+		\text{Amplitude: }		&&
+		\text{Period: }			&&
+		\text{Phase Shift: }	&&
+		\text{Midline: }
+	\end{align*}
+\end{Example}
+
+
+\newpage
+
+
+\begin{Example}
+	The graph of a sine function is shown below (it has been stretched and shifted).
+	\MarginNote[hint]{Focus On One Cycle}{It may help to first draw a box around one cycle of the sine wave.}
+	\begin{multicols}{3}
+		\begin{enumerate}[(a)]
+			\item	Determine amplitude.
+			\columnbreak
+			\item	Determine period.
+			\columnbreak
+			\item	Determine phase shift.
+			\columnbreak
+		\end{enumerate}
+	\end{multicols}
+	\begin{center}
+		\begin{tikzpicture}
+			% This uses the form y = a*sin(b(x-c))+d
+			% Set a, b, c, and d
+			\pgfmathsetmacro{\a}{2}
+			\pgfmathsetmacro{\b}{2*pi/5} % b = 2*pi/Period
+			\pgfmathsetmacro{\c}{4}
+			\pgfmathsetmacro{\d}{0}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-2}
+			\pgfmathsetmacro{\xmax}{10}
+			\pgfmathsetmacro{\ymin}{-2}
+			\pgfmathsetmacro{\ymax}{2}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*sin(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=\linewidth, height=1.25in,
+			scale only axis,
+			xmin=\xmin-0.5, xmax=\xmax+0.5,
+			domain=\xmin-0.5:\xmax+0.5,
+			ymin=\ymin-0.5, ymax=\ymax+0.5,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,...,\ymax},
+			% % Scale with multiples of pi/2
+			% xtick={
+			% 	-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			% },
+			% % Scale with multiples of pi/4
+			% xtick={
+			% 	-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			% },
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=80] {myfunc(x)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{Example}
+
+
+\subsection*{Determine the Equation of a Transformed Sine or Cosine Function}
+
+\begin{Example}
+	Determine an equation of the form $y=a\sin(b(x-c))$ whose graph is given below. Use the smallest, positive phase shift that works.
+	\begin{center}
+		\begin{tikzpicture}
+			% This uses the form y = a*sin(b(x-c))+d
+			% Set a, b, c, and d
+			\pgfmathsetmacro{\a}{0.5}
+			\pgfmathsetmacro{\b}{2*pi/8} % b = 2*pi/Period
+			\pgfmathsetmacro{\c}{2}
+			\pgfmathsetmacro{\d}{0}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-1}
+			\pgfmathsetmacro{\xmax}{12}
+			\pgfmathsetmacro{\ymin}{-0.75}
+			\pgfmathsetmacro{\ymax}{0.75}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*sin(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=\linewidth, height=1.25in,
+			scale only axis,
+			xmin=\xmin-0.5, xmax=\xmax+0.5,
+			domain=\xmin-0.5:\xmax+0.5,
+			ymin=\ymin-0.125, ymax=\ymax+0.125,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,\ymin+0.25,...,\ymax},
+			% Scale with multiples of pi/2
+			% xtick={
+			% 	-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			% },
+			% % Scale with multiples of pi/4
+			% xtick={
+			% 	-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			% },
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=80] {myfunc(x)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{Example}
+\vfill
+
+\begin{Example}
+	Determine an equation of the form $y=a\cos(b(x-c))$ whose graph is given below. Use the smallest, positive phase shift that works.
+	\begin{center}
+		\begin{tikzpicture}
+			% This uses the form y = a*cos(b(x-c))+d
+			% Set a, b, c, and d
+			\pgfmathsetmacro{\a}{3}
+			\pgfmathsetmacro{\b}{2*pi/(pi/2)} % b = 2*pi/Period
+			\pgfmathsetmacro{\c}{pi/4}
+			\pgfmathsetmacro{\d}{0}
+			% Set xmin and xmax
+			\pgfmathsetmacro{\xmin}{-pi/4}
+			\pgfmathsetmacro{\xmax}{7*pi/4}
+			\pgfmathsetmacro{\ymin}{-4}
+			\pgfmathsetmacro{\ymax}{4}
+			% Set label spacing
+			\pgfmathsetmacro{\LabelSpacing}{0.4}
+			% Compute Amplitude, Period, Phase Shift, and Midline
+			\pgfmathsetmacro{\Amplitude}{abs(\a)}
+			\pgfmathsetmacro{\Period}{2*pi/\b}
+			\pgfmathsetmacro{\PhaseShift}{\c}
+			\pgfmathsetmacro{\Midline}{\d}
+			% Define Function
+			\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*cos(\b*(#1-\c) r) + \d}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=\linewidth, height=1.25in,
+			scale only axis,
+			xmin=\xmin-0.3, xmax=\xmax+0.3,
+			domain=\xmin-0.2:\xmax+0.2,
+			ymin=\ymin-0.5, ymax=\ymax+0.5,
+			xtick={\xmin,...,\xmax},
+			ytick={\ymin,...,\ymax},
+			% Scale with multiples of pi/2
+			% xtick={
+			% 	-9.42478, -7.85398, -6.28318, -4.7123889, -3.14159, -1.5708, 1.5708, 3.14159, 4.7123889, 6.28318, 7.85398, 9.42478
+			% },
+			% xticklabels={
+			% 	$-3\pi$, $-\frac{5\pi}{2}$, $-2\pi$, $-\frac{3\pi}{2}$, $-\pi$, $-\frac{\pi}{2}$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$, $\frac{5\pi}{2}$, $3\pi$
+			% },
+			% Scale with multiples of pi/4
+			xtick={
+				-9.42478, -8.63938, -7.85398, -7.06858, -6.28319, -5.49779, -4.71239, -3.92699, -3.14159, -2.35619, -1.5708, -0.7854, 0.7854, 1.5708, 2.35619, 3.14159, 3.92699, 4.71239, 5.49779, 6.28319, 7.06858, 7.85398, 8.63938, 9.42478
+			},
+			xticklabels={
+				$-3\pi$, $-\frac{11\pi}{4}$, $-\frac{5\pi}{2}$, $-\frac{9\pi}{4}$, $-2\pi$, $-\frac{7\pi}{4}$, $-\frac{3\pi}{2}$, $-\frac{5\pi}{4}$, $-\pi$, $-\frac{3\pi}{4}$, $-\frac{\pi}{2}$, $-\frac{\pi}{4}$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$, $\frac{5\pi}{4}$, $\frac{3\pi}{2}$, $\frac{7\pi}{4}$, $2\pi$, $\frac{9\pi}{4}$, $\frac{5\pi}{2}$, $\frac{11\pi}{4}$, $3\pi$
+			},
+			xlabel={$x$}, ylabel={$y$},
+			grid=both, grid style={line width=.8pt, draw=gray, dotted}, minor x tick num=1
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, samples=110] {myfunc(x)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\begin{Example}
+	Determine a function of the form $y=a\sin(bx+c)$ with period $4$, phase shift 2, and amplitude 3.
+\end{Example}
+\vfill
+
+
+\subsection*{Graph a Transformed Sine or Cosine Function}
+
+\begin{Note}
+	If the inside expression of a transformed function is not factored (for example, $y=a\sin(bx+k)+d$, we will first rewrite the function factoring the inside and including a negative sign in front of the inner constant. If factoring is difficult, you may solve for $c$ using the formula $c=-k/b$.
+	For example:
+	\begin{align*}
+		y &= 2\sin(2x+5)-3 & \xrightarrow[y = a\sin(b(x-c))+d]{\text{Rewrite the function in the form}} &&
+		y &= 2\sin\left(2\left(x-\left(-\frac{5}{2}\right)\right)\right)-3
+	\end{align*}
+\end{Note}
+
+
+\begin{Example}
+	Sketch a graph of $y = 2-2\cos\left( \frac{\pi}{4}x + \frac{\pi}{2} \right)$.
+	\vfill
+
+	\BlankAxesNoLabels[height=1.7in]{-5}{10}{-5}{5}
+\end{Example}
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Calculate the average rate of change of a function on a given interval.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Calculate the average rate of change of $f(x) = 3\sin\left(\frac{\pi}{12}x\right)-1$ on the interval $[6,14]$.
+\end{Exercise}
+\vfill

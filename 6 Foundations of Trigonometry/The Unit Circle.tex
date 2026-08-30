@@ -1,0 +1,344 @@
+\subsection*{Trigonometric Functions from Points on a Circle}
+
+\begin{Note}
+	Trigonometric functions allow us to relate acute angles in right triangles to the 6 possible ratio of sides. We can extend this idea to work for any angle $\theta$ by using points on the terminal side of any angle.
+	\begin{enumerate}
+		\item Draw the angle $\theta$ in standard position in the $xy$-plane.
+		\item Choose a point on the terminal side of $\theta$.
+		\item Given $x$, $y$, and $r$ (as in the figure),
+		\MarginNote[bullhorn]{Possible Negative Values}{Since $x$ and/or $y$ may be negative, the output of the trigonometric functions may be negative.}
+		we can determine the value of the six basic trigonometric functions of $\theta$ as the 6 possible ratios of $x$, $y$, and $r$.
+	\end{enumerate}
+	\begin{multicols}{2}
+		\begin{tikzpicture}
+			% Scale factor
+			\pgfmathsetmacro{\figscale}{2.5}
+			\pgfmathsetmacro{\axislength}{\figscale+0.1}
+			% Begin Axis
+			\tkzInit[xmin=-\axislength, xmax=\axislength, ymax=\axislength]
+			\tkzDrawX[label=]
+			\tkzDrawY[label=]
+			% Define point A, O, P, and X
+			\tkzDefPoint(0,0){O}
+			\tkzDefPoint(\figscale,0){A}
+			\tkzDefPoint(-\figscale*sqrt(3)/2,\figscale/2){P}
+			\tkzDefPoint(-\figscale*sqrt(3)/2,0){X}
+			% Draw circle
+			% \tkzDrawCircle[\fcolorone](O,A)
+			\tkzDrawArc[\fcolorthree, ultra thick](O,A)(X)
+			% Label Sides
+			\tkzLabelSegment[\fcolorone, above right](O,P){$r$}
+			\tkzLabelSegment[\fcolorone, right](P,X){$y$}
+			\tkzLabelSegment[\fcolorone, above](X,O){$x$}
+			% Mark right angle
+			\tkzMarkRightAngle[\fcolortwo, ultra thick, size=0.25](O,X,P)
+			% Draw triangle
+			\tkzDrawPolygon[\fcolortwo, ultra thick](O,X,P)
+			% \tkzDrawSegments[\fcolorthree, ultra thick, dashed](P,X X,O)
+			% Mark and label angles
+			\tkzDrawSegments[\fcolorone, ultra thick](A,O O,P)
+			\tkzMarkAngle[\fcolortwo, ultra thick, size=0.4](A,O,P)
+			\tkzLabelAngle[\fcolortwo, pos=0.6](A,O,P){$\theta$}
+			% Mark and label point
+			\tkzDrawPoint[\fcolorone, size=5](P)
+			\tkzLabelPoint[\fcolorone, above left](P){$(x,y)$}
+		\end{tikzpicture}
+		\columnbreak
+		\begin{align*}
+		\sin(\theta) &= \frac{y}{r} & \csc(\theta) &= \frac{r}{y} \\[1ex]
+		\cos(\theta) &= \frac{x}{r} & \sec(\theta) &= \frac{r}{x} \\[1ex]
+		\tan(\theta) &= \frac{y}{x} & \cot(\theta) &= \frac{x}{y}
+		\end{align*}
+	\end{multicols}
+\end{Note}
+
+
+\begin{Definition}
+	The \emph{unit circle} is the circle centered at the origin with radius $r=1$. The equation for the unit circle is $x^2+y^2=1$.
+\end{Definition}
+
+\begin{Note}
+	Note that if the circle in the above figure is the unit circle (with $r=1$), then the outputs of 4 out of the 6 basic trigonometric functions simplify further:
+	\begin{align*}
+	\sin(\theta) &= y			& \cos(\theta) &= x				& \tan(\theta) &= \frac{y}{x} &
+	\csc(\theta) &= \frac{1}{y}	& \sec(\theta) &= \frac{1}{x}	& \cot(\theta) &= \frac{x}{y}
+	\end{align*}
+\end{Note}
+
+\begin{Note}
+	Given any real number $t$,
+	\MarginQR[desmos]{Points on the Unit Circle}{https://www.desmos.com/calculator/ie4anfwp1w}
+	we can associate with that number a point, $P(t)$, on the unit circle that we get from measuring an arc of length $t$ counterclockwise around the unit circle starting at the point $(1,0)$. Equivalently, $P(t)=(x,y)$ is the point on the unit circle on the terminal side of the angle $t$ in standard position. We may then use the coordinates of the point, $P(t)=(x,y)=\left(\cos(t),\sin(t)\right)$, to calculate the values of all six trigonometric functions of $t$.
+	The point $P(t)$ is sometimes called a \emph{trigonometric point}.
+\end{Note}
+
+\begin{Example}
+	Suppose $t$ is some real number with $P(t)=\left(\frac{5}{13},-\frac{12}{13}\right)$ (as described above). Compute the values of all six trigonometric functions evaluated at $t$.
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{The Unit Circle}
+
+\begin{Exercise}
+	\label{TRIG:EX:LabelUnitCircle}
+	\begin{enumerate}
+		\item The hypotenuse of each triangle below has length 1. Use geometry and/or the Pythagorean Theorem to determine the lengths of the unlabeled sides and angles.
+		\label{TRIG:EX:LabelUnitCircle:TriangleSideLengths}
+		\vspace{6em}
+		
+		\begin{tikzpicture}[scale=5, baseline={(0,0)}]
+		% Draw Triangle
+		\draw[\fcolorone, ultra thick] (0,0) -- (30:1cm) node[midway, above left] {$1$} -- +(0,-0.5) -- cycle;
+		% Draw Right Angle
+		\draw[\fcolortwo, ultra thick] (30:1cm) ++(0,-0.5) ++(-.05,0) -- ++(0,.05) -- ++(.05,0);
+		% Draw and Label Theta
+		\draw[\fcolortwo, ultra thick] (.2,0) arc (0:30:.2) node[pos=.6, right] {$\pi/6=30\degree$};
+		\end{tikzpicture}
+		\hfill
+		\begin{tikzpicture}[scale=5, baseline={(0,0)}]
+		% Draw Triangle
+		\draw[\fcolorone, ultra thick] (0,0) -- (45:1cm) node[midway, above left] {$1$} -- +(0,{-sqrt(2)/2}) -- cycle;
+		% Draw Right Angle
+		\draw[\fcolortwo, ultra thick] (45:1cm) ++(0,{-sqrt(2)/2}) ++(-.05,0) -- ++(0,.05) -- ++(.05,0);
+		% Draw and Label Theta
+		\draw[\fcolortwo, ultra thick] (.15,0) arc (0:45:.15) node[pos=.75, right] {$\frac{\pi}{4}=45\degree$};
+		\end{tikzpicture}
+		\hfill
+		\begin{tikzpicture}[scale=5, baseline={(0,0)}]
+		% Draw Triangle
+		\draw[\fcolorone, ultra thick] (0,0) -- (.5,0) -- (60:1cm) -- cycle node[midway, above left] {$1$};
+		% Draw Right Angle
+		\draw[\fcolortwo, ultra thick] (0.5,0) ++(-.05,0) -- ++(0,.05) -- ++(.05,0);
+		% Draw and Label Theta
+		\draw[\fcolortwo, ultra thick] (.12,0) arc (0:60:.12) node[pos=.75, right] {$\frac{\pi}{3}=60\degree$};
+		\end{tikzpicture}
+		\vfill
+
+		\item A circle of radius 1 is centered at the origin. Use your work from part \ref{TRIG:EX:LabelUnitCircle:TriangleSideLengths} to complete the following.
+		\label{TRIG:EX:LabelUnitCircle:LabelCoordinates}
+		\begin{multicols}{2}
+			\begin{tikzpicture}
+				% Begin Axis
+				\begin{axis}[
+					axis x line=center,
+					axis y line=middle,
+					axis equal,
+					width=\linewidth,
+					% height=2.5in,
+					xmin=-0.1, xmax=1.1,
+					ymin=-0.1, ymax=1.2,
+					ticks=none,
+					xlabel={$x$}, ylabel={$y$},
+					xlabel style={yshift=-1.2em},
+				]
+				% Draw Circle
+				\draw[\fcolorone, ultra thick] (0,0) circle (1);
+				% Draw Angles
+				\pgfmathsetmacro{\deglabel}{0.5}
+				\pgfplotsinvokeforeach {0, 30, 45, 60, 90}{
+					% Lines from center to edge of circle
+					\draw[\fcolorone, ultra thick] (0,0) -- (#1:1);
+					% Plot points
+					\point{(#1:1)}
+					% Draw blank space for each angle in degrees (written in white)
+					\draw (#1:\deglabel) node[fill=white, white] {$#1\degree$};
+				}
+				% Label angles in radians
+				\pgfmathsetmacro{\radlabel}{0.8}
+				\draw[\fcolorone] ( 0:\radlabel) node[fill=white, rounded corners] {$0$};
+				\draw[\fcolorone] (30:\radlabel) node[fill=white, rounded corners] {$\frac{\pi}{6}$};
+				\draw[\fcolorone] (45:\radlabel) node[fill=white, rounded corners] {$\frac{\pi}{4}$};
+				\draw[\fcolorone] (60:\radlabel) node[fill=white, rounded corners] {$\frac{\pi}{3}$};
+				\draw[\fcolorone] (90:\radlabel) node[fill=white, rounded corners] {$\frac{\pi}{2}$};
+				\end{axis}
+			\end{tikzpicture}
+
+			\columnbreak
+
+			\begin{enumerate}
+				\item Label the 5 points indicated on the circle.
+					\MarginRef[link]{After completing this exercise, take a look at the completed unit circle in \Cref{Appendix:UnitCircle}: \nameref{Appendix:UnitCircle}.}
+				\item Label each of the indicated angles in degrees.
+			\end{enumerate}
+		\end{multicols}
+	\end{enumerate}
+\end{Exercise}
+
+\subsection*{Signs of Coordinates and Trigonometric Functions in the Four Quadrants}
+
+\begin{Note}
+	\begin{multicols}{2}
+		\MarginNote[bullhorn]{Signs of Trig Functions}{
+			\begin{center}
+				\renewcommand{\arraystretch}{1.5}
+				\begin{tabular}{c|c}
+				S & A \\
+				\hline
+				T & C
+				\end{tabular}
+			\end{center}
+			The phrase ``All Student Take Calculus'' can remind us which of $\sin(\theta)$, $\cos(\theta)$, and $\tan(\theta)$ are positive in the four quadrants.
+		}
+		The labeling of points on the unit circle in \cref{TRIG:EX:LabelUnitCircle} \ref{TRIG:EX:LabelUnitCircle:LabelCoordinates} can be extended into all four quadrants. However, defining the output of the trigonometric functions using $x$ and $y$ values in all four quadrants means we need to be careful about the sign, $+$ or $-$, of each trigonometric function.
+
+		For example, if an angle $\theta$ in standard position terminates in quadrant IV, the value of $\cos(\theta)$ (and therefore also $\sec(\theta)=1/\cos(\theta)$) will be positive, but the value of $\sin(\theta)$ (and therefore also $\csc(\theta)=1/\sin(\theta)$) will be negative.
+		\vfill
+		
+		\columnbreak
+
+		\begin{center}
+			\begin{tikzpicture}
+				% Begin Axis
+				\begin{axis}[
+					axis x line=center,
+					axis y line=middle,
+					width=0.9\linewidth,
+					xmin=-2.2, xmax=2.2,
+					ymin=-2.3, ymax=2.3,
+					ticks=none,
+				]
+				% Set distance
+				\pgfmathsetmacro{\dist}{1.7}
+				% Set coordinates
+				\coordinate (I) at (45:\dist);
+				\coordinate (II) at (135:\dist);
+				\coordinate (III) at (225:\dist);
+				\coordinate (IV) at (315:\dist);
+				% Label Quadrants and show signs
+				\draw (I) node[align=center, font=\small]
+				{\textbf{Quadrant I} \\ $(\textcolor{\mygreen}{+},\textcolor{\mygreen}{+})$ \\ $\textcolor{\mygreen}{\sin(\theta) \quad +}$ \\ $\textcolor{\mygreen}{\cos(\theta) \quad +}$ \\ $\textcolor{\mygreen}{\tan(\theta) \quad +}$};
+				\draw (II) node[align=center, font=\small]
+				{\textbf{Quadrant II} \\ $(\textcolor{\myred}{-},\textcolor{\mygreen}{+})$ \\ $\textcolor{\mygreen}{\sin(\theta) \quad +}$ \\ $\textcolor{\myred}{\cos(\theta) \quad -}$ \\ $\textcolor{\myred}{\tan(\theta) \quad -}$};
+				\draw (III) node[align=center, font=\small]
+				{\textbf{Quadrant III} \\ $(\textcolor{\myred}{-},\textcolor{\myred}{-})$ \\ $\textcolor{\myred}{\sin(\theta) \quad -}$ \\ $\textcolor{\myred}{\cos(\theta) \quad -}$ \\ $\textcolor{\mygreen}{\tan(\theta) \quad +}$};
+				\draw (IV) node[align=center, font=\small]
+				{\textbf{Quadrant IV} \\ $(\textcolor{\mygreen}{+},\textcolor{\myred}{-})$ \\ $\textcolor{\myred}{\sin(\theta) \quad -}$ \\ $\textcolor{\mygreen}{\cos(\theta) \quad +}$ \\ $\textcolor{\myred}{\tan(\theta) \quad -}$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{multicols}
+\end{Note}
+
+
+\newpage
+
+
+\subsection*{Using the Unit Circle}
+
+
+\begin{Example}
+	Determine coordinates of a point on the unit circle given one coordinate and the quadrant.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $x=-5/6$, Quadrant II
+			\item $y=-1/2$, Quadrant III
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Determine the coordinates of a point on the unit circle associated with the appropriate angle based on the given information.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\cos(\theta)=-\frac{\sqrt{3}}{2}$ and $\tan(\theta) < 0$
+			\item $\sin(t)=-\frac{1}{6}$ and $\sec(t) > 0$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\begin{Example}
+	Determine the six trigonometric function values for the following angles.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $150\degree$
+			\columnbreak
+			\item $-\pi/3$
+			\columnbreak
+			\item $270\degree$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Reference Angles}
+
+
+\begin{Definition}
+	\MarginRef[link]{See \Cref{Appendix:UnitCircle} (\Cref{Appendix:UnitCircle:ReferenceAngles}: \nameref{Appendix:UnitCircle:ReferenceAngles}) for an explanation of how to calculate and utilize reference angles.}
+	Let $\theta$ be a non-quadrantal angle (not a multiple of $90\degree$) in standard position. The \emph{reference angle} for $\theta$ is the acute angle $\theta_R$ that is made by the terminal side of $\theta$ and the $x$-axis.
+\end{Definition}
+
+\begin{Example}
+	Determine the following trigonometric function values using reference angles.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $\sin\left(\frac{2\pi}{3}\right)$
+			\item $\tan\left(\frac{7\pi}{6}\right)$
+			\item $\sec\left(-\frac{5\pi}{4}\right)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% \begin{Note}
+% 	It is not necessary to use reference angles to evaluate trigonometric functions. Unless asked to do otherwise, you should use reference angles only if they are helpful.
+% \end{Note}
+
+
+\subsection*{Basic Trigonometric Identities}
+
+\begin{Definition}
+	A \emph{trigonometric identity} is an equation involving trigonometric functions that is true for all values of the variable for which the included functions are defined.
+\end{Definition}
+
+\begin{Definition}
+	From the definition of the trigonometric functions (along with the Pythagorean Theorem), we get the following set of helpful trigonometric identities.
+	\vspace{-1em}
+	\begin{multicols}{2}
+		\emph{Reciprocal Identities}
+		\begin{align*}
+		\sin(\theta) &= \frac{1}{\csc(\theta)} & \csc(\theta) &= \frac{1}{\sin(\theta)} \\[.5em]
+		\cos(\theta) &= \frac{1}{\sec(\theta)} & \sec(\theta) &= \frac{1}{\cos(\theta)} \\[.5em]
+		\tan(\theta) &= \frac{1}{\cot(\theta)} & \cot(\theta) &= \frac{1}{\tan(\theta)}
+		\end{align*}
+		\vfill
+	
+		\columnbreak
+		\emph{Quotient Identities}
+		\begin{align*}
+		\tan(\theta) &= \frac{\sin(\theta)}{\cos(\theta)} &
+		\cot(\theta) &= \frac{\cos(\theta)}{\sin(\theta)}
+		\end{align*}
+		\emph{Pythagorean Identities}
+		\MarginNote[bullhorn]{Pythagorean Identities}{You can take $\sin^2(\theta) + \cos^2(\theta) = 1$ and divide both sides by $\sin^2(\theta)$ or $\cos^2(\theta)$ to get the other two Pythagorean identities.}
+		\begin{align*}
+		\sin^2(\theta) + \cos^2(\theta) &= 1 \\
+		\tan^2(\theta) + 1 &= \sec^2(\theta) \\
+		1 + \cot^2(\theta) &= \csc^2(\theta)
+		\end{align*}
+	\end{multicols}
+\end{Definition}
+
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Derive formulas based on previous knowledge.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Show how one may establish the trigonometric identity $1+\cot^2(\theta) = \csc^2(\theta)$ using the quotient and reciprocal identities.
+\end{Exercise}
+\vfill

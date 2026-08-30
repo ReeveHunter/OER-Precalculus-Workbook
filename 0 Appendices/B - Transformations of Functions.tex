@@ -1,0 +1,284 @@
+% Note: When using pgf in a new command, any pgf declaration requiring #1 needs to be replaced with ##1 so that newcommand does not interpret it as a command argument!
+
+% % % % % % % % % % % % % % % % % %
+% Define the parent function here.
+% Sine squiggle
+\newcommand{\CommonFunction}[1][myfunc]{\pgfmathdeclarefunction{#1}{1}{\pgfmathparse{sin(##1*pi/2 r)}}}
+
+% Decide if you want the transformation arrows drawn or not
+\newif\ifdrawarrows
+\drawarrowstrue % Set it to true by default
+% \drawarrowsfalse % Uncomment to get rid of arrows
+
+% Calculate the horizontal or vertical change. Useful for transforming x- or y-coordinates.
+\newcommand{\HorzTrans}[1]{\pgfmathparse{(#1-\c)/\b}}
+\newcommand{\VertTrans}[1]{\pgfmathparse{\a*#1 + \d}}
+
+% Function Transformations
+% Setting the optional argument to something other than drawarrows will stop the arros from being drawn!
+\newcommand{\FunTrans}[4]{
+\begin{tikzpicture}
+	% Define Function
+	\CommonFunction[myfunc]
+	% Specify domain min and max for this function
+	\pgfmathsetmacro{\DomainMin}{-1}
+	\pgfmathsetmacro{\DomainMax}{2}
+	% Define transformation parameters: y = af(bx+c)+d
+	\pgfmathsetmacro{\a}{#1}
+	\pgfmathsetmacro{\b}{#2}
+	\pgfmathsetmacro{\c}{#3}
+	\pgfmathsetmacro{\d}{#4}
+	% Calculate transformed domain
+	\HorzTrans{\DomainMin}
+	\pgfmathsetmacro{\TransDomainMin}{\pgfmathresult}
+	\HorzTrans{\DomainMax}
+	\pgfmathsetmacro{\TransDomainMax}{\pgfmathresult}
+	% Define example P=(Px,Py) along with transformed coordinate Q=(Qx,Qy)
+	\pgfmathsetmacro{\Px}{1}
+	\pgfmathparse{myfunc(\Px)}
+	\pgfmathsetmacro{\Py}{\pgfmathresult}
+	\HorzTrans{\Px}
+	\pgfmathsetmacro{\Qx}{\pgfmathresult}
+	\VertTrans{\Py}
+	\pgfmathsetmacro{\Qy}{\pgfmathresult}
+	% Compute points at endpoints of domain
+	\pgfmathsetmacro{\Ax}{\DomainMin}
+	\pgfmathsetmacro{\Bx}{\DomainMax}
+	\HorzTrans{\Ax}
+	\pgfmathsetmacro{\Cx}{\pgfmathresult}
+	\HorzTrans{\Bx}
+	\pgfmathsetmacro{\Dx}{\pgfmathresult}
+	\pgfmathparse{myfunc(\Ax)}
+	\pgfmathsetmacro{\Ay}{\pgfmathresult}
+	\pgfmathparse{myfunc(\Bx)}
+	\pgfmathsetmacro{\By}{\pgfmathresult}
+	\VertTrans{\Ay}
+	\pgfmathsetmacro{\Cy}{\pgfmathresult}
+	\VertTrans{\By}
+	\pgfmathsetmacro{\Dy}{\pgfmathresult}
+	% Begin Axis
+	\begin{axis}[
+	axis x line=center, axis y line=middle,
+	width=1.9in, height=1.7in,
+	scale only axis, % axis equal,
+	xmin=-4.5, xmax=4.5,
+	ymin=-4.5, ymax=4.5,
+	xtick={-4,...,4}, ytick={-4,...,4},
+	xticklabel style={draw=none, inner sep=2pt, fill=white},
+	yticklabel style={draw=none, inner sep=2pt, fill=white},
+	xlabel={$x$}, ylabel={$y$},
+	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	]
+	% Plot function
+	\addplot[\fcolorone, ultra thick, domain=\DomainMin:\DomainMax, restrict y to domain=\pgfkeysvalueof{/pgfplots/ymin}:\pgfkeysvalueof{/pgfplots/ymax}, samples=50] {myfunc(x)};
+	% Plot transformed function
+	\addplot[\fcolortwo, ultra thick, domain=\TransDomainMin:\TransDomainMax, restrict y to domain=\pgfkeysvalueof{/pgfplots/ymin}:\pgfkeysvalueof{/pgfplots/ymax}, samples=50] {\a*myfunc(\b*x+\c)+\d};
+	% Plot points
+	\coordinate (P) at (\Px,\Py);
+	\coordinate (Q) at (\Qx,\Qy);
+	\coordinate (A) at (\Ax,\Ay);
+	\coordinate (B) at (\Bx,\By);
+	\coordinate (C) at (\Cx,\Cy);
+	\coordinate (D) at (\Dx,\Dy);
+	\point{(A)}
+	\point{(B)}
+	\point{(P)}
+	\point[\fcolortwo]{(C)}
+	\point[\fcolortwo]{(D)}
+	\point[\fcolortwo]{(Q)}
+	% Draw arrows between transformed points
+	% \draw[->, gray, ultra thick, dashed, shorten >=4pt, shorten <=4pt] (P) -- (Q);
+	% \draw[->, gray, ultra thick, dashed, shorten >=4pt, shorten <=4pt] (A) -- (C);
+	% \draw[->, gray, ultra thick, dashed, shorten >=4pt, shorten <=4pt] (B) -- (D);
+	% Calculate arrow lengths
+	\ifdrawarrows
+		\pgfmathsetmacro{\arrowlengthPQ}{veclen(\Qx-\Px, \Qy-\Py)}
+		\pgfmathsetmacro{\arrowlengthPQx}{veclen(\Qx-\Px, 0)}
+		\pgfmathsetmacro{\arrowlengthPQy}{veclen(0, \Qy-\Py)}
+		\pgfmathsetmacro{\arrowlengthAC}{veclen(\Cx-\Ax, \Cy-\Ay)}
+		\pgfmathsetmacro{\arrowlengthACx}{veclen(\Cx-\Ax, 0)}
+		\pgfmathsetmacro{\arrowlengthACy}{veclen(0, \Cy-\Ay)}
+		\pgfmathsetmacro{\arrowlengthBD}{veclen(\Dx-\Bx, \Dy-\By)}
+		\pgfmathsetmacro{\arrowlengthBDx}{veclen(\Dx-\Bx, 0)}
+		\pgfmathsetmacro{\arrowlengthBDy}{veclen(0, \Dy-\By)}
+		% Define arrow style
+		\tikzset{transformationarrowstyle/.style={->, ultra thick, \fcolorthree, dashed, shorten >=3pt, shorten <=3pt}}
+		% Draw arrows if length >= 0.5 units
+		\ifdim\arrowlengthPQx pt > 0.5pt
+			\draw[transformationarrowstyle] (P) -- (\Qx,\Py);
+		\fi
+		\ifdim\arrowlengthPQy pt > 0.5pt
+			\draw[transformationarrowstyle] (\Qx,\Py) -- (Q);
+		\fi
+		\ifdim\arrowlengthACx pt > 0.5pt
+			\draw[transformationarrowstyle] (A) -- (\Cx,\Ay);
+		\fi
+		\ifdim\arrowlengthACy pt > 0.5pt
+			\draw[transformationarrowstyle] (\Cx,\Ay) -- (C);
+		\fi
+		\ifdim\arrowlengthBDx pt > 0.5pt
+			\draw[transformationarrowstyle] (B) -- (\Dx,\By);
+		\fi
+		\ifdim\arrowlengthBDy pt > 0.5pt
+			\draw[transformationarrowstyle] (\Dx,\By) -- (D);
+		\fi
+		% Draw axis of reflection indicators.
+		\ifdim\a pt < 0 pt
+			\draw[<->, ultra thick, \fcolorthree, dashed] (\pgfkeysvalueof{/pgfplots/xmax}-0.75,1.25) arc (110:250:0.7 and 1.5);
+		\fi
+		\ifdim\b pt < 0 pt
+			\draw[<->, ultra thick, \fcolorthree, dashed] (1.25,\pgfkeysvalueof{/pgfplots/ymax}-0.75) arc (-20:-160:1.5 and 0.7);
+		\fi
+    \fi
+	\end{axis}
+\end{tikzpicture}
+}
+
+\section{Horizontal and Vertical Shifts}
+
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{| m{.18\textwidth} | m{.19\textwidth} || m{.22\textwidth} | m{.3\textwidth} |}
+	\hline
+	\textbf{General Equation} & \textbf{Effect on the Graph} & \textbf{Example} & \textbf{~} \\
+	\hline
+	% Use this with "longtable" to repeat the header on every page
+	% \endhead % This will repeat the header on every page
+	% Horizontal Shifts
+	$$y=f(x+c)$$
+		& {\color{\DEFcolor} Horizontal shift} by $-c$ units.
+		\newline\newline
+		Add $-c$ to all the $x$-coordinates.
+		& $$y=f(x+3)$$ Shifts the graph to the left by 3.
+		& \FunTrans{1}{1}{3}{0} \\ \hline
+	&
+		& $$y=f(x-2)$$ Shifts the graph to the right by 2.
+		& \FunTrans{1}{1}{-2}{0} \\ \hline\hline
+	% Vertical Shifts
+	$$y=f(x)+d$$
+		& {\color{\DEFcolor} Vertical shift} by $d$ units.
+		\newline\newline
+		Add $d$ to all the $y$-coordinates.
+		& $$y=f(x)+2$$ Shifts the graph up by 2.
+		& \FunTrans{1}{1}{0}{2} \\ \hline
+	&
+		& $$y=f(x)-3$$ Shifts the graph down by 3.
+		& \FunTrans{1}{1}{0}{-3} \\ \hline
+\end{tabular}
+
+\newpage
+
+
+\section{Vertical Stretches, Compressions, and Reflections}
+
+\begin{tabular}{| m{.18\textwidth} | m{.19\textwidth} || m{.22\textwidth} | m{.3\textwidth} |}
+	\hline
+	\textbf{General Equation} & \textbf{Effect on the Graph} & \textbf{Example} & \textbf{~} \\
+	\hline
+	% Vertical Stretches/Compressions
+	$$y=af(x)$$ $$\text{for } a>1$$
+		& {\color{\DEFcolor} Vertical stretch} from the $x$-axis by a factor of $a$.
+		\newline\newline
+		Multiply all the $y$-coordinates by $a$.
+		& $$y=3f(x)$$ Stretches the graph away from the $x$-axis by a factor of 3.
+		& \FunTrans{3}{1}{0}{0} \\ \hline
+	$$y=af(x)$$ $$\text{for } 0<a<1$$
+		& {\color{\DEFcolor} Vertical compression} toward the $x$-axis.
+		\newline\newline
+		Multiply all the $y$-coordinates by $a$.
+		& $$y=\frac{1}{2}f(x)$$ Compresses the graph toward the $x$-axis. The graph is ``stretched'' by a factor of $1/2$.
+		& \FunTrans{1/2}{1}{0}{0} \\ \hline\hline
+	% Vertical reflection
+	$$y=-f(x)$$
+		& {\color{\DEFcolor} Vertical reflection} over the $x$-axis.
+		\newline\newline
+		Multiply all the $y$-coordinates by $-1$.
+		& $$y=-f(x)$$ Reflects the graph over the $x$-axis.
+		& \FunTrans{-1}{1}{0}{0} \\ \hline
+	$$y=af(x)$$ $$\text{for } a < 0 $$
+		& {\color{\DEFcolor} Vertical reflection with stretch or  compression}.
+		\newline\newline
+		Multiply all the $y$-coordinates by $a$.
+		& $$y=-3f(x)$$ Reflects the graph over the $x$-axis and stretches the graph by 3.
+		& \FunTrans{-3}{1}{0}{0} \\ \hline
+\end{tabular}
+
+\newpage
+
+
+\section{Horizontal Compressions, Stretches, and Reflections}
+
+\begin{tabular}{| m{.18\textwidth} | m{.19\textwidth} || m{.22\textwidth} | m{.3\textwidth} |}
+	\hline
+	\textbf{General Equation} & \textbf{Effect on the Graph} & \textbf{Example} & \textbf{~} \\
+	\hline
+	% Horizontal Stretches/Compressions
+	$$y=f(bx)$$ $$\text{for } b>1$$
+		& {\color{\DEFcolor} Horizontal compression} toward the $y$-axis by a factor of $b$.
+		\newline\newline
+		Multiply all the $x$-coordinates by $\frac{1}{b}$.
+		& $$y=f(2x)$$ Compresses the graph toward the $y$-axis by a factor of 2. The $x$-coordinates get multiplied by $\frac{1}{2}$.
+		& \FunTrans{1}{2}{0}{0} \\ \hline
+	$$y=f(bx)$$ $$\text{for } 0<b<1$$
+		& {\color{\DEFcolor} Horizontal stretch} away from the $y$-axis.
+		\newline\newline
+		Multiply all the $x$-coordinates by $\frac{1}{b}$.
+		& $$y=f\left(\frac{1}{2}x\right)$$ Stretches the graph away from the $y$-axis. The graph is stretched by a factor of $2$.
+		& \FunTrans{1}{1/2}{0}{0} \\ \hline\hline
+	% Horizontal reflection
+	$$y=f(-x)$$
+		& {\color{\DEFcolor} Horizontal reflection} over the $y$-axis.
+		\newline\newline
+		Multiply all the $x$-coordinates by $-1$.
+		& $$y=f(-x)$$ Reflects the graph over the $y$-axis.
+		& \FunTrans{1}{-1}{0}{0} \\ \hline
+	$$y=f(bx)$$ $$\text{for } b < 0 $$
+		& {\color{\DEFcolor} Horizontal reflection with compression or stretch}.
+		\newline\newline
+		Multiply all the $x$-coordinates by $\frac{1}{b}$.
+		& $$y=f\left(-\frac{1}{2}x\right)$$ Reflects the graph over the $y$-axis and stretches the graph by 2.
+		& \FunTrans{1}{-1/2}{0}{0} \\ \hline
+\end{tabular}
+
+\newpage
+
+
+\section{Combinations of Transformations}
+
+\begin{tabular}{| m{.18\textwidth} | m{.19\textwidth} || m{.22\textwidth} | m{.3\textwidth} |}
+	\hline
+	\textbf{General Equation} & \textbf{Effect on the Graph} & \textbf{Example} & \textbf{~} \\
+	\hline
+	% Horizontal Combinations
+	$$y=f(bx+c)$$
+	\MarginNote[bullhorn]{Order Matters!}{For $f(bx+c)$, the horizontal shift should be applied before the horizontal stretch or compression and/or reflection.}
+		& {\color{\DEFcolor} Combinations of horizontal transformations}.
+		\newline\newline
+		Add $-c$ to all the $x$-coordinates then multiply by $\frac{1}{b}$.
+		& $$y=f\left(\frac{1}{2}x+1\right)$$ Shifts the graph left by 1 then stretches the graph away from the $y$-axis by a factor of 2.
+		& \FunTrans{1}{1/2}{1}{0} \\ \hline
+	% Vertical Combinations
+	$$y=af(x)+d$$
+	\MarginNote[bullhorn]{Order Matters!}{For $af(x)+d$, the vertical stretch or compression and/or reflection should be applied before the vertical shift.}
+		& {\color{\DEFcolor} Combination of vertical transformations}.
+		\newline\newline
+		Multiply all the $y$-coordinates by $a$ then add $d$.
+		& $$y=3f(x)-2$$ Stretches the graph away from the $x$-axis by a factor of 3 then shifts down by 1.
+		& \FunTrans{3}{1}{0}{-1} \\ \hline\hline
+	% All Combinations
+	$$y=af(bx+c)+d$$
+	\MarginNote[bullhorn]{Order Matters!}{For $af(bx-c)+d$, do this:
+	\begin{enumerate*}[(i)]
+		\item Horizontal shift, 
+		\item Stretches, compressions, and reflections, 
+		\item Vertical shift
+	\end{enumerate*}
+	}
+		& {\color{\DEFcolor} Combination of all transformations}.
+		\newline\newline
+		Add $-c$ to all the $x$-coordinates then multiply by $\frac{1}{b}$. \newline Multiply all $y$-coordinates by $a$ then add $d$.
+		& $$y=3f\left(-\frac{1}{2}x+1\right)-1$$ Shifts the graph left by 1, reflects over the $y$-axis and stretches the graph away from the $y$-axis by a factor of 2, stretches away from the $x$-axis by a factor of 3, then shifts down by 1.
+		& \FunTrans{3}{-1/2}{1}{-1} \\ \hline
+	&
+		& $$y=-2f(-x-2)-2$$ Shifts the graph right 2, reflects over the $y$-axis, reflects over the $x$-axis and stretches away from the $x$-axis by a factor of 2, then shifts down by 2.
+		& \FunTrans{-2}{-1}{-2}{-2} \\ \hline
+\end{tabular}

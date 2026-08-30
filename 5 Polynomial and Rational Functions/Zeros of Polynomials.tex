@@ -1,0 +1,89 @@
+\subsection*{Identifying Polynomials}
+
+\begin{Definition}
+	A \emph{polynomial} is a function that can be written in the form
+	$$ f(x) = a_nx^n + a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \cdots + a_2x^2 + a_1x + a_0 $$
+	where $a_0,\ldots,a_n$ are real numbers, $a_n\neq 0$\footnote{Technically, $f(x)=0$ is also considered a polynomial (called the \emph{zero polynomial}) even though all the coefficients are zero.}, and $n$ is a nonnegative integer. The term $a_nx^n$ is called the \emph{leading term} and $a_n$ is the \emph{leading coefficient}. The \emph{degree} of the polynomial is $n$, the highest power of the variable that appears.
+\end{Definition}
+
+\begin{Example}
+	Determine if each of the following functions is a polynomial, and, if so, state the degree.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = \frac{x^5 + 2x^3 - 4x^2}{12}$
+			\item $y = 2 + \frac{3}{5}x^5 + \sqrt{2}x^6$
+			\item $y = x^2 + 2x^{3/2} - 3x + 8$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Determining Zeroes of Polynomials by Factoring}
+
+\begin{Note}
+	If a polynomial can be written in factored form, we may find the zeros of the polynomial using the zero-factor property: If $a\cdot b=0$, then either $a$ or $b$ (or both) must be zero. This property extends to any number of factors.
+\end{Note}
+
+\begin{Example}
+	Determine the zeros of the following polynomials.
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $f(x) = (x-3)(x-2)(x+5)$
+			\item $g(x) = (x^2-5)(x^2-x-20)$
+			\item $h(x) = 4x^4-10x^3-6x^2$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\newpage
+
+
+\begin{Example}
+	Factor the given polynomial function completely and determine the zeros.
+	$$f(x) = (x^3-2x^2-x-2)(x^2-3) + (2x^2 + 2)(x^2-3)$$
+\end{Example}
+\vfill
+
+
+\subsection*{Factoring by Grouping}
+
+\begin{Note}
+	When you have a polynomial with four terms, one method that may work is factoring by grouping.
+	Group the first two terms and the last two terms then factor each pair of terms. If the process works, you'll get something like this:
+	\begin{align*}
+		5x^3 - 30x^2 - 7x + 42
+		&= (5x^3 - 30x^2) - (7x - 42) \tag{Adjust the signs as appropriate}\\
+		&= 5x^2(x - 6) - 7(x - 6) \tag{Note the common factor of $x-6$}\\
+		&= (x-6)(5x^2-7)
+	\end{align*}
+\end{Note}
+
+\begin{Example}
+	Determine the zeros of the following polynomial functions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = 5x^3 + 40x^2 - x - 8$
+			\item $f(x) = 6x^8 - 42x^7 - 10x + 70$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+% Generate more problems for factoring by grouping like the ones above:
+% https://sagecell.sagemath.org/?z=eJyNksFOwkAQhu9N-g6T5cBSi0m5GImeFL14IMaDiRCyXaZlk7LbbItWCe_udKEUSBNt9rD7zz9fZqbTg6k1cYbrAhJjIRGyNFbpFOJvSK3Z5HT3vR48o0YrSgQr9NKs4VNkGyx8T8C9k5QueRRCNBr4XtyhSdLkyiiJ_GMYhdF8EJxbAHqgjf5Ba4BUTNG6iqTv6RPeKIQbwtUlPWKiNEK5QqrGKkFdFEA2p2CVWywKZbTvVZRPDt6v-pTaRkjmIqiCQMMQ4kHAK7gCeaBPqryLhU7G5eIMs1d5qx0gx6m9iDd8B2mW6HsZCdWivlOme_AO6oHwinkmJAKbhQy-VLkCxroQ7nFt927OYDYLgdFhxFEJ6Lvbse8BfX-mbpu0f7l3jbsudkqbU7qR0Q6lSovM_Y-mu5NB0ubktZkn7MmtHEUnx-gYtq11V9Mb86RBXZovx3eWtZ_-AxVO5rYL8vwCl7_1rA==&lang=sage&interacts=eJyLjgUAARUAuQ==
+
+\subsection*{End Behavior from Factored Form of a Polynomial}
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Determine limits at infinity, $\limit{x}{\pm\infty}f(x)$.
+	\end{itemize}
+\end{Calculus}
+
+\begin{Exercise}
+	Determine the end behavior of the following function, i.e., compute $\limit{x}{\pm\infty} f(x)$.
+	$$ f(x) = (2x-3)^2\left(\frac{1}{3}x+1\right)(5-x) $$
+\end{Exercise}
+\vfill

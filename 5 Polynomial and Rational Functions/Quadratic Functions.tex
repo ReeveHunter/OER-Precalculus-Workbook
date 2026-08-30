@@ -1,0 +1,359 @@
+\begin{Definition}
+	A \emph{quadratic function} is a function that can be written in the \emph{general form}
+	$$ f(x) = ax^2+bx+c $$
+	for some constants $a$, $b$, and $c$ with $a\neq 0$. The term $ax^2$ is called the \emph{leading term} and the number $a$ is called the \emph{leading coefficient}. The \emph{constant term}, $c$, is also the \emph{$\boldsymbol{y}$-intercept}.
+\end{Definition}
+
+\begin{Note}
+	\begin{multicols}{3}
+		\raggedcolumns
+		The graph
+		\MarginQR[desmos]{Graphs of Quadratics}{https://www.desmos.com/calculator/kdpcmivsyb}
+		of a quadratic function such as
+		$$ y = ax^2 + bx + c $$ 
+		is always a parabola with its vertex at the absolute minimum or maximum (depending on what direction the parabola opens).
+		\vfill
+		
+		\columnbreak
+
+		If $a>0$, the parabola opens upward and has an absolute minimum value at the vertex.\\
+		
+		\begin{tikzpicture}
+			% Define parameters
+			\pgfmathsetmacro{\aone}{1}
+			\pgfmathsetmacro{\hone}{-3}
+			\pgfmathsetmacro{\kone}{1}
+			% Define Functions
+			\pgfmathdeclarefunction{quadone}{1}{\pgfmathparse{\aone*pow(#1-\hone,2) + \kone}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=1.5in, height=1.25in,
+			scale only axis,
+			xmin=-5.75, xmax=1.75,
+			ymin=-0.5, ymax=6.5,
+			xtick={-5,...,1}, ytick={0,...,6},
+			xlabel={$x$}, ylabel={$y$},
+			% grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolorone, ultra thick, domain=-5.5:1.5, restrict y to domain=-0.5:6.5, samples=50] {quadone(x)};
+			% Plot points
+			\point[\fcolorone]{(\hone,\kone)}
+			% Label with info about a
+			\draw[\fcolorone] (\hone,\kone) node[below] {Vertex};
+			\end{axis}
+		\end{tikzpicture}
+
+		\columnbreak
+		
+		If $a<0$, the parabola opens downward and has an absolute maximum value at the vertex.\\
+
+		\begin{tikzpicture}
+			% Define parameters
+			\pgfmathsetmacro{\atwo}{-(3/2)}
+			\pgfmathsetmacro{\htwo}{2}
+			\pgfmathsetmacro{\ktwo}{4}
+			% Define Functions
+			\pgfmathdeclarefunction{quadtwo}{1}{\pgfmathparse{\atwo*pow(#1-\htwo,2) + \ktwo}}
+			% Begin Axis
+			\begin{axis}[
+			axis x line=center, axis y line=middle,
+			width=1.5in, height=1.25in,
+			scale only axis,
+			xmin=-1.75, xmax=5.75,
+			ymin=-1.5, ymax=5.5,
+			xtick={-1,...,5}, ytick={-1,...,5},
+			xlabel={$x$}, ylabel={$y$},
+			% grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+			]
+			% Plot function
+			\addplot[<->, \fcolortwo, ultra thick, domain=-1.5:5.5, restrict y to domain=-1.5:5.5, samples=50] {quadtwo(x)};
+			% Plot points
+			\point[\fcolortwo]{(\htwo,\ktwo)}
+			% Label with info about a
+			\draw[\fcolortwo] (\htwo,\ktwo) node[above] {Vertex};
+			\end{axis}
+		\end{tikzpicture}
+	\end{multicols}
+\end{Note}
+
+
+\begin{Example}
+	Identify the leading coefficient of each quadratic function. Determine whether the graph opens upward or downward, and determine if the graph is concave up or concave down.
+	\begin{multicols}{4}
+		\begin{enumerate}
+			\item $y=3x^2+2x+1$
+			\item $y=7+2x-4x^2$
+			\item $y=(x-4)(3-2x)$
+			\item $y=\frac{2}{3}(x-3)^2+4$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Zeros of Quadratic Functions}
+
+\begin{Definition}
+	The \emph{zeros} (also called \emph{roots} or \emph{$\boldsymbol{x}$-intercepts}) of a function $f(x)$ are all the $x$-values for which $f(x)=0$.
+\end{Definition}
+
+\begin{Example}
+	Determine the zeros of the following functions.
+	\MarginNote[hint]{Try Use The Zero-Factor Property}{If $a\cdot b=0$, then either $a=0$ or $b=0$ (or both).}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = x^2+2x-15$
+			\item $f(x) = (2x-3)(x+2)$
+			\item $s(t) = 4t^2-7$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Determine an Equation for a Quadratic Function in Factored Form}
+
+\begin{Definition}
+	If the quadratic function $f(x) = ax^2+bx+c$ has zeros $x=r_1$ and $x=r_2$, then the quadratic function can be written in the \emph{factored form}
+	$$ f(x) = a(x-r_1)(x-r_2).$$
+	If $f(x)$ has one zero, $x=r$, note that the factored form becomes $f(x) = a(x-r)^2$.
+\end{Definition}
+
+\begin{Example}
+	Determine an equation for a quadratic function with zeros $x=-2,5$ and $y$-intercept $y=4$.
+\end{Example}
+\vfill
+
+
+\subsection*{The Quadratic Formula}
+
+\begin{Note}
+	If a quadratic equation is not solvable via basic algebra or factoring, you can use the quadratic formula.
+\end{Note}
+
+
+\begin{Theorem}[The Quadratic Formula]
+	The zeros of a quadratic function, $f(x) = ax^2+bx+c$, are given by the \emph{quadratic formula}:
+	\MarginQR[video]{Proof of the Quadratic Formula}{https://www.khanacademy.org/v/proof-of-quadratic-formula}
+	$$ x = \frac{-b\pm\sqrt{b^2-4ac}}{2a}. $$
+	The expression $b^2-4ac$ is called the \emph{discriminant}. If the discriminant is positive, there will be two real zeros. If the discriminant is zero, there will be 1 real zero. If the discriminant is negative, there will be no real zeros (the zeros are complex numbers).
+\end{Theorem}
+
+\begin{Example}
+	Determine how many zeros each quadratic function has by calculating and analyzing the discriminant.
+	%\MarginNote[bullhorn]{Discriminant}{The discriminant of a quadratic $y=ax^2+bx+c$ is $b^2-4ac$.}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $y = -2x^2+12x-18$ % x=3
+			\item $g(x) = 3x^2-6x+7$ % none
+			\item $h(t) = 4+8t+2t^2$ % x = -2 \pm \sqrt{2} 
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+\begin{Example}
+	Determine the zeros of the following quadratic functions.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = x^2-6x+7$		% x = 3 \pm \sqrt{2}
+			\item $y = -(x^2+x+1/4)$	% x = -1/2
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\newpage
+
+
+\subsection*{Vertex Form of a Quadratic Function}
+
+
+\begin{Definition}
+	The \emph{vertex form} (or \emph{standard form}) of a quadratic function $f(x) = ax^2+bx+c$ is
+	\MarginNote[bullhorn]{Function Transformations}{Note that $y=a(x-h)^2+k$ is a transformation of $y=x^2$.}
+	$$ f(x) = a(x-h)^2+k $$
+	where $(h,k)$ is the vertex of the quadratic function.
+\end{Definition}
+
+
+\begin{Note}
+	The vertex, $(h,k)$, of a quadratic function, $f(x)=ax^2+bx+c$, can be determined using
+	\MarginNote[bullhorn]{Not Another Formula!}{Note that $h=\frac{-b}{2a}$ is the first term of the quadratic formula.}
+	\begin{align*}
+		h &= \frac{-b}{2a} &&\text{and}& k &= f(h).
+	\end{align*}
+\end{Note}
+
+\begin{Example}
+	Determine the vertex of each quadratic function.
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $h(x) = -2\left(x-8\right)^2+3$
+			\item $p(x) = -3x(8-x)$
+		\end{enumerate}
+	\end{multicols}
+\end{Example}
+\vfill
+
+
+\subsection*{Graphs of Quadratic Functions}
+
+\begin{Example}
+	Determine an equation for the quadratic function whose graph is given.
+
+	% % Quadratic from Zeros and $y$-intercept
+	% \begin{tikzpicture}
+	% 	\pgfmathtruncatemacro{\zeroone}{-4}
+	% 	\pgfmathtruncatemacro{\zerotwo}{2}
+	% 	\pgfmathtruncatemacro{\yint}{2}
+	% 	% Determine a
+	% 	\pgfmathparse{\yint/(\zeroone*\zerotwo)}
+	% 	\pgfmathsetmacro{\a}{\pgfmathresult}
+	% 	% Determine leading coefficient
+	% 	% Define Function
+	% 	\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*(#1-\zeroone)*(#1-\zerotwo)}}
+	% 	% Begin Axis
+	% 	\begin{axis}[
+	% 	axis x line=center, axis y line=middle,
+	% 	width=2.25in, height=1.5in,
+	% 	scale only axis,
+	% 	xmin=-7.5, xmax=5.5,
+	% 	ymin=-3.5, ymax=3.5,
+	% 	xtick={-7,...,5}, ytick={-3,...,3},
+	% 	xlabel={$x$}, ylabel={$y$},
+	% 	grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+	% 	]
+	% 	% Plot function
+	% 	\addplot[<->, \fcolorone, ultra thick, domain=-5.5:3.5, restrict y to domain=-3.5:3.5, samples=50] {myfunc(x)};
+	% 	% Plot points
+	% 	\pointlabeled{(0,\yint)}{above right}{(0,\yint)}
+	% 	\pointlabeled{(\zeroone,0)}{above left}{(\zeroone,0)}
+	% 	\pointlabeled{(\zerotwo,0)}{above right}{(\zerotwo,0)}
+	% 	\end{axis}
+	% \end{tikzpicture}
+	% Quadratic from Vertex and Point
+	\begin{tikzpicture}
+		\pgfmathtruncatemacro{\h}{3}
+		\pgfmathtruncatemacro{\k}{-5}
+		\pgfmathtruncatemacro{\xone}{1}
+		\pgfmathtruncatemacro{\yone}{-2}
+		% Determine leading coefficient
+		\pgfmathparse{(\yone-\k)/(pow(\xone-\h,2))}
+		\pgfmathsetmacro{\a}{\pgfmathresult}
+		% Define Function
+		\pgfmathdeclarefunction{myfunc}{1}{\pgfmathparse{\a*pow(#1-\h,2) + \k}}
+		% Begin Axis
+		\begin{axis}[
+		axis x line=center, axis y line=middle,
+		width=2.25in, height=1.5in,
+		scale only axis,
+		xmin=-1.5, xmax=7.5,
+		ymin=-6.5, ymax=1.5,
+		xtick={-1,...,7}, ytick={-6,...,1},
+		xlabel={$x$}, ylabel={$y$},
+		grid=both, grid style={thick, draw=gray, dotted}, minor tick num=0
+		]
+		% Plot function
+		\addplot[<->, \fcolorone, ultra thick, domain=-1.5:7.5, restrict y to domain=-6.5:1.5, samples=50] {myfunc(x)};
+		% Plot points
+		\pointlabeled{(\h,\k)}{below}{(\h,\k)}
+		\pointlabeled{(\xone,\yone)}{right}{(\xone,\yone)}
+		\end{axis}
+	\end{tikzpicture}
+\end{Example}
+
+
+\begin{multicols}{2}
+	\begin{Example}
+		Sketch a graph of the function. \\
+		$ g(x) = \frac{1}{2}x^2-2x-1 $
+		\vfill
+
+		\columnbreak
+		
+		\hfill
+		\BlankAxes[height=2in]{-4}{6}{-4}{6}
+	\end{Example}
+\end{multicols}
+
+
+\newpage
+
+
+\subsection*{Applications of Quadratic Functions}
+
+
+\begin{Example}
+	Emma plans to blast a watermelon out of a homemade fruit cannon from her yard onto her neighbor Isabella's balcony 9 feet above ground level with an initial velocity of 42 feet per second. The height of the watermelon at time $t$ is given by
+	\[ s(t) = s_0 + v_0t - 16t^2 \]
+	where $s_0$ is the initial height and $v_0$ is the initial velocity. Height is measured in feet and time in seconds.
+	\begin{enumerate}
+		\item Determine how long the watermelon is airborne. \vfill
+		\item What is the maximum height reached and when does it reach that height?
+		\MarginQR[desmos]{Check Your Work}{https://www.desmos.com/calculator/endiop7smd}
+		\vfill
+	\end{enumerate}
+\end{Example}
+
+\begin{Calculus}
+	\begin{itemize}
+		\item Set up and solve applied optimization problems.
+	\end{itemize}
+\end{Calculus}
+
+
+\begin{Exercise}
+	Terry plans to build a rectangular enclosure along the edge of a creek using 160 ft of fencing. He plans to use fencing along three sides of the enclosure as well as for the subdivisions that split the enclosure into four sections (see the picture).
+	\begin{center}
+		\begin{tikzpicture}[wiggle/.style={decorate, decoration={random steps,segment length=10pt,amplitude=1pt}}]
+			% Choose measurements and number of interior fences
+			\pgfmathsetmacro\RiverWidth{0.5}
+			\pgfmathsetmacro\RiverExtend{5.5}
+			\pgfmathsetmacro\EnclosureLength{5}
+			\pgfmathsetmacro\EnclosureWidth{2}
+			\pgfmathsetmacro\InteriorFences{3}
+			\pgfmathparse{\EnclosureLength/(\InteriorFences+1)}
+			\pgfmathsetmacro\SubdivisionDistance{\pgfmathresult}
+			% Set Coordinates
+			\coordinate (R1) at (-\RiverExtend,\RiverWidth/2);
+			\coordinate (R2) at (\EnclosureLength+\RiverExtend,\RiverWidth/2);
+			\coordinate (EU1) at (0,0);
+			\coordinate (EU2) at (\EnclosureLength,0);
+			\coordinate (EL1) at ($ (EU1) + (0,-\EnclosureWidth) $);
+			\coordinate (EL2) at ($ (EU2) + (0,-\EnclosureWidth) $);
+			% % Draw River
+			\pgfmathsetseed{16180}
+			\draw[\fcolorone, line width=\RiverWidth cm, wiggle] (R1) -- (R2);
+			% Draw Rectangle
+			\fill[\fcolorthree!15] (EU1) rectangle (EL2);
+			% Draw Edges
+			\draw[ultra thick] (EU1) -- (EL1) -- (EL2) -- (EU2);
+			% Draw Subdivisions
+			\ifthenelse{\InteriorFences>0}{
+				\foreach \x in {1,...,\InteriorFences}{
+					\draw[ultra thick] ($ (EU1) + (\x*\SubdivisionDistance,0) $) -- ($ (EL1) + (\x*\SubdivisionDistance,0) $);
+				}
+			}{}
+			% Label Enclosure
+			% \draw[|-|, semithick] ($ (EU1) + (-.3,0) $) -- +(0,-\EnclosureWidth) node[midway, left] {$w$};
+			\draw[|-|, semithick] ($ (EL1) + (0,-.3) $) -- +(\EnclosureLength,0) node[midway, below] {$l$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item Determine the total area of the enclosure as a function of $l$.
+			\columnbreak
+			\item What value of $l$ results in the largest possible area? Include units.
+			\columnbreak
+			\item What is the maximum possible area? Include units.
+		\end{enumerate}
+	\end{multicols}
+\end{Exercise}
+\vfill
